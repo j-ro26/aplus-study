@@ -50,7 +50,7 @@
 // CHECK: npm test -- -t "Step 1"
 
 export function isFirstLesson(index: number): boolean {
-  throw new Error('TODO(you): Step 1')
+  return index === 0
 }
 
 // ============================================================================
