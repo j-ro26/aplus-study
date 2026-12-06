@@ -1,0 +1,53 @@
+{
+  "lessonId": "core1-2-02",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which device learns the MAC addresses of connected devices and forwards traffic only to the port where the destination is?",
+      "choices": ["Hub", "Switch", "Router", "Patch panel"],
+      "answer": 1,
+      "explanation": "A switch builds a table of MAC addresses and sends each frame only where it needs to go. A hub repeats everything to every port."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which device moves traffic between different networks, such as an office LAN and the internet, using IP addresses?",
+      "choices": ["Switch", "Access point", "Router", "Hub"],
+      "answer": 2,
+      "explanation": "Routers connect separate networks and decide where traffic goes using IP addresses. Switches work within a single network."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A small business wants to put its guest Wi-Fi traffic on a separate VLAN from its staff computers. What kind of switch is needed?",
+      "choices": ["Unmanaged switch", "Managed switch", "Hub", "Cable modem"],
+      "answer": 1,
+      "explanation": "VLANs have to be configured, and only a managed switch has settings. Unmanaged switches are plug-and-play with no configuration."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is the maximum power per port provided by PoE+ (802.3at)?",
+      "choices": ["15.4 W", "30 W", "60 W", "90 W"],
+      "answer": 1,
+      "explanation": "PoE+ (802.3at) provides up to 30 W. Original PoE (802.3af) provides 15.4 W, and PoE++ (802.3bt) provides 60 W or 90 W."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A home has fiber-optic internet service. Which device converts the light signal on the fiber into Ethernet?",
+      "choices": ["DSL modem", "Cable modem", "ONT", "Patch panel"],
+      "answer": 2,
+      "explanation": "An ONT (optical network terminal) is where the fiber line ends. DSL modems use phone lines and cable modems use coaxial cable."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A technician needs to power one new security camera over its Ethernet cable, but the switch doesn't support PoE. What's the simplest fix?",
+      "choices": ["Replace the cable with a crossover cable", "Install a PoE injector", "Add a patch panel", "Use a hub instead"],
+      "answer": 1,
+      "explanation": "A PoE injector sits between the switch and the device and adds power to a single cable, so you don't need to replace the whole switch."
+    }
+  ]
+}

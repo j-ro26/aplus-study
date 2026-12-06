@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { getDomain, getExam, getLessonsInDomain, lessonUrl } from '../lib/content'
+import { isLessonComplete } from '../lib/progressStore'
 import NotFoundPage from './NotFoundPage'
 
 export default function DomainPage() {
@@ -33,7 +34,13 @@ export default function DomainPage() {
                 to={lessonUrl(lesson)}
                 className="flex items-center gap-4 rounded-lg border border-gray-200 bg-white px-4 py-3 hover:border-blue-400"
               >
-                <span className="text-gray-400">{i + 1}</span>
+                {isLessonComplete(lesson.id) ? (
+                  <span className="font-bold text-green-600" title="Completed">
+                    ✓<span className="sr-only"> Completed:</span>
+                  </span>
+                ) : (
+                  <span className="text-gray-400">{i + 1}</span>
+                )}
                 <span className="flex-1">{lesson.title}</span>
                 <span className="text-sm text-gray-500">Objective {lesson.objective}</span>
               </Link>

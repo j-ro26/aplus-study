@@ -27,6 +27,21 @@ export type Lesson = {
   body: string // Markdown text after the front matter
 }
 
+export type Question = {
+  id: string // "q1"
+  type: 'single' // one correct choice (more types may come later)
+  prompt: string
+  choices: string[]
+  answer: number // position of the correct choice in `choices`, starting at 0
+  explanation: string // shown after answering, right or wrong
+}
+
+// One quiz per lesson, stored next to it as <lesson-file-name>.quiz.json
+export type Quiz = {
+  lessonId: string
+  questions: Question[]
+}
+
 // The result of parseFrontMatter
 export type FrontMatter = {
   data: Record<string, string | number>
