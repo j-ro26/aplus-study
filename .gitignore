@@ -1,0 +1,27 @@
+# Dependencies (re-downloaded by npm install / pip install)
+node_modules/
+.venv/
+
+# Build output
+dist/
+
+# Python clutter
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Local databases
+*.db
+*.sqlite3
+
+# Secrets — never commit
+.env
+.env.*
+
+# Logs and editor/OS clutter
+*.log
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

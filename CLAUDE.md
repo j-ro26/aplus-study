@@ -1,0 +1,163 @@
+# A+ Study — CLAUDE.md
+
+## What this project is
+A full-stack web app for studying the CompTIA A+ exams — **Core 1 (220-1201)** and **Core 2 (220-1202)** — inspired by freeCodeCamp:
+structured lessons in order, a short quiz after each lesson, and progress tracking.
+
+The owner is a **CS student and beginner developer** aiming to become a software engineer. The project doubles as a
+learning exercise in full-stack development and in working with AI coding tools.
+
+## How to work with the owner
+- Explain *what* you did and *why* in plain language. Define jargon the first time it appears.
+- Prefer simple, readable code over clever code. Small steps, one concept at a time.
+- Don't add libraries without explaining what they do and asking first.
+- Wait for approval before starting each new phase (see Roadmap).
+- After finishing a step, summarize which files changed and what each one does.
+
+### Learning mode (ON)
+The owner writes some of the code themselves so they actually learn it.
+- In each phase, pick 1–3 small, well-scoped pieces (a pure function, a single endpoint, a small component) for the owner to write.
+- Leave a stub with a `TODO(you):` comment that explains the goal, inputs/outputs, and 1–3 hints — not the answer.
+  Where possible, include a test that will pass once it's done.
+- **Do not fill in `TODO(you)` code** unless the owner explicitly asks for the solution. If they're stuck, give a bigger hint first.
+- When the owner finishes, review their code like a friendly senior engineer: what's good, what could be better, and why.
+- Good candidates: scoring logic, progress calculations, simple API routes, validation. Bad candidates: build config, boilerplate.
+
+## Tech stack
+| Layer | Tool | What it does here |
+|---|---|---|
+| Frontend | **React** | Builds the UI out of reusable pieces ("components"). |
+| Frontend | **TypeScript** | JavaScript with types — catches mistakes before the code runs. |
+| Frontend | **Vite** | Dev server and build tool for the frontend. |
+| Frontend | **React Router** | Moves between pages (home → domain → lesson → quiz) without reloading. |
+| Frontend | **Tailwind CSS** | Styling with small utility classes in the markup. |
+| Backend | **Python 3 + FastAPI** | Our server: API endpoints for progress, quiz grading, and accounts. |
+| Backend | **SQLModel** | Lets Python code talk to the database using classes instead of raw SQL (built on SQLAlchemy). |
+| Database | **SQLite** → **PostgreSQL** | SQLite (a single file) for development; PostgreSQL when deployed. |
+| Content | **Markdown + JSON** | Lessons are `.md` files; quizzes are `.json` files. Content lives apart from code. |
+| Testing | **Vitest** (frontend), **pytest** (backend) | Automated tests. |
+| Linting | **ESLint** (frontend), **Ruff** (backend) | Catches style problems and common bugs. |
+
+Requires Node.js LTS and Python 3.12+. On this machine use `py` to call Python (the `python` command is a Windows Store stub)
+until a virtual environment is activated.
+
+## Commands
+Frontend (run inside `frontend/`):
+```
+npm install        # install dependencies (first time / after pulling)
+npm run dev        # dev server at http://localhost:5173
+npm test           # run tests
+npm run lint       # check code style
+npm run build      # production build into dist/
+```
+Backend (run inside `backend/`):
+```
+py -m venv .venv                 # create the virtual environment (first time only)
+.venv\Scripts\activate           # activate it (PowerShell) — do this each new terminal
+pip install -r requirements.txt  # install dependencies
+fastapi dev app/main.py          # dev server at http://localhost:8000 (API docs at /docs)
+pytest                           # run tests
+ruff check .                     # check code style
+```
+
+## Folder structure
+```
+aplus-study/
+├─ CLAUDE.md
+├─ README.md
+├─ content/                    # study material — no code here
+│  ├─ core1/
+│  │  ├─ 1-mobile-devices/
+│  │  │  ├─ 01-laptop-hardware.md
+│  │  │  └─ 01-laptop-hardware.quiz.json
+│  │  ├─ 2-networking/
+│  │  ├─ 3-hardware/
+│  │  ├─ 4-virtualization-cloud/
+│  │  └─ 5-troubleshooting/
+│  └─ core2/
+│     ├─ 1-operating-systems/
+│     ├─ 2-security/
+│     ├─ 3-software-troubleshooting/
+│     └─ 4-operational-procedures/
+├─ frontend/                   # React app (what users see)
+│  ├─ package.json
+│  ├─ index.html
+│  └─ src/
+│     ├─ main.tsx              # entry point
+│     ├─ App.tsx               # routes
+│     ├─ pages/                # one component per screen
+│     ├─ components/           # reusable UI pieces
+│     ├─ lib/                  # logic with no UI (content loading, API calls, scoring)
+│     └─ types/                # shared TypeScript types
+└─ backend/                    # Python API (the server)
+   ├─ requirements.txt
+   ├─ app/
+   │  ├─ main.py               # creates the FastAPI app, includes routers
+   │  ├─ database.py           # database connection/session
+   │  ├─ models.py             # database tables (SQLModel classes)
+   │  ├─ routers/              # endpoints grouped by topic (progress.py, quizzes.py, auth.py)
+   │  └─ services/             # business logic with no HTTP details (grading, progress math)
+   └─ tests/                   # pytest tests (test_*.py)
+```
+
+## Conventions
+**Frontend (TypeScript)**
+- Components: PascalCase file and name (`QuestionCard.tsx`), function components only.
+- Other files: camelCase (`progressApi.ts`).
+- Frontend tests sit next to the file they test: `scoring.ts` → `scoring.test.ts`.
+- All calls to the backend go through `src/lib/api.ts` — components never call `fetch` directly.
+
+**Backend (Python)**
+- Follow PEP 8: `snake_case` for files, functions, variables; `PascalCase` for classes.
+- Use type hints on all function parameters and return values.
+- Keep routers thin: they handle HTTP in/out and call functions in `services/`, where the real logic lives and is tested.
+- Backend tests live in `backend/tests/` named `test_<module>.py`.
+
+**Content**
+- Numbered kebab-case file names so they sort in order (`03-ram-types.md`).
+- Lesson front matter:
+  ```yaml
+  ---
+  id: core1-3-03
+  title: RAM Types
+  objective: "3.3"        # CompTIA exam objective number
+  order: 3
+  ---
+  ```
+- Quiz format (`.quiz.json`):
+  ```json
+  {
+    "lessonId": "core1-3-03",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "prompt": "Which RAM type is used in most laptops?",
+        "choices": ["DIMM", "SODIMM", "RIMM", "SIMM"],
+        "answer": 1,
+        "explanation": "SODIMM (small outline DIMM) is the smaller form factor used in laptops."
+      }
+    ]
+  }
+  ```
+- **Content must be original.** Write questions from the official exam objectives; never copy real exam questions
+  ("brain dumps") — that violates CompTIA's policy.
+
+## Git
+- Commit small, working steps with clear messages: `Add quiz scoring logic`, not `stuff`.
+- Use a branch per phase (`phase-1-lessons`), merge into `main` when the phase works.
+- Never commit `node_modules/`, `.venv/`, `dist/`, database files, or `.env` files (see `.gitignore`).
+
+## Roadmap
+- **Phase 0 — Setup:** scaffold `frontend/` (Vite + React + TS + Tailwind + Router + Vitest) and `backend/` (FastAPI + pytest).
+  Frontend shows "Hello A+"; backend `/health` returns `{"status": "ok"}`.
+- **Phase 1 — Lessons (frontend):** load content, home page listing Core 1/Core 2 domains, lesson page rendering Markdown,
+  next/previous navigation. 2–3 sample lessons.
+- **Phase 2 — Quizzes (frontend):** quiz page, answer checking, score + explanations, pass mark (80%) to complete a lesson.
+  Progress kept in memory/localStorage for now.
+- **Phase 3 — Backend + database:** FastAPI endpoints and SQLite tables for progress and quiz attempts; frontend saves
+  progress through the API. Progress bars per domain and exam, "continue where you left off".
+- **Phase 4 — Accounts:** sign up / log in in FastAPI (hashed passwords, tokens); progress tied to each user.
+- **Phase 5 — Practice exams & launch:** timed mixed-question practice exams, review missed questions, mobile layout,
+  dark mode, deploy (frontend + backend + PostgreSQL).
+- **Ongoing:** write lesson + quiz content for every exam objective.
