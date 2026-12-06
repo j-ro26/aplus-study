@@ -1,0 +1,61 @@
+{
+  "lessonId": "core1-2-03",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which Wi-Fi standard works only at 2.4 GHz with a maximum speed of 11 Mbps?",
+      "choices": ["802.11a", "802.11b", "802.11g", "802.11n"],
+      "answer": 1,
+      "explanation": "802.11b is the 2.4 GHz, 11 Mbps standard. 802.11g kept 2.4 GHz but raised the speed to 54 Mbps, and 802.11a used 5 GHz."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Wi-Fi 6 is the friendly name for which standard?",
+      "choices": ["802.11n", "802.11ac", "802.11ax", "802.11g"],
+      "answer": 2,
+      "explanation": "Wi-Fi 6 is 802.11ax. Wi-Fi 5 is 802.11ac and Wi-Fi 4 is 802.11n."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which 2.4 GHz channels don't overlap with each other?",
+      "choices": ["1, 6, and 11", "1, 5, and 9", "2, 7, and 12", "1, 4, and 8"],
+      "answer": 0,
+      "explanation": "In the 2.4 GHz band, only channels 1, 6, and 11 don't overlap. Using them on nearby access points reduces interference."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user's laptop is far from the access point, with several walls in between. Which band will most likely give the most reliable connection?",
+      "choices": ["2.4 GHz", "5 GHz", "6 GHz", "They all have the same range"],
+      "answer": 0,
+      "explanation": "2.4 GHz has longer range and passes through walls better. 5 GHz and 6 GHz are faster but have shorter range."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A customer pays by holding their phone a few centimeters from a card reader. Which technology is this?",
+      "choices": ["Bluetooth", "NFC", "Wi-Fi Direct", "Infrared"],
+      "answer": 1,
+      "explanation": "NFC (near-field communication) only works over a few centimeters, which makes it a good fit for tap-to-pay."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which standard introduced MIMO, using multiple antennas to send more data at once?",
+      "choices": ["802.11g", "802.11n", "802.11ac", "802.11a"],
+      "answer": 1,
+      "explanation": "802.11n (Wi-Fi 4) introduced MIMO. 802.11ac (Wi-Fi 5) later added MU-MIMO, which talks to several devices at the same time."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Which frequency band does 802.11ac (Wi-Fi 5) use?",
+      "choices": ["2.4 GHz only", "5 GHz only", "Both 2.4 GHz and 5 GHz", "6 GHz"],
+      "answer": 1,
+      "explanation": "802.11ac uses only 5 GHz. Dual-band Wi-Fi 5 routers also include an older 802.11n radio for 2.4 GHz devices."
+    }
+  ]
+}

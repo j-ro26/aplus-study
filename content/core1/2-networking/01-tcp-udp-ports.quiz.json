@@ -1,0 +1,61 @@
+{
+  "lessonId": "core1-2-01",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user opens a secure banking website. Which port is their browser most likely connecting to?",
+      "choices": ["80", "443", "22", "3389"],
+      "answer": 1,
+      "explanation": "HTTPS (secure web traffic) uses TCP port 443. Port 80 is plain, unencrypted HTTP."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A user wants their email to stay in sync between their phone and laptop, with messages kept on the server. Which protocol should be configured?",
+      "choices": ["POP3", "SMTP", "IMAP", "SNMP"],
+      "answer": 2,
+      "explanation": "IMAP (port 143) keeps mail on the server so every device sees the same inbox. POP3 usually downloads mail to one device, and SMTP is for sending."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which transport protocol is best for a live video call, where speed matters more than resending lost data?",
+      "choices": ["TCP", "UDP", "SMTP", "FTP"],
+      "answer": 1,
+      "explanation": "UDP is connectionless and doesn't resend lost packets, so it has less delay. A late video frame is useless anyway, so speed wins."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A technician needs to manage a remote Linux server from the command line over an encrypted connection. Which port is used?",
+      "choices": ["21", "22", "23", "25"],
+      "answer": 1,
+      "explanation": "SSH uses TCP port 22 and encrypts the session. Telnet (23) does the same job but sends everything, including passwords, in plain text."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A help desk technician wants to see and control a user's Windows desktop remotely using Remote Desktop. Which port must be open?",
+      "choices": ["3389", "445", "389", "143"],
+      "answer": 0,
+      "explanation": "Remote Desktop Protocol (RDP) uses TCP port 3389. Port 445 is SMB file sharing and 389 is LDAP."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What is the correct order of the TCP three-way handshake?",
+      "choices": ["SYN, SYN-ACK, ACK", "ACK, SYN, SYN-ACK", "SYN, ACK, FIN", "SYN-ACK, SYN, ACK"],
+      "answer": 0,
+      "explanation": "The client sends SYN, the server answers SYN-ACK, and the client confirms with ACK. Then data can flow."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Computers on a network are getting their IP addresses automatically. Which protocol and ports make this happen?",
+      "choices": ["DHCP on UDP 67/68", "DHCP on TCP 67/68", "DNS on UDP 53", "LDAP on TCP 389"],
+      "answer": 0,
+      "explanation": "DHCP hands out IP addresses using UDP port 67 (server) and 68 (client). DNS (53) turns names into addresses but doesn't assign them."
+    }
+  ]
+}

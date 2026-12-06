@@ -123,6 +123,8 @@ aplus-study/
 - All calls to the backend go through `src/lib/api.ts` — components never call `fetch` directly.
 - Lesson content is read only through `src/lib/content.ts` (Vite bundles `content/**/*.md` via `import.meta.glob`).
 - Lesson URLs are `/:exam/:domain/:lesson`, matching the folder and file names in `content/`.
+- Quiz URLs add `/quiz`. Quiz scoring lives in `src/lib/scoring.ts` (pass mark 80%).
+- Progress is read/written only through `src/lib/progressStore.ts` (localStorage now; swapped for API calls in Phase 3).
 
 **Backend (Python)**
 - Follow PEP 8: `snake_case` for files, functions, variables; `PascalCase` for classes.
@@ -141,7 +143,9 @@ aplus-study/
   order: 3
   ---
   ```
-- Quiz format (`.quiz.json`):
+- Quiz format: one quiz per lesson, next to it, named after the lesson file (`01-tcp-udp-ports.md` → `01-tcp-udp-ports.quiz.json`).
+  `answer` is the 0-based index of the correct choice. Aim for 5–8 scenario-style questions, each with an explanation.
+  `src/lib/content.test.ts` validates every lesson and quiz file — run `npm test` after editing content.
   ```json
   {
     "lessonId": "core1-3-03",

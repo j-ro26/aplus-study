@@ -1,8 +1,9 @@
 import Markdown from 'react-markdown'
 import { Link, useParams } from 'react-router'
 import remarkGfm from 'remark-gfm'
-import { getDomain, getLesson, getLessonsInDomain, lessonUrl } from '../lib/content'
+import { getDomain, getLesson, getLessonsInDomain, getQuiz, lessonUrl, quizUrl } from '../lib/content'
 import { getAdjacentLessons } from '../lib/navigation'
+import { getLessonProgress } from '../lib/progressStore'
 import NotFoundPage from './NotFoundPage'
 
 export default function LessonPage() {
@@ -12,6 +13,8 @@ export default function LessonPage() {
   if (!domain || !lesson) return <NotFoundPage />
 
   const { previous, next } = getAdjacentLessons(getLessonsInDomain(examId, domainSlug), lesson.id)
+  const quiz = getQuiz(lesson.id)
+  const progress = getLessonProgress(lesson.id)
 
   return (
     <article>
@@ -22,11 +25,31 @@ export default function LessonPage() {
         · Objective {lesson.objective}
       </p>
       <h1 className="mt-1 text-3xl font-bold">{lesson.title}</h1>
+      {progress?.passed && (
+        <p className="mt-2 inline-block rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-800">
+          ✓ Completed · best score {progress.bestPercent}%
+        </p>
+      )}
 
       {/* Turns the lesson's Markdown into HTML. remarkGfm adds support for tables. */}
       <div className="lesson-content mt-6">
         <Markdown remarkPlugins={[remarkGfm]}>{lesson.body}</Markdown>
       </div>
+
+      {quiz && (
+        <section className="mt-10 rounded-lg border border-blue-200 bg-blue-50 p-5">
+          <h2 className="text-lg font-semibold">Check your understanding</h2>
+          <p className="mt-1 text-gray-700">
+            {quiz.questions.length} questions · score 80% or higher to complete this lesson.
+          </p>
+          <Link
+            to={quizUrl(lesson)}
+            className="mt-4 inline-block rounded-lg bg-blue-700 px-5 py-2.5 font-semibold text-white hover:bg-blue-800"
+          >
+            {progress ? 'Retake the quiz' : 'Take the quiz'} →
+          </Link>
+        </section>
+      )}
 
       <nav className="mt-10 flex justify-between gap-4 border-t border-gray-200 pt-6">
         {previous ? (
