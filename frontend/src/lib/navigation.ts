@@ -74,7 +74,7 @@ export function isFirstLesson(index: number): boolean {
 // CHECK: npm test -- -t "Step 2:"
 
 export function isLastLesson(index: number, totalLessons: number): boolean {
-  throw new Error('TODO(you): Step 2')
+  return index === totalLessons - 1 
 }
 
 // ============================================================================
