@@ -1,0 +1,27 @@
+{
+  "exams": [
+    {
+      "id": "core1",
+      "code": "220-1201",
+      "title": "Core 1",
+      "domains": [
+        { "slug": "1-mobile-devices", "number": "1.0", "title": "Mobile Devices", "weight": 13 },
+        { "slug": "2-networking", "number": "2.0", "title": "Networking", "weight": 23 },
+        { "slug": "3-hardware", "number": "3.0", "title": "Hardware", "weight": 25 },
+        { "slug": "4-virtualization-cloud", "number": "4.0", "title": "Virtualization and Cloud Computing", "weight": 11 },
+        { "slug": "5-troubleshooting", "number": "5.0", "title": "Hardware and Network Troubleshooting", "weight": 28 }
+      ]
+    },
+    {
+      "id": "core2",
+      "code": "220-1202",
+      "title": "Core 2",
+      "domains": [
+        { "slug": "1-operating-systems", "number": "1.0", "title": "Operating Systems", "weight": 28 },
+        { "slug": "2-security", "number": "2.0", "title": "Security", "weight": 28 },
+        { "slug": "3-software-troubleshooting", "number": "3.0", "title": "Software Troubleshooting", "weight": 23 },
+        { "slug": "4-operational-procedures", "number": "4.0", "title": "Operational Procedures", "weight": 21 }
+      ]
+    }
+  ]
+}

@@ -66,6 +66,7 @@ aplus-study/
 ├─ CLAUDE.md
 ├─ README.md
 ├─ content/                    # study material — no code here
+│  ├─ curriculum.json          # exams and domains (titles, objective numbers, exam weights)
 │  ├─ core1/
 │  │  ├─ 1-mobile-devices/
 │  │  │  ├─ 01-laptop-hardware.md
@@ -83,8 +84,8 @@ aplus-study/
 │  ├─ package.json
 │  ├─ index.html
 │  └─ src/
-│     ├─ main.tsx              # entry point
-│     ├─ App.tsx               # routes
+│     ├─ main.tsx              # entry point, creates the router
+│     ├─ routes.tsx            # URL → page mapping
 │     ├─ pages/                # one component per screen
 │     ├─ components/           # reusable UI pieces
 │     ├─ lib/                  # logic with no UI (content loading, API calls, scoring)
@@ -106,6 +107,8 @@ aplus-study/
 - Other files: camelCase (`progressApi.ts`).
 - Frontend tests sit next to the file they test: `scoring.ts` → `scoring.test.ts`.
 - All calls to the backend go through `src/lib/api.ts` — components never call `fetch` directly.
+- Lesson content is read only through `src/lib/content.ts` (Vite bundles `content/**/*.md` via `import.meta.glob`).
+- Lesson URLs are `/:exam/:domain/:lesson`, matching the folder and file names in `content/`.
 
 **Backend (Python)**
 - Follow PEP 8: `snake_case` for files, functions, variables; `PascalCase` for classes.

@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+/* Styles for lesson text rendered from Markdown.
+   react-markdown outputs plain tags (h2, p, table...) with no classes, so we style them here. */
+.lesson-content {
+  @apply leading-relaxed text-gray-800;
+
+  & h2 { @apply mt-10 mb-3 text-2xl font-bold text-gray-900; }
+  & h3 { @apply mt-6 mb-2 text-lg font-semibold text-gray-900; }
+  & p { @apply my-4; }
+  & ul { @apply my-4 list-disc space-y-1 pl-6; }
+  & ol { @apply my-4 list-decimal space-y-1 pl-6; }
+  & strong { @apply font-semibold text-gray-900; }
+  & code { @apply rounded bg-gray-100 px-1 py-0.5 text-sm; }
+
+  /* Wide tables scroll sideways on small screens instead of breaking the layout */
+  & table { @apply my-6 block w-full overflow-x-auto border-collapse text-sm; }
+  & th { @apply border border-gray-300 bg-gray-100 px-3 py-2 text-left font-semibold; }
+  & td { @apply border border-gray-300 bg-white px-3 py-2 align-top; }
+}
