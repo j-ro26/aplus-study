@@ -67,7 +67,7 @@ describe('Step 10: getValue', () => {
   })
 })
 
-describe('After Step 10: parseFrontMatter (uses all your functions)', () => {
+describe('Final check after Step 10 — parseFrontMatter', () => {
   test('splits a lesson file into data and body', () => {
     const text = '---\nid: core1-3-03\ntitle: RAM Types\nobjective: "3.3"\norder: 3\n---\n# Hello'
 

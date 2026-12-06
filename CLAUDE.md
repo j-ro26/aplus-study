@@ -20,7 +20,7 @@ The owner writes some of the code themselves so they actually learn it. **They h
   introduces **one new concept** at a time, building on earlier steps.
 - Each step's comment must: state the goal with input → output examples, **explain every piece of new syntax**
   in plain words, show a similar (not identical) example, and say how to check it.
-- Every step has its own tests in a `describe('Step N: ...')` block, runnable with `npm test -- -t "Step N"`.
+- Every step has its own tests in a `describe('Step N: ...')` block, runnable with `npm test -- -t "Step N:"` (the colon stops "Step 1" matching "Step 10").
 - Claude writes the "glue" code that combines the steps, labeled `Written by Claude`, with comments.
 - Before committing, verify every step is solvable: temporarily fill in answers, run all tests, then restore the stubs.
   Never commit the answers.

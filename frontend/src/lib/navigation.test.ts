@@ -80,7 +80,7 @@ describe('Step 5: findPosition', () => {
   })
 })
 
-describe('After Step 5: getAdjacentLessons (uses all your functions)', () => {
+describe('Final check after Step 5 — getAdjacentLessons', () => {
   const lessons = [{ id: 'a' }, { id: 'b' }, { id: 'c' }]
 
   test('a middle lesson has a previous and a next lesson', () => {

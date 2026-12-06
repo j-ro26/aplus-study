@@ -7,7 +7,7 @@
 // Lines starting with // are COMMENTS. The computer ignores them — they're notes for humans.
 //
 // How to check a step (in the VS Code terminal, inside the frontend folder):
-//     npm test -- -t "Step 1"
+//     npm test -- -t "Step 1:"
 // Green ✓ = done. Red × = not yet — read the message, it tells you what came out vs. what was expected.
 
 // ============================================================================
@@ -47,7 +47,7 @@
 // YOUR TASK: delete the `throw new Error(...)` line (it's a placeholder that just stops with a message),
 // and write ONE line in its place.
 //
-// CHECK: npm test -- -t "Step 1"
+// CHECK: npm test -- -t "Step 1:"
 
 export function isFirstLesson(index: number): boolean {
   return index === 0
@@ -71,7 +71,7 @@ export function isFirstLesson(index: number): boolean {
 //   +  -  *  /   → plus, minus, times, divide — they work like in math class.
 //                  Math happens BEFORE === , so  a === b - 1  means  a === (b - 1).
 //
-// CHECK: npm test -- -t "Step 2"
+// CHECK: npm test -- -t "Step 2:"
 
 export function isLastLesson(index: number, totalLessons: number): boolean {
   throw new Error('TODO(you): Step 2')
@@ -118,7 +118,7 @@ export function isLastLesson(index: number, totalLessons: number): boolean {
 //
 // Your function will have the same shape: an if-block, then one more return after it.
 //
-// CHECK: npm test -- -t "Step 3"
+// CHECK: npm test -- -t "Step 3:"
 
 export function getPreviousIndex(index: number): number | null {
   throw new Error('TODO(you): Step 3')
@@ -135,7 +135,7 @@ export function getPreviousIndex(index: number): number | null {
 // NO NEW SYNTAX! Use the same pattern as Step 3, with the function you wrote in Step 2.
 // Repetition is how syntax sticks — try to write it without looking back at Step 3.
 //
-// CHECK: npm test -- -t "Step 4"
+// CHECK: npm test -- -t "Step 4:"
 
 export function getNextIndex(index: number, totalLessons: number): number | null {
   throw new Error('TODO(you): Step 4')
@@ -183,7 +183,7 @@ export function getNextIndex(index: number, totalLessons: number): number | null
 // Your function has the same shape, but returns a position instead of true/false.
 // What should you return when you find it? What should you return after the loop?
 //
-// CHECK: npm test -- -t "Step 5"
+// CHECK: npm test -- -t "Step 5:"
 
 export function findPosition(ids: string[], targetId: string): number {
   throw new Error('TODO(you): Step 5')

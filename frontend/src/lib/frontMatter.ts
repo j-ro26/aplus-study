@@ -48,7 +48,7 @@ import type { FrontMatter } from '../types/content'
 //     return text.startsWith('!') && text.endsWith('!')
 //   }
 //
-// CHECK: npm test -- -t "Step 6"
+// CHECK: npm test -- -t "Step 6:"
 
 export function isQuoted(value: string): boolean {
   throw new Error('TODO(you): Step 6')
@@ -74,7 +74,7 @@ export function isQuoted(value: string): boolean {
 //
 // Use your isQuoted from Step 6 in an if, like you did in Step 3.
 //
-// CHECK: npm test -- -t "Step 7"
+// CHECK: npm test -- -t "Step 7:"
 
 export function removeQuotes(value: string): string {
   throw new Error('TODO(you): Step 7')
@@ -110,7 +110,7 @@ export function removeQuotes(value: string): string {
 //
 // Why check quotes FIRST? Because "2.1" (an objective number) must stay text, even though it looks numeric.
 //
-// CHECK: npm test -- -t "Step 8"
+// CHECK: npm test -- -t "Step 8:"
 
 export function parseValue(raw: string): string | number {
   throw new Error('TODO(you): Step 8')
@@ -134,7 +134,7 @@ export function parseValue(raw: string): string | number {
 //
 // HINT: store the colon's position in a const first, then use it with slice from Step 7.
 //
-// CHECK: npm test -- -t "Step 9"
+// CHECK: npm test -- -t "Step 9:"
 
 export function getKey(line: string): string {
   throw new Error('TODO(you): Step 9')
@@ -153,7 +153,7 @@ export function getKey(line: string): string {
 //
 // Careful: you want to start AFTER the colon, not on it. What position is that?
 //
-// CHECK: npm test -- -t "Step 10"
+// CHECK: npm test -- -t "Step 10:"
 
 export function getValue(line: string): string {
   throw new Error('TODO(you): Step 10')
