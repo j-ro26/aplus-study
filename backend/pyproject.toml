@@ -1,0 +1,13 @@
+# Settings for our Python tools (not a package definition)
+
+[tool.pytest.ini_options]
+# Lets tests do `from app.main import app`
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# E/F: common errors, I: sorted imports, UP: modern Python syntax
+select = ["E", "F", "I", "UP"]

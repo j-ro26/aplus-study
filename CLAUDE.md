@@ -36,7 +36,7 @@ The owner writes some of the code themselves so they actually learn it.
 | Database | **SQLite** → **PostgreSQL** | SQLite (a single file) for development; PostgreSQL when deployed. |
 | Content | **Markdown + JSON** | Lessons are `.md` files; quizzes are `.json` files. Content lives apart from code. |
 | Testing | **Vitest** (frontend), **pytest** (backend) | Automated tests. |
-| Linting | **ESLint** (frontend), **Ruff** (backend) | Catches style problems and common bugs. |
+| Linting | **Oxlint** (frontend), **Ruff** (backend) | Catches style problems and common bugs. |
 
 Requires Node.js LTS and Python 3.12+. On this machine use `py` to call Python (the `python` command is a Windows Store stub)
 until a virtual environment is activated.
@@ -46,7 +46,7 @@ Frontend (run inside `frontend/`):
 ```
 npm install        # install dependencies (first time / after pulling)
 npm run dev        # dev server at http://localhost:5173
-npm test           # run tests
+npm test           # run tests once (npm run test:watch re-runs on save)
 npm run lint       # check code style
 npm run build      # production build into dist/
 ```

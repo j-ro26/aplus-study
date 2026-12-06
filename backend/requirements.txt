@@ -1,0 +1,6 @@
+# Web framework + dev server ("standard" adds the `fastapi` command and a test client)
+fastapi[standard]==0.165.2
+
+# Testing and linting
+pytest==9.2.0
+ruff==0.17.6
