@@ -15,10 +15,17 @@ learning exercise in full-stack development and in working with AI coding tools.
 - After finishing a step, summarize which files changed and what each one does.
 
 ### Learning mode (ON)
-The owner writes some of the code themselves so they actually learn it.
-- In each phase, pick 1–3 small, well-scoped pieces (a pure function, a single endpoint, a small component) for the owner to write.
-- Leave a stub with a `TODO(you):` comment that explains the goal, inputs/outputs, and 1–3 hints — not the answer.
-  Where possible, include a test that will pass once it's done.
+The owner writes some of the code themselves so they actually learn it. **They had never coded before this project.**
+- Break exercises into numbered **Steps** (continuing the numbering across phases), each a tiny function that
+  introduces **one new concept** at a time, building on earlier steps.
+- Each step's comment must: state the goal with input → output examples, **explain every piece of new syntax**
+  in plain words, show a similar (not identical) example, and say how to check it.
+- Every step has its own tests in a `describe('Step N: ...')` block, runnable with `npm test -- -t "Step N"`.
+- Claude writes the "glue" code that combines the steps, labeled `Written by Claude`, with comments.
+- Before committing, verify every step is solvable: temporarily fill in answers, run all tests, then restore the stubs.
+  Never commit the answers.
+- Concepts covered so far: functions, parameters, types, return, ===, math, if, null, `|` types, arrays,
+  for loops, let/const, string methods, &&, slice, Number/NaN, indexOf, trim, chaining (Steps 1–10).
 - **Do not fill in `TODO(you)` code** unless the owner explicitly asks for the solution. If they're stuck, give a bigger hint first.
 - When the owner finishes, review their code like a friendly senior engineer: what's good, what could be better, and why.
 - Good candidates: scoring logic, progress calculations, simple API routes, validation. Bad candidates: build config, boilerplate.
