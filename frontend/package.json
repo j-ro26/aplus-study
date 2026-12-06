@@ -8,8 +8,10 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "test": "vitest run --exclude \"src/practice/**\"",
+    "test:watch": "vitest --exclude \"src/practice/**\"",
+    "practice": "vitest run src/practice",
+    "practice:watch": "vitest src/practice"
   },
   "dependencies": {
     "react": "^19.3.1",

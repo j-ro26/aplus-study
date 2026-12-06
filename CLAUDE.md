@@ -20,8 +20,13 @@ The owner writes some of the code themselves so they actually learn it. **They h
   introduces **one new concept** at a time, building on earlier steps.
 - Each step's comment must: state the goal with input → output examples, **explain every piece of new syntax**
   in plain words, show a similar (not identical) example, and say how to check it.
-- Every step has its own tests in a `describe('Step N: ...')` block, runnable with `npm test -- -t "Step N:"` (the colon stops "Step 1" matching "Step 10").
+- Exercises live in `frontend/src/practice/`, **separate from the app**: the app uses its own working versions in
+  `src/lib/`, so unfinished steps never block a phase. The owner works through steps at their own pace.
+  (Decided Dec 2026 when the owner asked to finish Phase 1 without waiting on the steps.)
+- `src/practice/` is excluded from `npm test`, the TypeScript build, and lint. Every step has its own tests in a
+  `describe('Step N: ...')` block, runnable with `npm run practice -- -t "Step N:"` (the colon stops "Step 1" matching "Step 10").
 - Claude writes the "glue" code that combines the steps, labeled `Written by Claude`, with comments.
+- Progress: Steps 1–2 done; Steps 3–10 open.
 - Before committing, verify every step is solvable: temporarily fill in answers, run all tests, then restore the stubs.
   Never commit the answers.
 - Concepts covered so far: functions, parameters, types, return, ===, math, if, null, `|` types, arrays,
@@ -53,7 +58,8 @@ Frontend (run inside `frontend/`):
 ```
 npm install        # install dependencies (first time / after pulling)
 npm run dev        # dev server at http://localhost:5173
-npm test           # run tests once (npm run test:watch re-runs on save)
+npm test           # run the app's tests once (npm run test:watch re-runs on save)
+npm run practice   # run the learning exercises in src/practice (add -- -t "Step 3:" for one step)
 npm run lint       # check code style
 npm run build      # production build into dist/
 ```
@@ -96,6 +102,7 @@ aplus-study/
 │     ├─ pages/                # one component per screen
 │     ├─ components/           # reusable UI pieces
 │     ├─ lib/                  # logic with no UI (content loading, API calls, scoring)
+│     ├─ practice/             # the owner's step-by-step coding exercises (not used by the app)
 │     └─ types/                # shared TypeScript types
 └─ backend/                    # Python API (the server)
    ├─ requirements.txt
