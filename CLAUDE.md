@@ -15,10 +15,22 @@ learning exercise in full-stack development and in working with AI coding tools.
 - After finishing a step, summarize which files changed and what each one does.
 
 ### Learning mode (ON)
-The owner writes some of the code themselves so they actually learn it.
-- In each phase, pick 1–3 small, well-scoped pieces (a pure function, a single endpoint, a small component) for the owner to write.
-- Leave a stub with a `TODO(you):` comment that explains the goal, inputs/outputs, and 1–3 hints — not the answer.
-  Where possible, include a test that will pass once it's done.
+The owner writes some of the code themselves so they actually learn it. **They had never coded before this project.**
+- Break exercises into numbered **Steps** (continuing the numbering across phases), each a tiny function that
+  introduces **one new concept** at a time, building on earlier steps.
+- Each step's comment must: state the goal with input → output examples, **explain every piece of new syntax**
+  in plain words, show a similar (not identical) example, and say how to check it.
+- Exercises live in `frontend/src/practice/`, **separate from the app**: the app uses its own working versions in
+  `src/lib/`, so unfinished steps never block a phase. The owner works through steps at their own pace.
+  (Decided Dec 2026 when the owner asked to finish Phase 1 without waiting on the steps.)
+- `src/practice/` is excluded from `npm test`, the TypeScript build, and lint. Every step has its own tests in a
+  `describe('Step N: ...')` block, runnable with `npm run practice -- -t "Step N:"` (the colon stops "Step 1" matching "Step 10").
+- Claude writes the "glue" code that combines the steps, labeled `Written by Claude`, with comments.
+- Progress: Steps 1–2 done; Steps 3–10 open.
+- Before committing, verify every step is solvable: temporarily fill in answers, run all tests, then restore the stubs.
+  Never commit the answers.
+- Concepts covered so far: functions, parameters, types, return, ===, math, if, null, `|` types, arrays,
+  for loops, let/const, string methods, &&, slice, Number/NaN, indexOf, trim, chaining (Steps 1–10).
 - **Do not fill in `TODO(you)` code** unless the owner explicitly asks for the solution. If they're stuck, give a bigger hint first.
 - When the owner finishes, review their code like a friendly senior engineer: what's good, what could be better, and why.
 - Good candidates: scoring logic, progress calculations, simple API routes, validation. Bad candidates: build config, boilerplate.
@@ -46,7 +58,8 @@ Frontend (run inside `frontend/`):
 ```
 npm install        # install dependencies (first time / after pulling)
 npm run dev        # dev server at http://localhost:5173
-npm test           # run tests once (npm run test:watch re-runs on save)
+npm test           # run the app's tests once (npm run test:watch re-runs on save)
+npm run practice   # run the learning exercises in src/practice (add -- -t "Step 3:" for one step)
 npm run lint       # check code style
 npm run build      # production build into dist/
 ```
@@ -66,6 +79,7 @@ aplus-study/
 ├─ CLAUDE.md
 ├─ README.md
 ├─ content/                    # study material — no code here
+│  ├─ curriculum.json          # exams and domains (titles, objective numbers, exam weights)
 │  ├─ core1/
 │  │  ├─ 1-mobile-devices/
 │  │  │  ├─ 01-laptop-hardware.md
@@ -83,11 +97,12 @@ aplus-study/
 │  ├─ package.json
 │  ├─ index.html
 │  └─ src/
-│     ├─ main.tsx              # entry point
-│     ├─ App.tsx               # routes
+│     ├─ main.tsx              # entry point, creates the router
+│     ├─ routes.tsx            # URL → page mapping
 │     ├─ pages/                # one component per screen
 │     ├─ components/           # reusable UI pieces
 │     ├─ lib/                  # logic with no UI (content loading, API calls, scoring)
+│     ├─ practice/             # the owner's step-by-step coding exercises (not used by the app)
 │     └─ types/                # shared TypeScript types
 └─ backend/                    # Python API (the server)
    ├─ requirements.txt
@@ -106,6 +121,8 @@ aplus-study/
 - Other files: camelCase (`progressApi.ts`).
 - Frontend tests sit next to the file they test: `scoring.ts` → `scoring.test.ts`.
 - All calls to the backend go through `src/lib/api.ts` — components never call `fetch` directly.
+- Lesson content is read only through `src/lib/content.ts` (Vite bundles `content/**/*.md` via `import.meta.glob`).
+- Lesson URLs are `/:exam/:domain/:lesson`, matching the folder and file names in `content/`.
 
 **Backend (Python)**
 - Follow PEP 8: `snake_case` for files, functions, variables; `PascalCase` for classes.

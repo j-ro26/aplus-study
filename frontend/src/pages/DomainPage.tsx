@@ -1,0 +1,46 @@
+import { Link, useParams } from 'react-router'
+import { getDomain, getExam, getLessonsInDomain, lessonUrl } from '../lib/content'
+import NotFoundPage from './NotFoundPage'
+
+export default function DomainPage() {
+  // Reads the pieces of the URL, e.g. /core1/2-networking → { exam: "core1", domain: "2-networking" }
+  const { exam: examId = '', domain: domainSlug = '' } = useParams()
+  const exam = getExam(examId)
+  const domain = getDomain(examId, domainSlug)
+  if (!exam || !domain) return <NotFoundPage />
+
+  const lessons = getLessonsInDomain(examId, domainSlug)
+
+  return (
+    <>
+      <p className="text-sm text-gray-500">
+        <Link to="/" className="hover:underline">
+          Home
+        </Link>{' '}
+        / {exam.title}
+      </p>
+      <h1 className="mt-1 text-3xl font-bold">
+        {domain.number} {domain.title}
+      </h1>
+
+      {lessons.length === 0 ? (
+        <p className="mt-6 text-gray-600">No lessons here yet — coming soon.</p>
+      ) : (
+        <ol className="mt-6 space-y-2">
+          {lessons.map((lesson, i) => (
+            <li key={lesson.id}>
+              <Link
+                to={lessonUrl(lesson)}
+                className="flex items-center gap-4 rounded-lg border border-gray-200 bg-white px-4 py-3 hover:border-blue-400"
+              >
+                <span className="text-gray-400">{i + 1}</span>
+                <span className="flex-1">{lesson.title}</span>
+                <span className="text-sm text-gray-500">Objective {lesson.objective}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
+  )
+}
