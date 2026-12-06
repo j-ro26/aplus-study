@@ -1,16 +1,33 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="A+ Study API")
+from app.config import ALLOWED_ORIGINS
+from app.database import create_db_and_tables
+from app.routers import progress
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Code that runs once when the server starts (before `yield`) and stops (after)."""
+    create_db_and_tables()
+    yield
+
+
+app = FastAPI(title="A+ Study API", lifespan=lifespan)
 
 # CORS: browsers block a page from calling a server on a different address
 # unless the server allows it. This lets the frontend dev server call us.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(progress.router)
 
 
 @app.get("/health")

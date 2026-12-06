@@ -71,6 +71,7 @@ pip install -r requirements.txt  # install dependencies
 fastapi dev app/main.py          # dev server at http://localhost:8000 (API docs at /docs)
 pytest                           # run tests
 ruff check .                     # check code style
+ruff format .                    # auto-format code (run before committing)
 ```
 
 ## Folder structure
@@ -124,13 +125,23 @@ aplus-study/
 - Lesson content is read only through `src/lib/content.ts` (Vite bundles `content/**/*.md` via `import.meta.glob`).
 - Lesson URLs are `/:exam/:domain/:lesson`, matching the folder and file names in `content/`.
 - Quiz URLs add `/quiz`. Quiz scoring lives in `src/lib/scoring.ts` (pass mark 80%).
-- Progress is read/written only through `src/lib/progressStore.ts` (localStorage now; swapped for API calls in Phase 3).
+- Progress comes from the backend. `<ProgressProvider>` (`src/lib/progress.tsx`, inside `Layout`) loads it once;
+  pages read it and submit quizzes with `useProgress()` (`src/lib/useProgress.ts`). The server grades quizzes.
+- Until Phase 4 accounts, each browser has an anonymous learner UUID (`src/lib/learner.ts`, kept in localStorage).
+- Tests never call the real backend: `src/test/setup.ts` mocks `lib/api.ts` with the in-memory `src/test/fakeApi.ts`.
+  Keep the fake in step with the real API when endpoints change.
 
 **Backend (Python)**
 - Follow PEP 8: `snake_case` for files, functions, variables; `PascalCase` for classes.
 - Use type hints on all function parameters and return values.
 - Keep routers thin: they handle HTTP in/out and call functions in `services/`, where the real logic lives and is tested.
 - Backend tests live in `backend/tests/` named `test_<module>.py`.
+- API tests use the `client` fixture from `tests/conftest.py`, which swaps in a fresh in-memory database per test.
+- Endpoints: `POST /learners/{id}/attempts` (grade + save a quiz) and `GET /learners/{id}/progress`.
+  Progress is calculated from `QuizAttempt` rows, not stored separately.
+- The backend reads quiz answers from `content/` (`app/services/quizzes.py`) — never trust a score sent by the browser.
+- Tables are created at startup (`create_db_and_tables`). No migrations yet: if a model changes, delete
+  `backend/aplus.db` during development. Add Alembic before real users have data.
 
 **Content**
 - Numbered kebab-case file names so they sort in order (`03-ram-types.md`).

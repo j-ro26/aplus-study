@@ -7,7 +7,8 @@ structured lessons, quizzes, and progress tracking.
 
 ## Running it locally
 
-Use two terminals, one for each half of the app.
+Use two terminals, one for each half of the app. Lessons work with just the frontend, but saving
+quiz results and progress needs the backend running too.
 
 **Frontend** — http://localhost:5173
 ```
@@ -24,6 +25,8 @@ py -m venv .venv
 pip install -r requirements.txt
 fastapi dev app/main.py
 ```
+(The first three lines are one-time setup. After that, just `cd backend`, activate, and run.)
+Progress is stored in `backend/aplus.db`, a SQLite database file created on first start.
 
 ## Tests
 ```
