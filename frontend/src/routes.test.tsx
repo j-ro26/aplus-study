@@ -1,12 +1,20 @@
 import { render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { expect, test } from 'vitest'
+import { getQuiz } from './lib/content'
 import { routes } from './routes'
+import { setServerDown, submitAttempt } from './test/fakeApi'
 
 // A memory router pretends the browser is at the given URL.
 function renderAt(url: string) {
   const router = createMemoryRouter(routes, { initialEntries: [url] })
   render(<RouterProvider router={router} />)
+}
+
+// Records a perfect quiz attempt in the fake backend
+async function passQuiz(lessonId: string) {
+  const answers = getQuiz(lessonId)!.questions.map((q) => q.answer)
+  await submitAttempt('test-learner', lessonId, answers)
 }
 
 test('home page lists both exams and their domains', () => {
@@ -26,7 +34,38 @@ test('unknown pages show "Page not found"', () => {
   expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
 })
 
-// The tests below need your parseFrontMatter and getAdjacentLessons to work.
+test('home page offers to start with the first lesson', async () => {
+  renderAt('/')
+
+  const link = await screen.findByRole('link', { name: /Start learning/ })
+  expect(link).toHaveAttribute('href', '/core1/2-networking/01-tcp-udp-ports')
+})
+
+test('after passing a lesson, home page shows progress and continues with the next one', async () => {
+  await passQuiz('core1-2-01')
+  renderAt('/')
+
+  const link = await screen.findByRole('link', { name: /Continue where you left off/ })
+  expect(link).toHaveAttribute('href', '/core1/2-networking/02-networking-hardware')
+  expect(screen.getByRole('progressbar', { name: 'Networking progress' })).toHaveAttribute(
+    'aria-valuenow',
+    '1',
+  )
+})
+
+test('domain page marks passed lessons as completed', async () => {
+  await passQuiz('core1-2-01')
+  renderAt('/core1/2-networking')
+
+  expect(await screen.findByText(/Completed:/)).toBeInTheDocument()
+})
+
+test('shows a warning banner when the server is down', async () => {
+  setServerDown(true)
+  renderAt('/')
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Progress unavailable')
+})
 
 test('domain page lists its lessons in order', () => {
   renderAt('/core1/2-networking')

@@ -3,18 +3,19 @@ import { Link, useParams } from 'react-router'
 import remarkGfm from 'remark-gfm'
 import { getDomain, getLesson, getLessonsInDomain, getQuiz, lessonUrl, quizUrl } from '../lib/content'
 import { getAdjacentLessons } from '../lib/navigation'
-import { getLessonProgress } from '../lib/progressStore'
+import { PASS_PERCENT, useProgress } from '../lib/useProgress'
 import NotFoundPage from './NotFoundPage'
 
 export default function LessonPage() {
   const { exam: examId = '', domain: domainSlug = '', lesson: slug = '' } = useParams()
+  const { lessons: allProgress } = useProgress()
   const domain = getDomain(examId, domainSlug)
   const lesson = getLesson(examId, domainSlug, slug)
   if (!domain || !lesson) return <NotFoundPage />
 
   const { previous, next } = getAdjacentLessons(getLessonsInDomain(examId, domainSlug), lesson.id)
   const quiz = getQuiz(lesson.id)
-  const progress = getLessonProgress(lesson.id)
+  const progress = allProgress[lesson.id]
 
   return (
     <article>
@@ -40,7 +41,7 @@ export default function LessonPage() {
         <section className="mt-10 rounded-lg border border-blue-200 bg-blue-50 p-5">
           <h2 className="text-lg font-semibold">Check your understanding</h2>
           <p className="mt-1 text-gray-700">
-            {quiz.questions.length} questions · score 80% or higher to complete this lesson.
+            {quiz.questions.length} questions · score {PASS_PERCENT}% or higher to complete this lesson.
           </p>
           <Link
             to={quizUrl(lesson)}

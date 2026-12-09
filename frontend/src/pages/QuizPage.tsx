@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
+import ProgressBar from '../components/ProgressBar'
 import QuestionCard from '../components/QuestionCard'
 import { getDomain, getLesson, getLessonsInDomain, getQuiz, lessonUrl } from '../lib/content'
 import { getAdjacentLessons } from '../lib/navigation'
-import { saveQuizResult } from '../lib/progressStore'
-import { PASS_MARK, type QuizResult, scoreQuiz } from '../lib/scoring'
+import { PASS_PERCENT, useProgress } from '../lib/useProgress'
 import type { Lesson, Quiz } from '../types/content'
+import type { AttemptResult } from '../types/progress'
 import NotFoundPage from './NotFoundPage'
 
 export default function QuizPage() {
@@ -19,12 +20,17 @@ export default function QuizPage() {
 }
 
 function QuizRunner({ lesson, quiz }: { lesson: Lesson; quiz: Quiz }) {
+  const { submitQuiz } = useProgress()
+
   // useState gives a component memory: a value plus a function to change it (which re-draws the page)
   const [index, setIndex] = useState(0) // which question we're on
   const [selected, setSelected] = useState<number | null>(null) // choice picked for this question
   const [checked, setChecked] = useState(false) // has this question been checked?
   const [answers, setAnswers] = useState<(number | null)[]>([]) // checked answers so far
-  const [result, setResult] = useState<QuizResult | null>(null) // set when the quiz is finished
+  const [finished, setFinished] = useState(false) // all questions answered?
+  const [submitting, setSubmitting] = useState(false) // waiting for the server to grade?
+  const [submitError, setSubmitError] = useState<string | null>(null)
+  const [result, setResult] = useState<AttemptResult | null>(null) // the server's grade
 
   const questions = quiz.questions
   const question = questions[index]
@@ -37,13 +43,25 @@ function QuizRunner({ lesson, quiz }: { lesson: Lesson; quiz: Quiz }) {
 
   function goToNext() {
     if (isLastQuestion) {
-      const finalResult = scoreQuiz(questions, answers)
-      saveQuizResult(lesson.id, finalResult.percent, finalResult.passed)
-      setResult(finalResult)
+      setFinished(true)
+      void submit()
     } else {
       setIndex(index + 1)
       setSelected(null)
       setChecked(false)
+    }
+  }
+
+  // Sends the answers to the server, which grades them and saves the attempt.
+  async function submit() {
+    setSubmitting(true)
+    setSubmitError(null)
+    try {
+      setResult(await submitQuiz(lesson.id, answers))
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -52,6 +70,8 @@ function QuizRunner({ lesson, quiz }: { lesson: Lesson; quiz: Quiz }) {
     setSelected(null)
     setChecked(false)
     setAnswers([])
+    setFinished(false)
+    setSubmitError(null)
     setResult(null)
   }
 
@@ -64,11 +84,21 @@ function QuizRunner({ lesson, quiz }: { lesson: Lesson; quiz: Quiz }) {
     </p>
   )
 
-  if (result) {
+  if (finished) {
     return (
       <>
         {header}
-        <QuizResults lesson={lesson} result={result} onRetry={restart} />
+        {result && <QuizResults lesson={lesson} result={result} onRetry={restart} />}
+        {submitting && <p className="mt-6 text-gray-600">Grading your quiz…</p>}
+        {submitError && (
+          <div role="alert" className="mt-6 rounded-lg border border-red-300 bg-red-50 p-5">
+            <p className="font-semibold text-red-800">Couldn't save your result.</p>
+            <p className="mt-1 text-gray-800">{submitError}</p>
+            <button type="button" onClick={() => void submit()} className={`mt-4 ${primaryButton}`}>
+              Try again
+            </button>
+          </div>
+        )}
       </>
     )
   }
@@ -76,7 +106,12 @@ function QuizRunner({ lesson, quiz }: { lesson: Lesson; quiz: Quiz }) {
   return (
     <>
       {header}
-      <ProgressBar current={index + 1} total={questions.length} />
+      <div className="mt-3">
+        <p className="mb-1 text-sm text-gray-600">
+          Question {index + 1} of {questions.length}
+        </p>
+        <ProgressBar value={index + 1} max={questions.length} label="Quiz progress" />
+      </div>
 
       <div className="mt-6">
         <QuestionCard
@@ -93,7 +128,12 @@ function QuizRunner({ lesson, quiz }: { lesson: Lesson; quiz: Quiz }) {
             {isLastQuestion ? 'See results' : 'Next question →'}
           </button>
         ) : (
-          <button type="button" onClick={checkAnswer} disabled={selected === null} className={primaryButton}>
+          <button
+            type="button"
+            onClick={checkAnswer}
+            disabled={selected === null}
+            className={primaryButton}
+          >
             Check answer
           </button>
         )}
@@ -102,25 +142,16 @@ function QuizRunner({ lesson, quiz }: { lesson: Lesson; quiz: Quiz }) {
   )
 }
 
-function ProgressBar({ current, total }: { current: number; total: number }) {
-  return (
-    <div className="mt-3">
-      <p className="text-sm text-gray-600">
-        Question {current} of {total}
-      </p>
-      <div className="mt-1 h-2 rounded-full bg-gray-200">
-        <div
-          className="h-2 rounded-full bg-blue-600 transition-all"
-          style={{ width: `${(current / total) * 100}%` }}
-        />
-      </div>
-    </div>
-  )
-}
-
-function QuizResults({ lesson, result, onRetry }: { lesson: Lesson; result: QuizResult; onRetry: () => void }) {
+function QuizResults({
+  lesson,
+  result,
+  onRetry,
+}: {
+  lesson: Lesson
+  result: AttemptResult
+  onRetry: () => void
+}) {
   const { next } = getAdjacentLessons(getLessonsInDomain(lesson.exam, lesson.domain), lesson.id)
-  const passPercent = Math.round(PASS_MARK * 100)
 
   return (
     <div className="mt-6 rounded-lg border border-gray-200 bg-white p-6 text-center">
@@ -133,7 +164,7 @@ function QuizResults({ lesson, result, onRetry }: { lesson: Lesson; result: Quiz
         <p className="mt-4 text-lg font-semibold text-green-700">Passed! Lesson complete. ✓</p>
       ) : (
         <p className="mt-4 text-lg font-semibold text-red-700">
-          Not quite — you need {passPercent}% to pass. Review the lesson and try again.
+          Not quite — you need {PASS_PERCENT}% to pass. Review the lesson and try again.
         </p>
       )}
 
