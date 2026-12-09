@@ -46,7 +46,7 @@ test('after passing a lesson, home page shows progress and continues with the ne
   renderAt('/')
 
   const link = await screen.findByRole('link', { name: /Continue where you left off/ })
-  expect(link).toHaveAttribute('href', '/core1/2-networking/02-networking-hardware')
+  expect(link).toHaveAttribute('href', '/core1/2-networking/02-wireless-networks')
   expect(screen.getByRole('progressbar', { name: 'Networking progress' })).toHaveAttribute(
     'aria-valuenow',
     '1',
@@ -73,13 +73,14 @@ test('domain page lists its lessons in order', () => {
   const links = screen.getAllByRole('link').map((link) => link.textContent)
   const lessonLinks = links.filter((text) => text?.includes('Objective'))
   expect(lessonLinks[0]).toContain('TCP, UDP, and Common Ports')
-  expect(lessonLinks[1]).toContain('Networking Hardware')
+  expect(lessonLinks[1]).toContain('Wireless Networks')
+  expect(lessonLinks[2]).toContain('Network Services')
 })
 
 test('lesson page shows the lesson with next/previous links', () => {
-  renderAt('/core1/2-networking/02-networking-hardware')
+  renderAt('/core1/2-networking/02-wireless-networks')
 
-  expect(screen.getByRole('heading', { level: 1, name: 'Networking Hardware' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: 'Wireless Networks' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: /← TCP, UDP, and Common Ports/ })).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: /Wireless Standards and Protocols →/ })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: /Network Services →/ })).toBeInTheDocument()
 })

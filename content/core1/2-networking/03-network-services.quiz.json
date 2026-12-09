@@ -1,0 +1,66 @@
+{
+  "lessonId": "core1-2-04",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Users can reach websites by typing an IP address, but not by typing a name like example.com. Which service is most likely failing?",
+      "choices": ["DHCP", "DNS", "NTP", "Syslog"],
+      "answer": 1,
+      "explanation": "DNS translates names into IP addresses. If IP addresses work but names don't, the connection is fine and DNS is the problem."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A company wants log messages from all its routers, switches, and servers collected in one place for troubleshooting. Which kind of server is needed?",
+      "choices": ["Syslog server", "Proxy server", "File server", "Database server"],
+      "answer": 0,
+      "explanation": "A syslog server gathers log messages from many devices into one central location."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Several users suddenly can't log in, and the logs show their computers' clocks are 15 minutes off from the server. Which service should be checked?",
+      "choices": ["DNS", "DHCP", "NTP", "SMTP"],
+      "answer": 2,
+      "explanation": "NTP keeps clocks in sync. Some authentication systems reject logins when clocks differ by more than a few minutes."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A small business wants one device that provides a firewall, intrusion prevention, anti-malware, and web filtering. What should it buy?",
+      "choices": ["Load balancer", "Spam gateway", "UTM appliance", "Print server"],
+      "answer": 2,
+      "explanation": "A UTM (unified threat management) appliance combines several security features in one box. That makes it popular with small businesses."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A popular website runs on four identical web servers. Which device spreads incoming visitors across them?",
+      "choices": ["Proxy server", "Load balancer", "Switch", "DHCP server"],
+      "answer": 1,
+      "explanation": "A load balancer spreads requests across several servers so none is overloaded. It also keeps the site up if one server fails."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "In AAA, which 'A' records what a user did after logging in?",
+      "choices": ["Authentication", "Authorization", "Accounting", "Availability"],
+      "answer": 2,
+      "explanation": "Accounting tracks activity. Authentication checks who you are, and authorization decides what you're allowed to do."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A homeowner has smart cameras, a smart thermostat, and a work laptop. What's the best practice for the smart devices?",
+      "choices": [
+        "Connect them directly to the laptop",
+        "Put them on a separate network or VLAN",
+        "Give them static public IP addresses",
+        "Disable DHCP on the router"
+      ],
+      "answer": 1,
+      "explanation": "IoT devices often have weak security. Keeping them on a separate network limits what an attacker can reach if one of them is compromised."
+    }
+  ]
+}

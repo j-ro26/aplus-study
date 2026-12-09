@@ -1,0 +1,66 @@
+{
+  "lessonId": "core1-2-05",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which DNS record type maps a name to an IPv6 address?",
+      "choices": ["A", "AAAA", "CNAME", "MX"],
+      "answer": 1,
+      "explanation": "AAAA records hold IPv6 addresses. A records hold IPv4 addresses."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A company moves its email to a new provider. Which DNS record must be updated so incoming email goes to the new mail servers?",
+      "choices": ["A", "CNAME", "MX", "AAAA"],
+      "answer": 2,
+      "explanation": "The MX (mail exchanger) record tells other mail servers where to deliver email for the domain."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which email security record lists the mail servers that are allowed to send email for a domain?",
+      "choices": ["DKIM", "SPF", "DMARC", "CNAME"],
+      "answer": 1,
+      "explanation": "SPF lists the authorized sending servers. DKIM adds a digital signature, and DMARC tells receivers what to do when checks fail."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A network printer must always get the same IP address from DHCP. What should be configured?",
+      "choices": ["A DHCP exclusion", "A DHCP reservation", "A shorter lease", "A larger scope"],
+      "answer": 1,
+      "explanation": "A reservation ties a specific IP address to the printer's MAC address, so DHCP always gives it the same address."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Two servers use static IP addresses that fall inside the DHCP scope. How do you stop DHCP from handing those addresses to other devices?",
+      "choices": ["Create an exclusion", "Create a reservation", "Shorten the lease time", "Add an MX record"],
+      "answer": 0,
+      "explanation": "An exclusion tells DHCP never to hand out those addresses, which prevents IP conflicts with the static servers."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What is the correct order of the DHCP process?",
+      "choices": [
+        "Discover, Offer, Request, Acknowledge",
+        "Request, Offer, Discover, Acknowledge",
+        "Offer, Discover, Acknowledge, Request",
+        "Discover, Request, Offer, Acknowledge"
+      ],
+      "answer": 0,
+      "explanation": "Remember DORA: the client Discovers a server, the server Offers an address, the client Requests it, and the server Acknowledges."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A remote employee needs secure access to files on the office network from home. What should be set up?",
+      "choices": ["A VLAN", "A client-to-site VPN", "A CNAME record", "A load balancer"],
+      "answer": 1,
+      "explanation": "A client-to-site (remote access) VPN creates an encrypted tunnel from the employee's computer to the office network. VLANs only divide networks within a site."
+    }
+  ]
+}

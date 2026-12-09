@@ -1,0 +1,66 @@
+{
+  "lessonId": "core1-2-06",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user can't reach anything on the network. Running ipconfig shows the address 169.254.33.10. What is the most likely cause?",
+      "choices": [
+        "The DNS server is down",
+        "The computer couldn't get an address from a DHCP server",
+        "The default gateway is wrong",
+        "The computer has a static IP address"
+      ],
+      "answer": 1,
+      "explanation": "169.254.x.x is an APIPA address, which Windows assigns itself when no DHCP server answers. Check the connection and the DHCP server."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which of these is a private IPv4 address?",
+      "choices": ["8.8.8.8", "172.20.5.4", "172.40.5.4", "203.0.113.7"],
+      "answer": 1,
+      "explanation": "172.16.0.0 through 172.31.255.255 is a private range, so 172.20.5.4 is private. 172.40.5.4 falls outside that range."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A computer can reach other computers on its own network but can't reach any website, even by IP address. Which setting is most likely wrong?",
+      "choices": ["Subnet mask", "Default gateway", "DNS server", "MAC address"],
+      "answer": 1,
+      "explanation": "The default gateway is the router that leads off the local network. If it's wrong, local traffic still works but nothing outside the network does."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which is the correctly shortened form of 2001:0db8:0000:0000:0000:0000:0000:0005?",
+      "choices": ["2001:db8::5", "2001:db8:5", "2001::db8::5", "21:db8::5"],
+      "answer": 0,
+      "explanation": "Drop the leading zeros (0db8 becomes db8) and replace the one run of all-zero groups with ::. The :: can only be used once per address."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "How many bits long is an IPv6 address?",
+      "choices": ["32", "48", "64", "128"],
+      "answer": 3,
+      "explanation": "IPv6 addresses are 128 bits. IPv4 addresses are 32 bits, and MAC addresses are 48 bits."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which kind of device should usually have a static IP address?",
+      "choices": ["A visitor's phone", "An employee's laptop", "A network printer", "A tablet on guest Wi-Fi"],
+      "answer": 2,
+      "explanation": "Printers and servers need an address that never changes so other devices can always find them. Laptops and phones normally use DHCP."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A technician wants to test the computer's own network software without using the network. Which address should they ping?",
+      "choices": ["127.0.0.1", "169.254.0.1", "192.168.1.1", "255.255.255.0"],
+      "answer": 0,
+      "explanation": "127.0.0.1 is the IPv4 loopback address, which always means this computer. The IPv6 equivalent is ::1."
+    }
+  ]
+}

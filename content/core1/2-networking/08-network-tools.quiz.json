@@ -1,0 +1,61 @@
+{
+  "lessonId": "core1-2-08",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A technician needs to find which of 48 unlabeled cables in a wiring closet runs to office 214. Which tool should they use?",
+      "choices": ["Crimper", "Toner probe", "Loopback plug", "Wi-Fi analyzer"],
+      "answer": 1,
+      "explanation": "The toner sends a signal down the cable from the office end, and the probe beeps when it's near the right cable in the closet."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which tool attaches an RJ45 connector to the end of an Ethernet cable?",
+      "choices": ["Punchdown tool", "Crimper", "Cable tester", "Network tap"],
+      "answer": 1,
+      "explanation": "A crimper presses the RJ45 connector's pins into the wires. A punchdown tool is for patch panels and wall jacks."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A technician is installing a new wall jack and needs to seat each wire into the keystone jack. Which tool is used?",
+      "choices": ["Punchdown tool", "Crimper", "Toner probe", "Cable stripper"],
+      "answer": 0,
+      "explanation": "A punchdown tool pushes wires into keystone jacks, patch panels, and 110 blocks, then trims the excess."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A newly made patch cable doesn't work. Which tool checks whether each wire is connected correctly end to end?",
+      "choices": ["Loopback plug", "Cable tester", "Wi-Fi analyzer", "Toner probe"],
+      "answer": 1,
+      "explanation": "A cable tester checks the wire map, finding breaks, shorts, and wires in the wrong order."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A technician suspects the network port on a desktop's motherboard is dead. Which tool tests the port by itself, without the rest of the network?",
+      "choices": ["Loopback plug", "Network tap", "Crimper", "Punchdown tool"],
+      "answer": 0,
+      "explanation": "A loopback plug sends the port's signal straight back to it, which shows whether the port itself works."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Users report slow Wi-Fi in one area of an office. Which tool helps check for channel overlap and weak signal?",
+      "choices": ["Cable tester", "Toner probe", "Wi-Fi analyzer", "Loopback plug"],
+      "answer": 2,
+      "explanation": "A Wi-Fi analyzer shows nearby networks, the channels they use, and signal strength. That makes it easy to spot interference and dead spots."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "The security team wants a copy of all traffic passing over one network link, without interrupting the connection. What device should be installed?",
+      "choices": ["Network tap", "Loopback plug", "Hub", "Toner probe"],
+      "answer": 0,
+      "explanation": "A network tap copies all traffic on a link to a monitoring device while the connection keeps working normally."
+    }
+  ]
+}
