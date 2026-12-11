@@ -1,0 +1,81 @@
+{
+  "lessonId": "core1-3-06",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A company's servers must keep running even if a power supply fails. What should they have?",
+      "choices": ["A modular power supply", "Redundant power supplies", "An 80 PLUS Bronze power supply", "A 20+4 pin connector"],
+      "answer": 1,
+      "explanation": "Redundant power supplies let a second PSU carry the load if one fails. The failed one can often be replaced while the server keeps running."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which power supply output voltage provides most of the power to the CPU and graphics card?",
+      "choices": ["3.3 V", "5 V", "12 V", "120 V"],
+      "answer": 2,
+      "explanation": "The 12 V rail powers the most power-hungry parts: the CPU, graphics card, drive motors, and fans. 120 V is wall (AC) power, not a PSU output."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A technician wants a power supply where unused cables can be removed to improve airflow. What type should they buy?",
+      "choices": ["Redundant", "Modular", "Auto-switching", "Single-rail"],
+      "answer": 1,
+      "explanation": "A modular power supply has detachable cables, so only the needed ones are plugged in. That reduces clutter and improves airflow."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A computer from the United States is being set up in Germany, where outlets supply 230 VAC. Its power supply has a manual voltage switch set to 115 V. What should the technician do?",
+      "choices": [
+        "Plug it in; power supplies adjust automatically",
+        "Set the switch to 230 V before plugging it in",
+        "Replace the 20+4 pin connector",
+        "Use a 3.3 V adapter"
+      ],
+      "answer": 1,
+      "explanation": "A manual switch must match the wall voltage. Running a PSU set to 115 V on 230 V can destroy it. Auto-switching PSUs don't have this switch."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Why does a motherboard power connector have a detachable 4-pin section (20+4 pin)?",
+      "choices": [
+        "So it fits both older 20-pin and modern 24-pin motherboards",
+        "So it can power the graphics card",
+        "To switch between 120 V and 240 V input",
+        "To connect a second power supply"
+      ],
+      "answer": 0,
+      "explanation": "Modern boards use a 24-pin connector and older boards used 20 pins. The detachable 4 pins let one connector fit either."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What does an 80 PLUS certification on a power supply mean?",
+      "choices": [
+        "It delivers at least 80 watts",
+        "It is at least 80% efficient at converting wall power",
+        "It has at least 80 connectors",
+        "It runs 80 degrees cooler than other PSUs"
+      ],
+      "answer": 1,
+      "explanation": "80 PLUS certifies that at least 80% of the wall power becomes usable DC power, with less wasted as heat. Higher tiers like Gold are more efficient."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A user adds a powerful new graphics card, and the PC now shuts off during games. Temperatures are normal. What is the most likely cause?",
+      "choices": [
+        "The power supply's wattage is too low for the new card",
+        "The RAM is single-channel",
+        "The monitor's refresh rate is too high",
+        "The CMOS battery is dead"
+      ],
+      "answer": 0,
+      "explanation": "Graphics cards draw a lot of power under load. If the PSU can't supply enough, the PC shuts down. Choose a PSU with enough wattage and headroom."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "lessonId": "core1-3-07",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "An HR department worries that confidential pages are left sitting in the shared printer's tray. Which feature solves this?",
+      "choices": ["Duplex printing", "Secured prints", "Audit logs", "Scan to email"],
+      "answer": 1,
+      "explanation": "Secured prints hold the job until the user is at the printer and releases it with a PIN or badge, so pages never sit unattended."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A graphic designer needs printed pages to look exactly the same on every printer the company owns. Which driver type should be used?",
+      "choices": ["PCL", "PostScript", "A USB driver", "A generic text-only driver"],
+      "answer": 1,
+      "explanation": "PostScript is device-independent, so a page looks the same on any PostScript printer. PCL is fast for office documents but can vary slightly between models."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A new multifunction device can't send scans to email, though printing works. What must be configured on the device?",
+      "choices": [
+        "The mail server (SMTP) settings",
+        "The duplex setting",
+        "A PostScript driver",
+        "The ADF tray"
+      ],
+      "answer": 0,
+      "explanation": "Scan to email sends the scan as an email attachment, so the device needs the mail server (SMTP) settings."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Users can only print to a printer while one coworker's computer is turned on. How is the printer most likely connected?",
+      "choices": [
+        "It's shared from that coworker's computer",
+        "It's connected to a print server",
+        "It's connected by Ethernet with a static IP",
+        "It uses badging"
+      ],
+      "answer": 0,
+      "explanation": "With a printer share, jobs go through the computer the printer is attached to. When that computer is off, nobody can print."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A user needs to scan pages from a thick, bound book. Which part of the multifunction device should they use?",
+      "choices": ["The automatic document feeder", "The flatbed scanner", "The duplex unit", "The output tray"],
+      "answer": 1,
+      "explanation": "A book can't go through the automatic document feeder. The flatbed lets you lay it open on the glass one page at a time."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A manager wants a record of which employees printed and copied documents, and when. Which feature provides this?",
+      "choices": ["Audit logs", "Secured prints", "Orientation settings", "Firmware updates"],
+      "answer": 0,
+      "explanation": "Audit logs record who used the device, what they did (print, copy, scan, fax), and when."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A newly unboxed laser printer makes a grinding noise and won't print. What should the technician check first?",
+      "choices": [
+        "Whether all packing tape, foam, and shipping locks were removed",
+        "Whether the firmware is the latest version",
+        "Whether the PostScript driver is installed",
+        "Whether audit logging is enabled"
+      ],
+      "answer": 0,
+      "explanation": "Leftover packing material or shipping locks inside a new printer can block moving parts. Removing all of it is part of unboxing properly."
+    }
+  ]
+}

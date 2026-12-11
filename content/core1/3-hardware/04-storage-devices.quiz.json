@@ -1,0 +1,66 @@
+{
+  "lessonId": "core1-3-04",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A video editor needs the fastest possible drive for a new desktop that has an M.2 slot supporting PCIe. What should they buy?",
+      "choices": ["A 7,200 RPM HDD", "A 2.5-inch SATA SSD", "An NVMe M.2 SSD", "An mSATA SSD"],
+      "answer": 2,
+      "explanation": "NVMe SSDs use PCIe lanes and are many times faster than SATA SSDs, which top out around 600 MB/s. HDDs are slower still."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A technician installs a new NVMe M.2 SSD in a laptop. It fits the slot, but the laptop doesn't detect it. What is the most likely cause?",
+      "choices": [
+        "The M.2 slot only supports SATA drives",
+        "NVMe drives need a SATA power cable",
+        "The laptop needs more RAM",
+        "The drive must be formatted before it can be detected"
+      ],
+      "answer": 0,
+      "explanation": "M.2 slots can support SATA, NVMe, or both. An NVMe drive in a SATA-only slot may fit but won't be detected. Check the documentation before buying."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which hard drive spindle speed is most typical for an enterprise server drive?",
+      "choices": ["5,400 RPM", "7,200 RPM", "15,000 RPM", "900 RPM"],
+      "answer": 2,
+      "explanation": "Enterprise server drives often spin at 10,000 or 15,000 RPM for faster access. 5,400 RPM is common in laptops and 7,200 RPM in desktops."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A server has four 2 TB drives in RAID 5. About how much usable storage does it have?",
+      "choices": ["2 TB", "4 TB", "6 TB", "8 TB"],
+      "answer": 2,
+      "explanation": "RAID 5 uses one drive's worth of space for parity, so four 2 TB drives give about 6 TB usable."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which drive interface is designed mainly for servers and enterprise storage?",
+      "choices": ["SAS", "mSATA", "USB 2.0", "eSATA"],
+      "answer": 0,
+      "explanation": "SAS (Serial Attached SCSI) is built for servers and heavy workloads. SAS controllers can also run SATA drives."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A customer needs a lot of cheap storage for archiving old video files, and speed isn't important. Which drive is the best value?",
+      "choices": ["A large HDD", "An NVMe SSD", "An mSATA SSD", "A RAID 0 array of SSDs"],
+      "answer": 0,
+      "explanation": "HDDs cost much less per gigabyte than SSDs, which makes them the best value when capacity matters more than speed."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Which optical disc holds about 25 GB on a single layer?",
+      "choices": ["CD", "DVD", "Blu-ray", "Dual-layer DVD"],
+      "answer": 2,
+      "explanation": "A single-layer Blu-ray holds 25 GB. A CD holds 700 MB, a DVD 4.7 GB, and a dual-layer DVD 8.5 GB."
+    }
+  ]
+}

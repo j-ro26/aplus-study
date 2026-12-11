@@ -1,0 +1,66 @@
+{
+  "lessonId": "core1-3-01",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A photographer needs a monitor with the most accurate colors and wide viewing angles. Which LCD panel type should they choose?",
+      "choices": ["TN", "IPS", "VA", "CCFL"],
+      "answer": 1,
+      "explanation": "IPS panels are known for the best color accuracy and viewing angles. TN is fastest and cheapest, VA has the best contrast, and CCFL is a type of backlight, not a panel."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which display technology has pixels that produce their own light, so it needs no backlight?",
+      "choices": ["IPS", "Mini-LED", "OLED", "TN"],
+      "answer": 2,
+      "explanation": "Each OLED pixel emits its own light and turns fully off for black. IPS, TN, and Mini-LED are all LCDs, which need a backlight."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A gamer wants motion to look smoother. Which display attribute should be higher?",
+      "choices": ["Color gamut", "Refresh rate", "Pixel density", "Viewing angle"],
+      "answer": 1,
+      "explanation": "Refresh rate, in hertz, is how many times per second the image is redrawn. A 144 Hz display looks smoother than a 60 Hz one."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "An older laptop with a CCFL-backlit screen shows only a very dim image. Which part most likely failed?",
+      "choices": ["The digitizer", "The inverter", "The touch controller", "The OLED layer"],
+      "answer": 1,
+      "explanation": "CCFL backlights need an inverter to convert DC power to AC. When the inverter fails, the backlight goes out and the image is very dim."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Two monitors are both 1920×1080. One is 24 inches and the other is 15 inches. Which statement is true?",
+      "choices": [
+        "The 15-inch monitor has a higher pixel density",
+        "The 24-inch monitor has a higher pixel density",
+        "They have the same pixel density",
+        "The 24-inch monitor has more pixels"
+      ],
+      "answer": 0,
+      "explanation": "Both have the same number of pixels, but the 15-inch screen packs them into a smaller space, so it has more pixels per inch (PPI)."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A design team needs displays that can show a wide range of vivid colors. Which specification describes that range?",
+      "choices": ["Refresh rate", "Color gamut", "Response time", "Resolution"],
+      "answer": 1,
+      "explanation": "Color gamut is the range of colors a display can show, often given as a percentage of standards such as sRGB or DCI-P3."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A customer wants an LCD TV with better contrast than a typical LCD, but is worried about OLED burn-in. What should a technician suggest?",
+      "choices": ["A Mini-LED display", "A TN display", "A CCFL display", "A lower-resolution display"],
+      "answer": 0,
+      "explanation": "Mini-LED is an LCD whose backlight has thousands of tiny LEDs in local-dimming zones. That greatly improves contrast without OLED's burn-in risk."
+    }
+  ]
+}
