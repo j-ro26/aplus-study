@@ -1,0 +1,81 @@
+{
+  "lessonId": "core1-3-03",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A customer wants to add memory to their laptop, which has an open memory slot. Which form factor should the technician buy?",
+      "choices": ["DIMM", "SODIMM", "M.2", "mSATA"],
+      "answer": 1,
+      "explanation": "Laptops use the smaller SODIMM form factor. DIMMs are for desktops, and M.2 and mSATA are storage form factors."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A technician tries to install a DDR4 DIMM in a motherboard with DDR5 slots, and it won't go in. Why?",
+      "choices": [
+        "The notch is in a different position, so the generations aren't interchangeable",
+        "DDR4 sticks have more pins than DDR5",
+        "The slot needs to be unlocked in the BIOS first",
+        "DDR4 is only made as SODIMMs"
+      ],
+      "answer": 0,
+      "explanation": "Each DDR generation has its notch in a different place, so a stick physically won't fit the wrong slot. Both DDR4 and DDR5 DIMMs have 288 pins."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A company is buying a database server where memory errors must be detected and corrected automatically. What should it use?",
+      "choices": ["Non-ECC RAM", "ECC RAM", "SODIMM RAM", "Single-channel RAM"],
+      "answer": 1,
+      "explanation": "ECC RAM detects and corrects single-bit memory errors as they happen. The server's motherboard and CPU must also support ECC."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user installs two matching 8 GB sticks in a desktop, but the system reports single-channel mode. What is the most likely fix?",
+      "choices": [
+        "Replace them with one 16 GB stick",
+        "Move the sticks to the slots the motherboard manual specifies for dual-channel",
+        "Enable ECC in the BIOS",
+        "Install a SODIMM adapter"
+      ],
+      "answer": 1,
+      "explanation": "Dual-channel only works when the sticks are in the right pair of slots, often color-coded. The motherboard manual shows which slots to use."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What is the standard operating voltage of DDR5 memory?",
+      "choices": ["1.1 V", "1.2 V", "1.5 V", "3.3 V"],
+      "answer": 0,
+      "explanation": "DDR5 runs at 1.1 V, lower than DDR4 (1.2 V) and DDR3 (1.5 V). Each generation uses less power."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A user says their new DDR5 desktop has ECC memory because DDR5 includes on-die ECC. Is that correct?",
+      "choices": [
+        "Yes, all DDR5 is ECC RAM",
+        "No. On-die ECC only corrects errors inside each chip; true ECC RAM is a separate module type",
+        "Yes, but only in dual-channel mode",
+        "No, because DDR5 has no error correction at all"
+      ],
+      "answer": 1,
+      "explanation": "DDR5's on-die ECC fixes some errors inside each memory chip, but it doesn't protect data on its way to the CPU. Only modules sold as ECC RAM do that."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A customer wants more RAM in a very thin laptop. The manual shows no memory slots. What is the most likely reason?",
+      "choices": [
+        "The RAM is soldered to the motherboard and can't be upgraded",
+        "The laptop uses DIMMs under the keyboard",
+        "The laptop uses ECC RAM only",
+        "The RAM is stored on the SSD"
+      ],
+      "answer": 0,
+      "explanation": "Many thin laptops have RAM soldered directly to the motherboard. It can't be removed or upgraded, so check before promising an upgrade."
+    }
+  ]
+}

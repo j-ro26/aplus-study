@@ -1,0 +1,112 @@
+{
+  "id": "core1-3-review",
+  "title": "Hardware Domain Review",
+  "fromLessons": 10,
+  "questions": [
+    {
+      "id": "q1",
+      "lessonId": "core1-3-01",
+      "type": "single",
+      "prompt": "A conference room monitor is viewed by people sitting all around a table. The current budget monitor looks washed out from the sides. Which panel type would fix this?",
+      "choices": ["TN", "IPS", "A lower refresh rate panel", "A CCFL-backlit TN panel"],
+      "answer": 1,
+      "explanation": "IPS panels have wide viewing angles, so the picture looks right from the side. TN panels have the worst viewing angles."
+    },
+    {
+      "id": "q2",
+      "lessonId": "core1-3-02",
+      "type": "single",
+      "prompt": "A technician terminates one end of a new patch cable using T568B. What should be on the other end to make a standard straight-through cable?",
+      "choices": ["T568A", "T568B", "Either one, it doesn't matter", "An RJ11 connector"],
+      "answer": 1,
+      "explanation": "A straight-through cable uses the same standard on both ends. T568A on one end and T568B on the other makes a crossover cable."
+    },
+    {
+      "id": "q3",
+      "lessonId": "core1-3-02",
+      "type": "single",
+      "prompt": "Network cable must run underground between a building and a detached garage, without any conduit. What type of cable should be used?",
+      "choices": ["Plenum-rated", "Direct burial", "Standard indoor UTP", "Multimode patch cable"],
+      "answer": 1,
+      "explanation": "Direct burial cable has a tough, waterproof jacket made to be buried in the ground without conduit."
+    },
+    {
+      "id": "q4",
+      "lessonId": "core1-3-03",
+      "type": "single",
+      "prompt": "A customer wants to move the DDR4 SODIMMs from an old laptop into a new laptop that uses DDR5 SODIMMs. What should the technician tell them?",
+      "choices": [
+        "They will work, just more slowly",
+        "They won't work, because DDR generations aren't interchangeable",
+        "They will work if dual-channel is turned off",
+        "They will work after a BIOS update"
+      ],
+      "answer": 1,
+      "explanation": "Each DDR generation is keyed differently and electrically different. A DDR4 module can't be used in a DDR5 slot."
+    },
+    {
+      "id": "q5",
+      "lessonId": "core1-3-04",
+      "type": "single",
+      "prompt": "A storage array must keep working even if any two of its drives fail at the same time. Which RAID level should be used?",
+      "choices": ["RAID 0", "RAID 1", "RAID 5", "RAID 6"],
+      "answer": 3,
+      "explanation": "RAID 6 uses double parity, so any two drives can fail. RAID 5 survives only one failure, and RAID 0 has no protection at all."
+    },
+    {
+      "id": "q6",
+      "lessonId": "core1-3-05",
+      "type": "single",
+      "prompt": "A new CPU fits the motherboard's socket, but the computer won't start with it installed. The motherboard was made before this CPU was released. What is the most likely fix?",
+      "choices": [
+        "Update the BIOS/UEFI to a version that supports the new CPU",
+        "Replace the power supply",
+        "Enable Secure Boot",
+        "Install ECC RAM"
+      ],
+      "answer": 0,
+      "explanation": "A matching socket isn't enough. Older boards often need a BIOS/UEFI update to support newer CPUs; check the motherboard's CPU support list."
+    },
+    {
+      "id": "q7",
+      "lessonId": "core1-3-05",
+      "type": "single",
+      "prompt": "A company wants to stop employees from booting office desktops from USB flash drives, and stop them from undoing that setting. What should the technician do?",
+      "choices": [
+        "Disable USB booting in the BIOS/UEFI and set a BIOS password",
+        "Enable the TPM",
+        "Install a capture card",
+        "Set the RAM to single-channel"
+      ],
+      "answer": 0,
+      "explanation": "Boot options and USB permissions in the BIOS/UEFI can block USB booting. A BIOS (supervisor) password stops users from changing it back."
+    },
+    {
+      "id": "q8",
+      "lessonId": "core1-3-06",
+      "type": "single",
+      "prompt": "An old IDE hard drive needs power from a modern power supply. Which power connector does it use?",
+      "choices": ["SATA power", "Molex", "8-pin PCIe", "24-pin main"],
+      "answer": 1,
+      "explanation": "Molex is the older 4-pin power connector used by older drives and some fans. SATA power is for SATA drives."
+    },
+    {
+      "id": "q9",
+      "lessonId": "core1-3-07",
+      "type": "single",
+      "prompt": "An office with 20 network printers wants to manage print queues and printer drivers from one central place. What should it use?",
+      "choices": ["A print server", "A printer share on one user's PC", "USB connections to each PC", "Secured prints"],
+      "answer": 0,
+      "explanation": "A print server manages queues and drivers for many printers centrally. Sharing from a user's PC depends on that PC staying on."
+    },
+    {
+      "id": "q10",
+      "lessonId": "core1-3-08",
+      "type": "single",
+      "prompt": "A busy laser printer has reached the page count where the manufacturer recommends replacing the fuser and rollers. What should the technician install?",
+      "choices": ["A maintenance kit", "A new ribbon", "A new printhead", "Thermal paper"],
+      "answer": 0,
+      "explanation": "A laser printer maintenance kit contains the parts that wear with use, usually the fuser and rollers. Reset the page counter afterward."
+    }
+  ]
+}

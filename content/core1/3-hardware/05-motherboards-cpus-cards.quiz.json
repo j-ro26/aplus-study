@@ -1,0 +1,71 @@
+{
+  "lessonId": "core1-3-05",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user installs a hypervisor, but it says hardware virtualization isn't available. The CPU supports it. What should the technician check?",
+      "choices": [
+        "Whether VT-x or AMD-V is enabled in the BIOS/UEFI",
+        "Whether Secure Boot is turned off",
+        "Whether the RAM is in dual-channel mode",
+        "Whether the boot password is set"
+      ],
+      "answer": 0,
+      "explanation": "The CPU's virtualization feature (Intel VT-x or AMD-V) is often turned off by default and has to be enabled in the BIOS/UEFI."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which motherboard form factor is the smallest?",
+      "choices": ["ATX", "microATX", "Mini-ITX", "Extended ATX"],
+      "answer": 2,
+      "explanation": "Mini-ITX boards are 6.7 × 6.7 inches, for compact PCs. microATX is up to 9.6 × 9.6 inches and ATX is 12 × 9.6 inches."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A user's computer won't upgrade to Windows 11 because of a security requirement. Which chip must be present and enabled?",
+      "choices": ["HSM", "TPM 2.0", "CMOS", "NIC"],
+      "answer": 1,
+      "explanation": "Windows 11 requires TPM 2.0, a security chip that stores encryption keys. It may need to be turned on in the BIOS/UEFI."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "An administrator wants to stop anyone from changing the BIOS/UEFI settings, while still letting users start the computer normally. What should be set?",
+      "choices": ["A boot password", "A BIOS (supervisor) password", "Secure Boot", "USB permissions"],
+      "answer": 1,
+      "explanation": "A BIOS (supervisor or setup) password protects the firmware settings. A boot password would stop users from starting the computer at all."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which BIOS/UEFI feature only allows trusted, digitally signed boot loaders to run, helping block rootkits?",
+      "choices": ["Secure Boot", "Temperature monitoring", "Boot order", "Fan curves"],
+      "answer": 0,
+      "explanation": "Secure Boot checks that the boot loader is signed by a trusted source before letting it run, so malware that loads before the OS can't start."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A streamer wants to record gameplay from a separate game console on their PC. Which expansion card do they need?",
+      "choices": ["Sound card", "Capture card", "Network interface card", "RAID card"],
+      "answer": 1,
+      "explanation": "A capture card takes video from an outside source, such as a console or camera, so the PC can record or stream it."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A technician removes a CPU cooler to clean it. What must they do before reinstalling it?",
+      "choices": [
+        "Apply fresh thermal paste",
+        "Update the BIOS",
+        "Replace the CPU",
+        "Install a new heat sink"
+      ],
+      "answer": 0,
+      "explanation": "Removing the cooler breaks the layer of thermal paste. Clean off the old paste and apply a small amount of new paste so heat transfers properly."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "lessonId": "core1-3-08",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A shipping company prints invoices on three-part carbonless forms. Which type of printer is required?",
+      "choices": ["Laser", "Inkjet", "Thermal", "Impact"],
+      "answer": 3,
+      "explanation": "Impact printers strike the paper, so the force transfers through every layer of a multipart form. Other printer types can't print multiple copies at once."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A laser printer shows a 'maintenance kit due' message. What should the technician do after installing the kit?",
+      "choices": [
+        "Reset the maintenance page counter",
+        "Run the printhead cleaning utility",
+        "Replace the ribbon",
+        "Load thermal paper"
+      ],
+      "answer": 0,
+      "explanation": "A maintenance kit replaces wear parts such as the fuser and rollers. Resetting the page counter clears the message and starts counting toward the next kit."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A receipt printer prints faint, patchy text even with a fresh roll of the correct paper. What should be cleaned?",
+      "choices": ["The fuser", "The heating element", "The ink cartridge", "The toner drum"],
+      "answer": 1,
+      "explanation": "Thermal printers print by heating special paper. Residue on the heating element causes faint or missing printing, and it can be cleaned with isopropyl alcohol."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which tool should be used to clean spilled toner inside a laser printer?",
+      "choices": ["A regular household vacuum", "Compressed air only", "A toner vacuum", "A damp paper towel"],
+      "answer": 2,
+      "explanation": "A toner vacuum has a special filter that traps the fine toner particles. A regular vacuum blows them back into the air."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "After installing new ink cartridges, an inkjet printer's lines and colors look slightly out of line. What should be done?",
+      "choices": [
+        "Calibrate (align) the printheads",
+        "Install a maintenance kit",
+        "Replace the fuser",
+        "Switch to multipart paper"
+      ],
+      "answer": 0,
+      "explanation": "Printhead alignment (calibration) lines up the colors and positions after new cartridges are installed. Many printers prompt for it automatically."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A store tries to print receipts on ordinary printer paper in its direct thermal printer, and nothing appears. Why?",
+      "choices": [
+        "Thermal printers need special heat-sensitive paper",
+        "The ink cartridge is empty",
+        "The ribbon needs replacing",
+        "The toner must be shaken first"
+      ],
+      "answer": 0,
+      "explanation": "Direct thermal printers have no ink or toner. They darken a coating on special thermal paper, so plain paper stays blank."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A dot matrix printer's output has become faint and hard to read. What is the most likely fix?",
+      "choices": ["Replace the ribbon", "Replace the toner", "Clean the heating element", "Align the printheads"],
+      "answer": 0,
+      "explanation": "Impact printers strike an inked ribbon. As the ribbon dries out, printing gets faint, so replacing it is the usual fix."
+    }
+  ]
+}
