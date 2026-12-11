@@ -1,0 +1,71 @@
+{
+  "lessonId": "core2-1-02",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A technician is installing Windows on a new 4 TB drive and needs all of the space usable in one partition. Which partition style should be used?",
+      "choices": ["GPT", "MBR", "FAT32", "Extended"],
+      "answer": 0,
+      "explanation": "MBR can only address 2 TB. GPT supports far larger disks and is required for UEFI booting."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "During Windows setup on a server with a RAID controller, the installer says no drives were found. What should the technician do?",
+      "choices": [
+        "Load the RAID controller's third-party driver during setup",
+        "Format the drives as FAT32 first",
+        "Switch to a clean install",
+        "Replace the drives"
+      ],
+      "answer": 0,
+      "explanation": "Some storage controllers need their driver loaded during setup. Without it, the installer can't see the drives."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A company ships new laptops straight from the vendor to remote employees. They configure themselves with company apps and settings the first time they connect. What is this called?",
+      "choices": ["Zero-touch deployment", "Clean install", "Repair installation", "Multiboot"],
+      "answer": 0,
+      "explanation": "Zero-touch deployment, such as Windows Autopilot, sets up a device automatically for the user without IT handling it."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user's Windows system files are damaged, but they want to keep their files and installed apps. Which installation type fits?",
+      "choices": ["Repair installation", "Clean install", "Recovery partition factory reset", "Image deployment"],
+      "answer": 0,
+      "explanation": "A repair installation reinstalls the OS files while keeping the user's files and apps. A clean install or factory reset would erase them."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "An IT team needs to set up 300 identical computers with the same OS, apps, and settings as quickly as possible. What should they use?",
+      "choices": ["Image deployment", "Clean install on each one by hand", "In-place upgrade", "Multiboot"],
+      "answer": 0,
+      "explanation": "Image deployment copies one prepared image, with the OS, apps, and settings already configured, onto many computers quickly and consistently."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A computer has no USB ports available, but its network card supports booting from the network. Which technology can start the OS installer over the network?",
+      "choices": ["PXE", "GPT", "exFAT", "BitLocker"],
+      "answer": 0,
+      "explanation": "PXE (Preboot Execution Environment) lets the network card load an installer from a deployment server, with no media needed."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "What is the difference between a quick format and a full format?",
+      "choices": [
+        "A full format also scans the drive for bad sectors",
+        "A quick format erases more data",
+        "A full format installs the operating system",
+        "A quick format converts MBR to GPT"
+      ],
+      "answer": 0,
+      "explanation": "Both create a fresh file system, but a full format also checks the whole drive for bad sectors, so it takes much longer."
+    }
+  ]
+}

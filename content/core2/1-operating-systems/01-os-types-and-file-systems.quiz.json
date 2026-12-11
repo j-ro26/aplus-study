@@ -1,0 +1,71 @@
+{
+  "lessonId": "core2-1-01",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user can't copy a 6 GB video file to their USB flash drive, though the drive has 50 GB free. What is the most likely cause?",
+      "choices": [
+        "The drive is formatted FAT32, which can't store files over 4 GB",
+        "The drive is formatted NTFS",
+        "The drive is formatted exFAT",
+        "USB drives can't hold video files"
+      ],
+      "answer": 0,
+      "explanation": "FAT32 can't store any single file larger than 4 GB. Reformatting the drive as exFAT (after backing up its contents) removes that limit."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A user needs a USB drive that works on both their Windows PC and their Mac, and can hold files larger than 4 GB. Which file system should they use?",
+      "choices": ["exFAT", "FAT32", "APFS", "ext4"],
+      "answer": 0,
+      "explanation": "exFAT works on both Windows and macOS and has no 4 GB file limit. APFS and ext4 aren't readable on Windows by default."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What is the default file system for a modern Windows system drive?",
+      "choices": ["NTFS", "APFS", "ext4", "FAT32"],
+      "answer": 0,
+      "explanation": "Windows installs to NTFS, which supports file permissions, encryption, and very large files."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A school wants low-cost laptops for students that mainly use a web browser and cloud apps. Which operating system are these devices most likely to run?",
+      "choices": ["ChromeOS", "macOS", "iPadOS", "Windows Server"],
+      "answer": 0,
+      "explanation": "ChromeOS runs on Chromebooks. It's built around the Chrome browser and cloud apps, and it's simple and inexpensive, which is why schools use it."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A company still runs an operating system that has reached end-of-life. What is the biggest risk?",
+      "choices": [
+        "It no longer receives security updates",
+        "It will delete files automatically",
+        "It can no longer connect to Wi-Fi",
+        "It will run more slowly every day"
+      ],
+      "answer": 0,
+      "explanation": "After end-of-life, the vendor stops releasing patches. New security flaws stay unfixed, leaving the systems exposed."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which file system is the default on modern Macs and iPhones?",
+      "choices": ["APFS", "NTFS", "XFS", "ReFS"],
+      "answer": 0,
+      "explanation": "APFS (Apple File System) is the default for macOS, iOS, and iPadOS. It's designed for SSDs and supports encryption and snapshots."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Which pair of file systems is most commonly used by Linux?",
+      "choices": ["ext4 and XFS", "NTFS and ReFS", "APFS and exFAT", "FAT32 and NTFS"],
+      "answer": 0,
+      "explanation": "ext4 is a common Linux default, and XFS is a high-performance Linux file system used by default on some distributions."
+    }
+  ]
+}

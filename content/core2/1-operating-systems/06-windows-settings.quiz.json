@@ -1,0 +1,71 @@
+{
+  "lessonId": "core2-1-06",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user received an email attachment that appears as 'invoice.pdf' but is actually a program. Which setting would help the user see the file's real type?",
+      "choices": [
+        "Turn off 'Hide extensions for known file types' in File Explorer Options",
+        "Turn on USB selective suspend",
+        "Turn on fast startup",
+        "Change the power plan to Balanced"
+      ],
+      "answer": 0,
+      "explanation": "File extensions are hidden by default, so 'invoice.pdf.exe' can look like 'invoice.pdf'. Showing extensions reveals the real type."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A user wants their laptop to save all work and use no battery while packed in a bag for several days. Which power option fits best?",
+      "choices": ["Hibernate", "Sleep", "Standby", "A Balanced power plan"],
+      "answer": 0,
+      "explanation": "Hibernate saves the contents of RAM to the drive and powers off completely, so it uses no power. Sleep and standby keep RAM powered."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A USB barcode scanner keeps disconnecting after sitting idle for a few minutes. Which power setting should the technician try turning off?",
+      "choices": ["USB selective suspend", "Hibernate", "Fast startup", "Indexing Options"],
+      "answer": 0,
+      "explanation": "USB selective suspend lets Windows power down idle USB devices. Turning it off keeps the scanner powered."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user needs to turn on the Hyper-V Windows feature. Which Control Panel applet has the 'Turn Windows features on or off' option?",
+      "choices": ["Programs and Features", "Sound", "Mail", "Indexing Options"],
+      "answer": 0,
+      "explanation": "Programs and Features is where you uninstall or repair programs and turn optional Windows features on or off."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Windows search no longer finds files that the user knows are in their Documents folder. Which Control Panel applet can rebuild the search index?",
+      "choices": ["Indexing Options", "Internet Options", "Devices and Printers", "User Accounts"],
+      "answer": 0,
+      "explanation": "Indexing Options controls which locations Windows indexes for fast search, and it can rebuild a broken index."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A video-calling app shows a black screen instead of the camera image, but the camera works in the built-in Camera app. Where should the technician check first?",
+      "choices": [
+        "The Privacy settings for camera permission",
+        "The Gaming settings",
+        "The Time and Language settings",
+        "The Mail applet"
+      ],
+      "answer": 0,
+      "explanation": "Privacy settings control which apps may use the camera. The video-calling app may not have permission."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A company requires browsers to use a proxy server. In Control Panel, which applet contains the proxy (LAN) settings?",
+      "choices": ["Internet Options", "Sound", "Programs and Features", "Indexing Options"],
+      "answer": 0,
+      "explanation": "Internet Options has a Connections tab with LAN (proxy) settings. Proxy settings can also be set in Settings > Network and Internet."
+    }
+  ]
+}

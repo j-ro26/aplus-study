@@ -1,0 +1,68 @@
+{
+  "lessonId": "core2-1-10",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user tries to install a 64-bit-only application on an older computer and gets an error. The computer runs a 32-bit version of Windows. What is the problem?",
+      "choices": [
+        "A 32-bit OS can't run 64-bit applications",
+        "The computer needs a dedicated graphics card",
+        "The installer must be run from an ISO",
+        "64-bit apps only run on macOS"
+      ],
+      "answer": 0,
+      "explanation": "A 64-bit OS can run both 64-bit and most 32-bit apps, but a 32-bit OS can't run 64-bit apps at all."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "An engineer's new CAD software runs very slowly on a laptop with integrated graphics. What upgrade most directly addresses the requirement?",
+      "choices": [
+        "A computer with a dedicated graphics card and enough VRAM",
+        "A larger monitor",
+        "A faster network connection",
+        "A 32-bit operating system"
+      ],
+      "answer": 0,
+      "explanation": "3D and CAD apps usually need a dedicated graphics card with its own VRAM. Integrated graphics share system RAM and have less power."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A vendor provides software as a .iso file, and the computer has no disc drive. How can the technician install it?",
+      "choices": [
+        "Mount the ISO so it appears as a virtual drive",
+        "Rename the file to .exe",
+        "Copy it into the Windows folder",
+        "It can't be installed without a disc drive"
+      ],
+      "answer": 0,
+      "explanation": "Windows can mount an ISO file as a virtual DVD drive, so its installer can run without a physical disc."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A licensed engineering program won't start unless a small USB device is plugged in. What is this device?",
+      "choices": ["An external hardware token (dongle)", "A USB hub", "A network adapter", "An ISO file"],
+      "answer": 0,
+      "explanation": "Some software requires a physical hardware token, often a USB dongle, to prove it's licensed."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Before rolling out a new cloud backup app to every employee, the IT team asks whether it will slow the internet connection for the whole office. Which impact area is this?",
+      "choices": ["Network", "Device", "Operation", "Licensing"],
+      "answer": 0,
+      "explanation": "Concerns about bandwidth and firewall changes are network impacts. Device impacts are about the computer itself."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A company wants every new laptop to already have its standard office apps installed when it's set up. Which distribution method fits best?",
+      "choices": ["Image deployment", "Physical media on each laptop", "Downloading from a search result", "Mounting an ISO on each laptop"],
+      "answer": 0,
+      "explanation": "Including the apps in a prepared system image means every computer deployed from it already has them."
+    }
+  ]
+}

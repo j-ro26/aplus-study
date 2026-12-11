@@ -1,0 +1,74 @@
+{
+  "lessonId": "core2-1-04",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "An application crashed overnight and the user doesn't know why. Which tool should a technician check first for error details?",
+      "choices": ["Event Viewer", "Disk Cleanup", "Task Scheduler", "Certificate Manager"],
+      "answer": 0,
+      "explanation": "Event Viewer (eventvwr.msc) keeps logs of errors, warnings, and other events, so it shows what happened and when."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "After a driver update, a user's webcam stopped working. Which tool lets the technician roll back the driver?",
+      "choices": ["Device Manager", "Performance Monitor", "Disk Management", "Resource Monitor"],
+      "answer": 0,
+      "explanation": "Device Manager (devmgmt.msc) lets you update, roll back, or disable drivers for each device."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A newly installed second hard drive doesn't appear in File Explorer. Which tool should be used to initialize and format it?",
+      "choices": ["Disk Management", "Device Manager", "Registry Editor", "System Information"],
+      "answer": 0,
+      "explanation": "Disk Management (diskmgmt.msc) initializes new drives, creates and formats partitions, and assigns drive letters."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A computer takes several minutes to become usable after signing in. Where can the technician quickly disable unnecessary programs that launch at sign-in?",
+      "choices": ["The Startup tab in Task Manager", "Disk Cleanup", "Certificate Manager", "Event Viewer"],
+      "answer": 0,
+      "explanation": "Task Manager's Startup tab lists apps that launch at sign-in and lets you disable them."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A technician needs a backup script to run automatically every night at 2 a.m. Which tool should be used?",
+      "choices": ["Task Scheduler", "Task Manager", "System Configuration", "Performance Monitor"],
+      "answer": 0,
+      "explanation": "Task Scheduler (taskschd.msc) runs programs or scripts automatically at set times or when certain events happen."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A technician wants the PC to boot into Safe Mode on the next restart. Which tool can set this?",
+      "choices": ["System Configuration (msconfig)", "Disk Cleanup (cleanmgr)", "Resource Monitor (resmon)", "Certificate Manager (certmgr.msc)"],
+      "answer": 0,
+      "explanation": "System Configuration's Boot tab has a Safe boot option. It changes how Windows starts on the next restart."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Before editing a setting with regedit, what should a technician do first?",
+      "choices": [
+        "Back up the registry",
+        "Defragment the drive",
+        "Disable all startup apps",
+        "Run Disk Cleanup"
+      ],
+      "answer": 0,
+      "explanation": "The registry holds Windows' settings, and a wrong change can stop Windows from working. Back it up first so it can be restored."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Task Manager shows high disk use, but the technician needs to see exactly which files each process is reading and writing. Which tool gives this extra detail?",
+      "choices": ["Resource Monitor (resmon.exe)", "Disk Cleanup (cleanmgr.exe)", "Certificate Manager (certmgr.msc)", "Task Scheduler (taskschd.msc)"],
+      "answer": 0,
+      "explanation": "Resource Monitor shows more detail than Task Manager, including which processes are using which files, network connections, and memory."
+    }
+  ]
+}

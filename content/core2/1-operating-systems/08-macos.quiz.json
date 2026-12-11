@@ -1,0 +1,79 @@
+{
+  "lessonId": "core2-1-08",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A Mac user wants automatic backups to an external drive with the ability to restore older versions of files. Which built-in feature should they use?",
+      "choices": ["Time Machine", "FileVault", "Spotlight", "Mission Control"],
+      "answer": 0,
+      "explanation": "Time Machine is macOS's built-in backup. It backs up automatically and can restore earlier versions of files."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A company requires all laptop drives to be encrypted in case a laptop is stolen. Which macOS feature provides full-disk encryption?",
+      "choices": ["FileVault", "Keychain", "Time Machine", "Finder"],
+      "answer": 0,
+      "explanation": "FileVault encrypts the whole drive, much like BitLocker on Windows. Keychain stores passwords, not the disk."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A user downloaded a .dmg file. What usually happens next to install the app?",
+      "choices": [
+        "Open the disk image and drag the app into the Applications folder",
+        "Run it from Terminal with chkdsk",
+        "Copy it into /System",
+        "Rename it to .exe"
+      ],
+      "answer": 0,
+      "explanation": "A .dmg is a disk image. It mounts like a drive, and the app inside is usually dragged into Applications."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "An app on a Mac has frozen and won't respond. Which keyboard shortcut opens the Force Quit window?",
+      "choices": ["Command + Option + Esc", "Command + Space", "Ctrl + Shift + Esc", "Command + Tab"],
+      "answer": 0,
+      "explanation": "Command + Option + Esc opens Force Quit Applications. Command + Space opens Spotlight, and Ctrl + Shift + Esc is Task Manager on Windows."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A Mac's external drive is showing errors. Which tool can check and repair it using First Aid?",
+      "choices": ["Disk Utility", "Keychain Access", "Mission Control", "The Dock"],
+      "answer": 0,
+      "explanation": "Disk Utility formats, partitions, and repairs disks. Its First Aid feature checks for and fixes errors."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A user starts writing an email on their iPhone and wants to finish it on their Mac. Which macOS feature makes this possible?",
+      "choices": ["Continuity", "FileVault", "Time Machine", "Disk Utility"],
+      "answer": 0,
+      "explanation": "Continuity, including Handoff, lets Apple devices work together, such as continuing a task from an iPhone on a Mac."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Where does macOS store app settings and caches for just one user?",
+      "choices": ["/Users/username/Library", "/System", "/Applications", "/Library"],
+      "answer": 0,
+      "explanation": "Each user's Library folder, inside their home folder, holds that user's app settings and caches. /Library is shared by all users."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "What is Apple's Rapid Security Response?",
+      "choices": [
+        "Urgent security fixes delivered between regular macOS updates",
+        "A backup feature",
+        "A password manager",
+        "A way to search for files"
+      ],
+      "answer": 0,
+      "explanation": "Rapid Security Response lets Apple send important security fixes quickly, without waiting for the next full macOS update."
+    }
+  ]
+}
