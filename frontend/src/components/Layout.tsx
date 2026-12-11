@@ -6,14 +6,18 @@ import { useProgress } from '../lib/useProgress'
 export default function Layout() {
   return (
     <ProgressProvider>
-      <div className="min-h-screen bg-gray-50 text-gray-900">
+      <div className="min-h-screen bg-slate-950 text-slate-50">
         {/* print:hidden — leave the site header off printed pages and PDFs */}
-        <header className="border-b border-gray-200 bg-white print:hidden">
+        <header className="border-b border-slate-800 bg-slate-900 print:hidden">
           <nav className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-            <Link to="/" className="text-lg font-bold text-blue-700">
+            <Link to="/" className="flex items-center gap-2 text-lg font-bold text-slate-50">
+              {/* A terminal-style prompt for the "coding" look; hidden from screen readers */}
+              <span aria-hidden="true" className="font-mono text-emerald-400">
+                &gt;_
+              </span>
               A+ Study
             </Link>
-            <Link to="/history" className="text-sm font-medium text-gray-700 hover:text-blue-700">
+            <Link to="/history" className="text-sm font-medium text-slate-300 hover:text-sky-300">
               Quiz history
             </Link>
           </nav>
@@ -33,8 +37,8 @@ function ServerStatusBanner() {
   if (status !== 'error') return null
 
   return (
-    <div role="alert" className="border-b border-amber-300 bg-amber-50 print:hidden">
-      <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-3 px-4 py-3 text-sm text-amber-900">
+    <div role="alert" className="border-b border-amber-800 bg-amber-950/40 print:hidden">
+      <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-3 px-4 py-3 text-sm text-amber-200">
         <span className="flex-1">
           <strong>Progress unavailable.</strong> {error} Lessons still work, but quiz results won't be
           saved.
@@ -42,7 +46,7 @@ function ServerStatusBanner() {
         <button
           type="button"
           onClick={retry}
-          className="rounded border border-amber-400 bg-white px-3 py-1 font-medium hover:bg-amber-100"
+          className="rounded border border-amber-600 bg-slate-900 px-3 py-1 font-medium hover:bg-amber-900/40"
         >
           Try again
         </button>

@@ -22,7 +22,7 @@ export default function QuizPage() {
       key={lesson.id}
       quizId={lesson.id}
       header={
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-slate-400">
           <Link to={lessonUrl(lesson)} className="hover:underline">
             {lesson.title}
           </Link>{' '}
@@ -41,9 +41,9 @@ function LessonOutcome({ lesson, result }: { lesson: Lesson; result: AttemptResu
   return (
     <>
       {result.passed ? (
-        <p className="mt-4 text-lg font-semibold text-green-700">Passed! Lesson complete. ✓</p>
+        <p className="mt-4 text-lg font-semibold text-emerald-400">Passed! Lesson complete. ✓</p>
       ) : (
-        <p className="mt-4 text-lg font-semibold text-red-700">
+        <p className="mt-4 text-lg font-semibold text-rose-400">
           Not quite — you need {PASS_PERCENT}% to pass. Review the lesson and try again.
         </p>
       )}

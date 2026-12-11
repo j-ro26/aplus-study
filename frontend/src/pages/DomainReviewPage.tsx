@@ -23,7 +23,7 @@ export default function DomainReviewPage() {
       quizId={review.id}
       header={
         <>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-slate-400">
             <Link to={`/${examId}/${domainSlug}`} className="hover:underline">
               {domain.number} {domain.title}
             </Link>{' '}
@@ -55,11 +55,11 @@ function ReviewOutcome({
   return (
     <>
       {result.passed ? (
-        <p className="mt-4 text-lg font-semibold text-green-700">
+        <p className="mt-4 text-lg font-semibold text-emerald-400">
           Passed! You're ready to move on to the next domain. ✓
         </p>
       ) : (
-        <p className="mt-4 text-lg font-semibold text-red-700">
+        <p className="mt-4 text-lg font-semibold text-rose-400">
           Not yet — you need {PASS_PERCENT}%. Study the lessons marked "Needs review" below, then
           try again. Each attempt mixes in different lesson questions.
         </p>

@@ -26,7 +26,7 @@ export default function QuestionCard({ question, order, selected, checked, onSel
               checked={selected === i}
               disabled={checked}
               onChange={() => onSelect(i)}
-              className="h-4 w-4 shrink-0 accent-blue-700"
+              className="h-4 w-4 shrink-0 accent-sky-400"
             />
             <span className="flex-1">{question.choices[i]}</span>
             {checked && i === question.answer && <span aria-hidden="true">✓</span>}
@@ -39,12 +39,12 @@ export default function QuestionCard({ question, order, selected, checked, onSel
         // role="status" makes screen readers announce the feedback when it appears
         <div
           role="status"
-          className={`mt-5 rounded-lg border p-4 ${isCorrect ? 'border-green-300 bg-green-50' : 'border-red-300 bg-red-50'}`}
+          className={`mt-5 rounded-lg border p-4 ${isCorrect ? 'border-emerald-800 bg-emerald-950/40' : 'border-rose-800 bg-rose-950/40'}`}
         >
-          <p className={`font-semibold ${isCorrect ? 'text-green-800' : 'text-red-800'}`}>
+          <p className={`font-semibold ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}`}>
             {isCorrect ? 'Correct!' : 'Not quite.'}
           </p>
-          <p className="mt-1 text-gray-800">{question.explanation}</p>
+          <p className="mt-1 text-slate-200">{question.explanation}</p>
         </div>
       )}
     </fieldset>
@@ -54,9 +54,9 @@ export default function QuestionCard({ question, order, selected, checked, onSel
 function choiceClasses(i: number, answer: number, selected: number | null, checked: boolean): string {
   const base = 'flex items-center gap-3 rounded-lg border px-4 py-3'
   if (!checked) {
-    return `${base} cursor-pointer bg-white ${selected === i ? 'border-blue-500 ring-1 ring-blue-500' : 'border-gray-200 hover:border-blue-400'}`
+    return `${base} cursor-pointer bg-slate-900 ${selected === i ? 'border-sky-400 ring-1 ring-sky-400' : 'border-slate-800 hover:border-sky-500'}`
   }
-  if (i === answer) return `${base} border-green-500 bg-green-50`
-  if (i === selected) return `${base} border-red-500 bg-red-50`
-  return `${base} border-gray-200 bg-white text-gray-500`
+  if (i === answer) return `${base} border-emerald-500 bg-emerald-950/40`
+  if (i === selected) return `${base} border-rose-500 bg-rose-950/40`
+  return `${base} border-slate-800 bg-slate-900 text-slate-400`
 }
