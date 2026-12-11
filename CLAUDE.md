@@ -1,7 +1,7 @@
-﻿# A+ Study â€” CLAUDE.md
+# A+ Study — CLAUDE.md
 
 ## What this project is
-A full-stack web app for studying the CompTIA A+ exams â€” **Core 1 (220-1201)** and **Core 2 (220-1202)** â€” inspired by freeCodeCamp:
+A full-stack web app for studying the CompTIA A+ exams — **Core 1 (220-1201)** and **Core 2 (220-1202)** — inspired by freeCodeCamp:
 structured lessons in order, a short quiz after each lesson, and progress tracking.
 
 The owner is a **CS student and beginner developer** aiming to become a software engineer. The project doubles as a
@@ -18,7 +18,7 @@ learning exercise in full-stack development and in working with AI coding tools.
 The owner writes some of the code themselves so they actually learn it. **They had never coded before this project.**
 - Break exercises into numbered **Steps** (continuing the numbering across phases), each a tiny function that
   introduces **one new concept** at a time, building on earlier steps.
-- Each step's comment must: state the goal with input â†’ output examples, **explain every piece of new syntax**
+- Each step's comment must: state the goal with input → output examples, **explain every piece of new syntax**
   in plain words, show a similar (not identical) example, and say how to check it.
 - Exercises live in `frontend/src/practice/`, **separate from the app**: the app uses its own working versions in
   `src/lib/`, so unfinished steps never block a phase. The owner works through steps at their own pace.
@@ -26,11 +26,11 @@ The owner writes some of the code themselves so they actually learn it. **They h
 - `src/practice/` is excluded from `npm test`, the TypeScript build, and lint. Every step has its own tests in a
   `describe('Step N: ...')` block, runnable with `npm run practice -- -t "Step N:"` (the colon stops "Step 1" matching "Step 10").
 - Claude writes the "glue" code that combines the steps, labeled `Written by Claude`, with comments.
-- Progress: Steps 1â€“2 done; Steps 3â€“10 open.
+- Progress: Steps 1–2 done; Steps 3–10 open.
 - Before committing, verify every step is solvable: temporarily fill in answers, run all tests, then restore the stubs.
   Never commit the answers.
 - Concepts covered so far: functions, parameters, types, return, ===, math, if, null, `|` types, arrays,
-  for loops, let/const, string methods, &&, slice, Number/NaN, indexOf, trim, chaining (Steps 1â€“10).
+  for loops, let/const, string methods, &&, slice, Number/NaN, indexOf, trim, chaining (Steps 1–10).
 - **Do not fill in `TODO(you)` code** unless the owner explicitly asks for the solution. If they're stuck, give a bigger hint first.
 - When the owner finishes, review their code like a friendly senior engineer: what's good, what could be better, and why.
 - Good candidates: scoring logic, progress calculations, simple API routes, validation. Bad candidates: build config, boilerplate.
@@ -39,13 +39,13 @@ The owner writes some of the code themselves so they actually learn it. **They h
 | Layer | Tool | What it does here |
 |---|---|---|
 | Frontend | **React** | Builds the UI out of reusable pieces ("components"). |
-| Frontend | **TypeScript** | JavaScript with types â€” catches mistakes before the code runs. |
+| Frontend | **TypeScript** | JavaScript with types — catches mistakes before the code runs. |
 | Frontend | **Vite** | Dev server and build tool for the frontend. |
-| Frontend | **React Router** | Moves between pages (home â†’ domain â†’ lesson â†’ quiz) without reloading. |
+| Frontend | **React Router** | Moves between pages (home → domain → lesson → quiz) without reloading. |
 | Frontend | **Tailwind CSS** | Styling with small utility classes in the markup. |
 | Backend | **Python 3 + FastAPI** | Our server: API endpoints for progress, quiz grading, and accounts. |
 | Backend | **SQLModel** | Lets Python code talk to the database using classes instead of raw SQL (built on SQLAlchemy). |
-| Database | **SQLite** â†’ **PostgreSQL** | SQLite (a single file) for development; PostgreSQL when deployed. |
+| Database | **SQLite** → **PostgreSQL** | SQLite (a single file) for development; PostgreSQL when deployed. |
 | Content | **Markdown + JSON** | Lessons are `.md` files; quizzes are `.json` files. Content lives apart from code. |
 | Testing | **Vitest** (frontend), **pytest** (backend) | Automated tests. |
 | Linting | **Oxlint** (frontend), **Ruff** (backend) | Catches style problems and common bugs. |
@@ -66,7 +66,7 @@ npm run build      # production build into dist/
 Backend (run inside `backend/`):
 ```
 py -m venv .venv                 # create the virtual environment (first time only)
-.venv\Scripts\activate           # activate it (PowerShell) â€” do this each new terminal
+.venv\Scripts\activate           # activate it (PowerShell) — do this each new terminal
 pip install -r requirements.txt  # install dependencies
 fastapi dev app/main.py          # dev server at http://localhost:8000 (API docs at /docs)
 pytest                           # run tests
@@ -77,51 +77,51 @@ ruff format .                    # auto-format code (run before committing)
 ## Folder structure
 ```
 aplus-study/
-â”œâ”€ CLAUDE.md
-â”œâ”€ README.md
-â”œâ”€ content/                    # study material â€” no code here
-â”‚  â”œâ”€ curriculum.json          # exams and domains (titles, objective numbers, exam weights)
-â”‚  â”œâ”€ core1/
-â”‚  â”‚  â”œâ”€ 1-mobile-devices/
-â”‚  â”‚  â”‚  â”œâ”€ 01-laptop-hardware.md
-â”‚  â”‚  â”‚  â””â”€ 01-laptop-hardware.quiz.json
-â”‚  â”‚  â”œâ”€ 2-networking/
-â”‚  â”‚  â”œâ”€ 3-hardware/
-â”‚  â”‚  â”œâ”€ 4-virtualization-cloud/
-â”‚  â”‚  â””â”€ 5-troubleshooting/
-â”‚  â””â”€ core2/
-â”‚     â”œâ”€ 1-operating-systems/
-â”‚     â”œâ”€ 2-security/
-â”‚     â”œâ”€ 3-software-troubleshooting/
-â”‚     â””â”€ 4-operational-procedures/
-â”œâ”€ frontend/                   # React app (what users see)
-â”‚  â”œâ”€ package.json
-â”‚  â”œâ”€ index.html
-â”‚  â””â”€ src/
-â”‚     â”œâ”€ main.tsx              # entry point, creates the router
-â”‚     â”œâ”€ routes.tsx            # URL â†’ page mapping
-â”‚     â”œâ”€ pages/                # one component per screen
-â”‚     â”œâ”€ components/           # reusable UI pieces
-â”‚     â”œâ”€ lib/                  # logic with no UI (content loading, API calls, scoring)
-â”‚     â”œâ”€ practice/             # the owner's step-by-step coding exercises (not used by the app)
-â”‚     â””â”€ types/                # shared TypeScript types
-â””â”€ backend/                    # Python API (the server)
-   â”œâ”€ requirements.txt
-   â”œâ”€ app/
-   â”‚  â”œâ”€ main.py               # creates the FastAPI app, includes routers
-   â”‚  â”œâ”€ database.py           # database connection/session
-   â”‚  â”œâ”€ models.py             # database tables (SQLModel classes)
-   â”‚  â”œâ”€ routers/              # endpoints grouped by topic (progress.py, quizzes.py, auth.py)
-   â”‚  â””â”€ services/             # business logic with no HTTP details (grading, progress math)
-   â””â”€ tests/                   # pytest tests (test_*.py)
+├─ CLAUDE.md
+├─ README.md
+├─ content/                    # study material — no code here
+│  ├─ curriculum.json          # exams and domains (titles, objective numbers, exam weights)
+│  ├─ core1/
+│  │  ├─ 1-mobile-devices/
+│  │  │  ├─ 01-laptop-hardware.md
+│  │  │  └─ 01-laptop-hardware.quiz.json
+│  │  ├─ 2-networking/
+│  │  ├─ 3-hardware/
+│  │  ├─ 4-virtualization-cloud/
+│  │  └─ 5-troubleshooting/
+│  └─ core2/
+│     ├─ 1-operating-systems/
+│     ├─ 2-security/
+│     ├─ 3-software-troubleshooting/
+│     └─ 4-operational-procedures/
+├─ frontend/                   # React app (what users see)
+│  ├─ package.json
+│  ├─ index.html
+│  └─ src/
+│     ├─ main.tsx              # entry point, creates the router
+│     ├─ routes.tsx            # URL → page mapping
+│     ├─ pages/                # one component per screen
+│     ├─ components/           # reusable UI pieces
+│     ├─ lib/                  # logic with no UI (content loading, API calls, scoring)
+│     ├─ practice/             # the owner's step-by-step coding exercises (not used by the app)
+│     └─ types/                # shared TypeScript types
+└─ backend/                    # Python API (the server)
+   ├─ requirements.txt
+   ├─ app/
+   │  ├─ main.py               # creates the FastAPI app, includes routers
+   │  ├─ database.py           # database connection/session
+   │  ├─ models.py             # database tables (SQLModel classes)
+   │  ├─ routers/              # endpoints grouped by topic (progress.py, quizzes.py, auth.py)
+   │  └─ services/             # business logic with no HTTP details (grading, progress math)
+   └─ tests/                   # pytest tests (test_*.py)
 ```
 
 ## Conventions
 **Frontend (TypeScript)**
 - Components: PascalCase file and name (`QuestionCard.tsx`), function components only.
 - Other files: camelCase (`progressApi.ts`).
-- Frontend tests sit next to the file they test: `scoring.ts` â†’ `scoring.test.ts`.
-- All calls to the backend go through `src/lib/api.ts` â€” components never call `fetch` directly.
+- Frontend tests sit next to the file they test: `scoring.ts` → `scoring.test.ts`.
+- All calls to the backend go through `src/lib/api.ts` — components never call `fetch` directly.
 - Lesson content is read only through `src/lib/content.ts` (Vite bundles `content/**/*.md` via `import.meta.glob`).
 - Lesson URLs are `/:exam/:domain/:lesson`, matching the folder and file names in `content/`.
 - Quiz URLs add `/quiz`; a domain review is at `/:exam/:domain/review`; quiz history is `/history` and
@@ -148,7 +148,7 @@ aplus-study/
   (JSON columns) so a quiz can be reviewed later.
 - `services/quizzes.py` checks the question set the browser sends (`select_questions`): every required question,
   exactly `pick` from the pool, no repeats or questions from other quizzes.
-- The backend reads quiz answers from `content/` (`app/services/quizzes.py`) â€” never trust a score sent by the browser.
+- The backend reads quiz answers from `content/` (`app/services/quizzes.py`) — never trust a score sent by the browser.
 - Tables are created at startup (`create_db_and_tables`). No migrations yet: if a model changes, either delete
   `backend/aplus.db` during development or add the column with a one-off `ALTER TABLE` to keep the owner's progress
   (done Dec 2026 for `question_ids`/`answers`). Add Alembic before real users have data.
@@ -165,9 +165,9 @@ aplus-study/
   order: 3
   ---
   ```
-- Quiz format: one quiz per lesson, next to it, named after the lesson file (`01-tcp-udp-ports.md` â†’ `01-tcp-udp-ports.quiz.json`).
-  `answer` is the 0-based index of the correct choice. Aim for 5â€“8 scenario-style questions, each with an explanation.
-  `src/lib/content.test.ts` validates every lesson and quiz file â€” run `npm test` after editing content.
+- Quiz format: one quiz per lesson, next to it, named after the lesson file (`01-tcp-udp-ports.md` → `01-tcp-udp-ports.quiz.json`).
+  `answer` is the 0-based index of the correct choice. Aim for 5–8 scenario-style questions, each with an explanation.
+  `src/lib/content.test.ts` validates every lesson and quiz file — run `npm test` after editing content.
 - **New content files need both dev servers restarted.** Vite doesn't watch `content/` for new files (it's outside
   `frontend/`), and the backend caches quizzes at startup (`load_quiz_specs`). Edits to existing files show up; new
   files don't until restart. Remind the owner after adding lessons.
@@ -188,13 +188,13 @@ aplus-study/
   ```
 - **Domain review** (optional, one per domain): `domain-review.json` in the domain folder. Id `<exam>-<domain number>-review`
   (e.g. `core1-2-review`), a `title`, `fromLessons` (how many random lesson questions to add, currently 10), and
-  ~10 new `questions` in the quiz question format. Review questions must be new â€” not copies of lesson questions
+  ~10 new `questions` in the quiz question format. Review questions must be new — not copies of lesson questions
   (the content test checks prompts). Mix topics from across the domain.
 - **Content must be original.** Write questions from the official exam objectives; never copy real exam questions
-  ("brain dumps") â€” that violates CompTIA's policy.
+  ("brain dumps") — that violates CompTIA's policy.
 - **Lesson ids are permanent.** Saved progress is keyed by lesson id, so never change or reuse an id, even when a
   lesson is renamed, renumbered, or moved. New lessons take the next unused number (e.g. `core1-2-09`), so ids
-  don't always match file order â€” that's fine.
+  don't always match file order — that's fine.
 - Follow the official **220-1201 / 220-1202 (V15)** objectives. Core 1 source: *CompTIA A+ 220-1201 V15 Exam
   Objectives Document Version 4.0* (domain weights 13/23/25/11/28%). Notes: 2.2 still lists "802.11 standards" (keep
   the 802.11 table); SNMP is not on the 2.1 port list; Core 1 has no troubleshooting-methodology objective.
@@ -210,16 +210,16 @@ aplus-study/
 - Never commit `node_modules/`, `.venv/`, `dist/`, database files, or `.env` files (see `.gitignore`).
 
 ## Roadmap
-**Status (Dec 2026):** Phases 0â€“3 done and merged. Content: Core 1 Networking (2.1â€“2.8), Hardware (3.1â€“3.8), and Troubleshooting (5.1â€“5.6) complete, each with a 20-question domain review; Domains 1 and 4 and all of Core 2 empty. Quiz history with print/PDF done.
-- **Phase 0 â€” Setup:** scaffold `frontend/` (Vite + React + TS + Tailwind + Router + Vitest) and `backend/` (FastAPI + pytest).
+**Status (Dec 2026):** Phases 0–3 done and merged. Content: **all of Core 1 complete** (Domains 1–5, 28 lessons), each domain with a 20-question review; Core 2 empty. Quiz history with print/PDF done.
+- **Phase 0 — Setup:** scaffold `frontend/` (Vite + React + TS + Tailwind + Router + Vitest) and `backend/` (FastAPI + pytest).
   Frontend shows "Hello A+"; backend `/health` returns `{"status": "ok"}`.
-- **Phase 1 â€” Lessons (frontend):** load content, home page listing Core 1/Core 2 domains, lesson page rendering Markdown,
-  next/previous navigation. 2â€“3 sample lessons.
-- **Phase 2 â€” Quizzes (frontend):** quiz page, answer checking, score + explanations, pass mark (80%) to complete a lesson.
+- **Phase 1 — Lessons (frontend):** load content, home page listing Core 1/Core 2 domains, lesson page rendering Markdown,
+  next/previous navigation. 2–3 sample lessons.
+- **Phase 2 — Quizzes (frontend):** quiz page, answer checking, score + explanations, pass mark (80%) to complete a lesson.
   Progress kept in memory/localStorage for now.
-- **Phase 3 â€” Backend + database:** FastAPI endpoints and SQLite tables for progress and quiz attempts; frontend saves
+- **Phase 3 — Backend + database:** FastAPI endpoints and SQLite tables for progress and quiz attempts; frontend saves
   progress through the API. Progress bars per domain and exam, "continue where you left off".
-- **Phase 4 â€” Accounts:** sign up / log in in FastAPI (hashed passwords, tokens); progress tied to each user.
-- **Phase 5 â€” Practice exams & launch:** timed mixed-question practice exams, review missed questions, mobile layout,
+- **Phase 4 — Accounts:** sign up / log in in FastAPI (hashed passwords, tokens); progress tied to each user.
+- **Phase 5 — Practice exams & launch:** timed mixed-question practice exams, review missed questions, mobile layout,
   dark mode, deploy (frontend + backend + PostgreSQL).
 - **Ongoing:** write lesson + quiz content for every exam objective.
