@@ -1,0 +1,81 @@
+{
+  "lessonId": "core1-1-01",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "After replacing a laptop's screen, the user's Wi-Fi signal is much weaker than before. What should the technician check first?",
+      "choices": [
+        "The Wi-Fi antenna wires and their connections to the wireless card",
+        "The laptop's RAM",
+        "The keyboard ribbon cable",
+        "The battery health report"
+      ],
+      "answer": 0,
+      "explanation": "Wi-Fi antennas usually run around the screen. Screen work can loosen, swap, or pinch the antenna wires, which weakens the signal."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Where are a laptop's Wi-Fi antennas usually located?",
+      "choices": [
+        "Around the display, in the lid",
+        "Under the keyboard",
+        "Next to the battery",
+        "Inside the power adapter"
+      ],
+      "answer": 0,
+      "explanation": "The top of the open lid is the highest point of the laptop, so antennas run up around the display to get the best signal."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A technician is disassembling a laptop and removing screws of several different lengths. What is the best practice?",
+      "choices": [
+        "Keep track of where each screw came from",
+        "Put all screws in one cup",
+        "Replace them all with the longest screw",
+        "Leave the screws out to save time"
+      ],
+      "answer": 0,
+      "explanation": "Laptop screws differ in length, and a long screw in the wrong hole can damage the motherboard. A magnetic mat or labeled layout keeps track of them."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "On a Windows laptop, which command creates a report showing how the battery's current capacity compares to its original capacity?",
+      "choices": ["ipconfig /all", "powercfg /batteryreport", "chkdsk /f", "sfc /scannow"],
+      "answer": 1,
+      "explanation": "powercfg /batteryreport creates an HTML report that includes the battery's design capacity and its current full charge capacity."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A company wants employees to sign in to their laptops with a fingerprint instead of typing a password. Which feature is this?",
+      "choices": ["Biometrics", "Tethering", "Port replication", "A privacy shutter"],
+      "answer": 0,
+      "explanation": "Biometrics uses a physical trait, such as a fingerprint or face, to authenticate the user."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What should a technician do before replacing an internal component in a laptop?",
+      "choices": [
+        "Power it off, unplug the charger, and disconnect the battery",
+        "Leave it running so settings aren't lost",
+        "Remove the screen first, whatever the part",
+        "Turn up the screen brightness to see better"
+      ],
+      "answer": 0,
+      "explanation": "Removing all power, including disconnecting the battery, protects both the technician and the components."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A user wants a physical way to be sure their laptop camera can't see them during meetings when it's not in use. What should the technician point them to?",
+      "choices": ["A webcam privacy shutter", "A port replicator", "A biometric reader", "An eSIM"],
+      "answer": 0,
+      "explanation": "A privacy shutter physically covers the lens, so the camera can't capture anything even if software turns it on."
+    }
+  ]
+}

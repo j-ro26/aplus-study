@@ -44,17 +44,18 @@ test('unknown pages show "Page not found"', () => {
 test('home page offers to start with the first lesson', async () => {
   renderAt('/')
 
+  // Study order starts with Core 1, Domain 1
   const link = await screen.findByRole('link', { name: /Start learning/ })
-  expect(link).toHaveAttribute('href', '/core1/2-networking/01-tcp-udp-ports')
+  expect(link).toHaveAttribute('href', '/core1/1-mobile-devices/01-laptop-hardware')
 })
 
 test('after passing a lesson, home page shows progress and continues with the next one', async () => {
-  await passQuiz('core1-2-01')
+  await passQuiz('core1-1-01')
   renderAt('/')
 
   const link = await screen.findByRole('link', { name: /Continue where you left off/ })
-  expect(link).toHaveAttribute('href', '/core1/2-networking/02-wireless-networks')
-  expect(screen.getByRole('progressbar', { name: 'Networking progress' })).toHaveAttribute(
+  expect(link).toHaveAttribute('href', '/core1/1-mobile-devices/02-accessories-and-connections')
+  expect(screen.getByRole('progressbar', { name: 'Mobile Devices progress' })).toHaveAttribute(
     'aria-valuenow',
     '1',
   )

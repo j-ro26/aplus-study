@@ -1,0 +1,81 @@
+{
+  "lessonId": "core1-1-04",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "An employee who uses their personal phone for work email leaves the company. IT wants to remove company data without touching the person's photos and personal apps. What makes this possible?",
+      "choices": [
+        "A BYOD setup that keeps work data separate, with a selective (work-only) wipe",
+        "A full factory reset of the phone",
+        "Turning off the phone's Bluetooth",
+        "Changing the phone's SIM card"
+      ],
+      "answer": 0,
+      "explanation": "With BYOD, MDM keeps work apps and data in a separate area, such as a work profile, so IT can wipe just the work data."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A company wants every phone that accesses company email to have a passcode and encrypted storage. What should it use to enforce this?",
+      "choices": ["Mobile device management (MDM)", "A port replicator", "NFC", "A mobile hotspot"],
+      "answer": 0,
+      "explanation": "MDM pushes policies such as passcode and encryption requirements to devices and checks they're followed."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A user changed their work account password, and now their phone's calendar has stopped updating. What should the technician check?",
+      "choices": [
+        "That the phone's account has the new password and sync is turned on",
+        "That GPS is enabled",
+        "That the phone has an eSIM",
+        "That Bluetooth is paired"
+      ],
+      "answer": 0,
+      "explanation": "Sync needs the account to sign in successfully. After a password change, the phone needs the new password before the calendar can sync again."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user's phone plan slowed to a crawl halfway through the month after their phone uploaded hundreds of videos to cloud storage. What should the technician recommend?",
+      "choices": [
+        "Set cloud uploads to happen only on Wi-Fi",
+        "Turn on airplane mode permanently",
+        "Remove the SIM card",
+        "Disable the screen lock"
+      ],
+      "answer": 0,
+      "explanation": "The uploads used up the plan's data cap. Limiting large syncs to Wi-Fi keeps them from using cellular data."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A company phone is stolen. Which MDM feature protects the company data on it?",
+      "choices": ["Remote wipe", "Tethering", "Calendar sync", "Location sharing with friends"],
+      "answer": 0,
+      "explanation": "Remote wipe erases the device over the network, so a thief can't get to the company data."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "In which setup does the IT department have full control over a device's apps, settings, and updates?",
+      "choices": ["Corporate-owned", "BYOD", "Personal hotspot", "Guest Wi-Fi"],
+      "answer": 0,
+      "explanation": "When the company owns the device, IT can manage all of it. With BYOD, IT manages only the work part of the employee's own device."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A user edits a document on their laptop and wants the same version on their phone without emailing it. What should they use?",
+      "choices": [
+        "Cloud storage that syncs across devices",
+        "A Bluetooth headset",
+        "A port replicator",
+        "Airplane mode"
+      ],
+      "answer": 0,
+      "explanation": "Cloud storage services such as OneDrive, Google Drive, or iCloud sync files, so the latest version is on every device."
+    }
+  ]
+}

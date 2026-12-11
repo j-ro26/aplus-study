@@ -1,0 +1,86 @@
+{
+  "lessonId": "core1-1-03",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user's new Bluetooth headset doesn't appear in their phone's list of devices, though Bluetooth is on. What should they do?",
+      "choices": [
+        "Put the headset into pairing mode",
+        "Turn on airplane mode",
+        "Install a new SIM card",
+        "Turn on GPS"
+      ],
+      "answer": 0,
+      "explanation": "An accessory only shows up for pairing when it's in pairing (discoverable) mode, often by holding a button until a light flashes."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A user wants to add a second phone line from a different carrier without inserting a physical card. What should they use?",
+      "choices": ["An eSIM", "NFC", "A hotspot", "Bluetooth tethering"],
+      "answer": 0,
+      "explanation": "An eSIM is a chip built into the phone. The carrier's profile is downloaded, often by scanning a QR code, so no physical card is needed."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A hiker's phone shows their position accurately on a mountain trail with no cell service. Which location method is it using?",
+      "choices": ["GPS", "Cellular location services", "Wi-Fi positioning", "NFC"],
+      "answer": 0,
+      "explanation": "GPS receives signals from satellites, so it works anywhere with a view of the sky, even without cell service."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user's phone has internet on Wi-Fi, but nothing loads when they leave the house. Airplane mode is off. What should the technician check?",
+      "choices": [
+        "Whether cellular data is turned on",
+        "Whether Bluetooth is paired",
+        "Whether GPS is on",
+        "Whether NFC is enabled"
+      ],
+      "answer": 0,
+      "explanation": "Away from Wi-Fi, the phone needs cellular data. If it's turned off in settings, nothing loads without Wi-Fi."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What does airplane mode do?",
+      "choices": [
+        "Turns off all wireless radios: cellular, Wi-Fi, and Bluetooth",
+        "Turns off only cellular voice calls",
+        "Turns off only GPS",
+        "Speeds up the phone's internet connection"
+      ],
+      "answer": 0,
+      "explanation": "Airplane mode disables every radio. On most phones, Wi-Fi and Bluetooth can then be turned back on individually."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "During Bluetooth pairing, a car's screen and the phone both show the number 482913. What should the user do?",
+      "choices": [
+        "Confirm the code matches on both devices",
+        "Type 0000 on the phone",
+        "Turn off Bluetooth and use NFC instead",
+        "Restart the car"
+      ],
+      "answer": 0,
+      "explanation": "Matching codes confirm the user is pairing with the right device. Confirming them completes the pairing."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A company still has some old phones that only support 3G cellular service. What problem will they have in the United States?",
+      "choices": [
+        "US carriers have shut down their 3G networks, so the phones can't use cellular service",
+        "3G phones can't connect to Wi-Fi",
+        "3G phones need an eSIM",
+        "3G phones only work with Lightning cables"
+      ],
+      "answer": 0,
+      "explanation": "US carriers shut down their 3G networks by the end of 2022. A 3G-only phone can no longer get cellular service there and should be replaced."
+    }
+  ]
+}

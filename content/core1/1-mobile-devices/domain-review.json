@@ -1,0 +1,132 @@
+{
+  "id": "core1-1-review",
+  "title": "Mobile Devices Domain Review",
+  "fromLessons": 10,
+  "questions": [
+    {
+      "id": "q1",
+      "lessonId": "core1-1-01",
+      "type": "single",
+      "prompt": "A laptop's battery report shows its full charge capacity is now far below its design capacity, and the battery lasts only 40 minutes. What should the technician do?",
+      "choices": [
+        "Replace the battery with the model the manufacturer specifies",
+        "Replace the wireless card",
+        "Reinstall the operating system",
+        "Turn on airplane mode"
+      ],
+      "answer": 0,
+      "explanation": "The battery has worn out and holds much less charge than when new. Replace it with the exact model the manufacturer specifies."
+    },
+    {
+      "id": "q2",
+      "lessonId": "core1-1-01",
+      "type": "single",
+      "prompt": "A single keycap popped off a laptop keyboard, but the clips underneath are undamaged. What is the simplest fix?",
+      "choices": [
+        "Reseat the keycap on its clips",
+        "Replace the whole keyboard",
+        "Replace the motherboard",
+        "Use an external keyboard permanently"
+      ],
+      "answer": 0,
+      "explanation": "If the clips aren't broken, the keycap can usually be snapped back into place. The whole keyboard only needs replacing if the key mechanism or keyboard is damaged."
+    },
+    {
+      "id": "q3",
+      "lessonId": "core1-1-01",
+      "type": "single",
+      "prompt": "A company wants employees to sign in to their laptops by tapping their ID badge on the palm rest. Which laptop feature is needed?",
+      "choices": ["A near-field (NFC) scanner", "A track point", "A webcam privacy shutter", "An eSIM"],
+      "answer": 0,
+      "explanation": "A built-in near-field (NFC) reader lets users authenticate by tapping an NFC badge or smart card."
+    },
+    {
+      "id": "q4",
+      "lessonId": "core1-1-02",
+      "type": "single",
+      "prompt": "A user wants to share their phone's cellular internet with one laptop using a USB cable. What is this called?",
+      "choices": ["Tethering", "Pairing", "Port replication", "Synchronization"],
+      "answer": 0,
+      "explanation": "Tethering shares a phone's cellular connection with another device, over USB, Bluetooth, or Wi-Fi."
+    },
+    {
+      "id": "q5",
+      "lessonId": "core1-1-02",
+      "type": "single",
+      "prompt": "A digital artist wants to draw directly into design software on their desktop PC using a pen. Which accessory should they get?",
+      "choices": ["A drawing pad", "A track point", "A port replicator", "A headset"],
+      "answer": 0,
+      "explanation": "A drawing pad (graphics tablet) is a flat surface for drawing with a stylus, made for artists and designers."
+    },
+    {
+      "id": "q6",
+      "lessonId": "core1-1-03",
+      "type": "single",
+      "prompt": "A delivery driver's map app says 'location unavailable,' though the phone's other features work. What should the technician check first?",
+      "choices": [
+        "That location services are on and the app has location permission",
+        "That the phone has a Lightning cable",
+        "That Bluetooth is paired with the car",
+        "That the phone is in a docking station"
+      ],
+      "answer": 0,
+      "explanation": "Apps need location services turned on and permission to use them. If either is off, the app can't get a location."
+    },
+    {
+      "id": "q7",
+      "lessonId": "core1-1-03",
+      "type": "single",
+      "prompt": "After moving a SIM card into a new phone, the phone shows 'No SIM.' What should the technician try first?",
+      "choices": [
+        "Reseat the SIM card and confirm the line is active with the carrier",
+        "Turn on the hotspot",
+        "Pair the phone over Bluetooth",
+        "Enable location services"
+      ],
+      "answer": 0,
+      "explanation": "A 'No SIM' error often means the card isn't seated properly in its tray. If reseating doesn't help, the carrier may need to activate the line."
+    },
+    {
+      "id": "q8",
+      "lessonId": "core1-1-03",
+      "type": "single",
+      "prompt": "A Bluetooth speaker connects to a user's old phone automatically but won't show up for pairing on their new phone. Both phones are nearby. What is the most likely cause?",
+      "choices": [
+        "The speaker is still connected to the old phone",
+        "The new phone needs an eSIM",
+        "The speaker needs a firmware update for 5G",
+        "GPS is turned off"
+      ],
+      "answer": 0,
+      "explanation": "Many accessories connect to one phone at a time and stop being discoverable while connected. Disconnect or forget it on the old phone, then put it in pairing mode."
+    },
+    {
+      "id": "q9",
+      "lessonId": "core1-1-04",
+      "type": "single",
+      "prompt": "IT needs to install the company's chat app on 200 company-owned phones and keep it updated. What is the most efficient way?",
+      "choices": [
+        "Push the app to the phones through MDM",
+        "Ask each user to search for it in the app store",
+        "Email everyone the installation file",
+        "Install it on each phone by hand"
+      ],
+      "answer": 0,
+      "explanation": "MDM can install and update corporate applications on managed devices automatically, from one central place."
+    },
+    {
+      "id": "q10",
+      "lessonId": "core1-1-04",
+      "type": "single",
+      "prompt": "An MDM policy blocks a jailbroken phone from accessing company email. Why would a company enforce this policy?",
+      "choices": [
+        "Jailbreaking removes built-in security protections, putting company data at risk",
+        "Jailbroken phones can't connect to Wi-Fi",
+        "Jailbroken phones use too much cellular data",
+        "Jailbroken phones don't support calendars"
+      ],
+      "answer": 0,
+      "explanation": "Jailbreaking (or rooting) bypasses the operating system's security controls, so MDM policies often block those devices from company data."
+    }
+  ]
+}
