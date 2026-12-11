@@ -1,0 +1,78 @@
+{
+  "lessonId": "core2-2-09",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A company wants to destroy a box of old SSDs using a degausser. Why won't this work?",
+      "choices": [
+        "Degaussing only affects magnetic media, and SSDs store data in flash memory",
+        "SSDs are too large for a degausser",
+        "Degaussing only works on optical discs",
+        "SSDs must be formatted first"
+      ],
+      "answer": 0,
+      "explanation": "A degausser uses a strong magnetic field, which erases magnetic hard drives and tapes but not flash-based SSDs. Shred them instead."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A laptop is being given to a new employee. How should the previous user's data be removed?",
+      "choices": [
+        "Wipe the drive by overwriting it, or use secure erase for an SSD",
+        "Do a quick format",
+        "Delete the files and empty the Recycle Bin",
+        "Degauss the drive"
+      ],
+      "answer": 0,
+      "explanation": "The drive will be reused, so it should be wiped by overwriting, or with secure erase on an SSD. Quick formats and deleting leave data recoverable, and degaussing would ruin the drive."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A company hires a vendor to destroy its old hard drives. What should it get from the vendor as proof?",
+      "choices": [
+        "A certificate of destruction",
+        "A product key",
+        "A restore point",
+        "A configuration profile"
+      ],
+      "answer": 0,
+      "explanation": "A certificate of destruction documents that the media was destroyed, which is important for audits and regulations."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user quick-formatted a USB drive before selling it, believing the data was gone. Why is this a problem?",
+      "choices": [
+        "A quick format leaves the old data recoverable with recovery tools",
+        "A quick format permanently damages the drive",
+        "A quick format encrypts the data",
+        "Nothing; a quick format erases everything"
+      ],
+      "answer": 0,
+      "explanation": "A quick format only creates a new, empty file system. The old data stays on the drive until overwritten."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which physical destruction method works on both hard drives and SSDs and grinds them into small pieces?",
+      "choices": ["Shredding", "Degaussing", "Standard formatting", "Low-level formatting"],
+      "answer": 0,
+      "explanation": "An industrial shredder physically destroys any type of drive. Degaussing works only on magnetic media."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Why shouldn't old computers simply be thrown in the regular trash?",
+      "choices": [
+        "They contain toxic materials and must be recycled under environmental rules, and their data must be destroyed first",
+        "They are worth too much money",
+        "Trash collectors don't accept metal",
+        "Computers can't be destroyed"
+      ],
+      "answer": 0,
+      "explanation": "Electronics contain hazardous materials like lead and mercury, so they must be recycled properly. Their data must also be destroyed before disposal."
+    }
+  ]
+}

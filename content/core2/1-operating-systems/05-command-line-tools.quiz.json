@@ -1,0 +1,69 @@
+{
+  "lessonId": "core2-1-05",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "An administrator changed a Group Policy setting and wants it applied to a user's PC right away. Which command should the technician run on that PC?",
+      "choices": ["gpupdate /force", "gpresult /r", "sfc /scannow", "ipconfig /renew"],
+      "answer": 0,
+      "explanation": "gpupdate applies Group Policy changes immediately, and /force reapplies all of them. gpresult only shows which policies are applied."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Windows is behaving strangely and the technician suspects corrupted system files. Which command scans and repairs protected Windows files?",
+      "choices": ["sfc /scannow", "chkdsk /f", "format C:", "netstat"],
+      "answer": 0,
+      "explanation": "System File Checker (sfc /scannow) checks protected Windows system files and replaces damaged ones. chkdsk checks the file system and disk instead."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A user can ping 8.8.8.8 but can't open websites by name. Which command best tests whether names are being resolved to IP addresses?",
+      "choices": ["nslookup", "hostname", "md", "gpresult"],
+      "answer": 0,
+      "explanation": "nslookup queries a DNS server for the IP address of a name. Working pings to an IP but failing names point to a DNS problem."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A technician needs to see packet loss at each router along the path to a remote server. Which command reports this?",
+      "choices": ["pathping", "ping", "netstat", "whoami"],
+      "answer": 0,
+      "explanation": "pathping traces the route like tracert, then measures packet loss at each hop."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A technician needs to copy a large user profile folder to a new computer reliably, with retries if files are busy. Which command is best?",
+      "choices": ["robocopy", "md", "dir", "rmdir"],
+      "answer": 0,
+      "explanation": "robocopy (robust copy) copies large folder trees reliably, retrying and resuming as needed. It can also mirror folders."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which command maps drive letter Z: to a shared folder on a server?",
+      "choices": ["net use Z: \\\\server\\share", "net user Z: \\\\server\\share", "cd Z: \\\\server\\share", "format Z: \\\\server\\share"],
+      "answer": 0,
+      "explanation": "net use maps a network drive. net user manages user accounts, and format would erase a drive."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A technician wants to check a drive for file system errors and bad sectors and recover readable data. Which command and option should be used?",
+      "choices": ["chkdsk /r", "sfc /scannow", "diskpart clean", "ipconfig /all"],
+      "answer": 0,
+      "explanation": "chkdsk /r finds bad sectors and recovers readable data, and it includes the /f fixes. diskpart clean would wipe the disk."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A technician wants to see which ports this computer is listening on and its active network connections. Which command should be used?",
+      "choices": ["netstat", "tracert", "winver", "nslookup"],
+      "answer": 0,
+      "explanation": "netstat lists active connections and listening ports on the local computer."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "lessonId": "core2-1-07",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user connects their laptop to the Wi-Fi at an airport. Which network profile should they choose to keep the laptop hidden from other devices?",
+      "choices": ["Public", "Private", "Domain", "Metered"],
+      "answer": 0,
+      "explanation": "The public profile turns network discovery off, so other devices can't see the laptop. Private is for trusted networks."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A user's PC has the IP address 169.254.12.7 and can't reach the internet. What does this address tell the technician?",
+      "choices": [
+        "The PC couldn't get an address from a DHCP server",
+        "The PC has a correct static address",
+        "The DNS server is working",
+        "The PC is joined to a domain"
+      ],
+      "answer": 0,
+      "explanation": "169.254.x.x is an APIPA address, which Windows assigns itself when no DHCP server answers."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A network printer must always keep the same IP address so users can find it. How should its address be configured?",
+      "choices": ["Static", "Dynamic (DHCP)", "APIPA", "Metered"],
+      "answer": 0,
+      "explanation": "A static address is set by hand and never changes, which suits servers and printers. DHCP addresses can change."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which is the correct UNC path to a share named 'hr' on a server named 'files01'?",
+      "choices": ["\\\\files01\\hr", "//hr/files01", "C:\\files01\\hr", "http:\\files01\\hr"],
+      "answer": 0,
+      "explanation": "A UNC path is two backslashes, the server name, a backslash, then the share name: \\\\files01\\hr."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A user tethers their laptop to a phone hotspot with a small monthly data plan. Which setting will reduce Windows' background data use?",
+      "choices": ["Set the connection as metered", "Set the profile to private", "Turn off the firewall", "Use a static IP address"],
+      "answer": 0,
+      "explanation": "A metered connection tells Windows that data is limited, so it reduces background downloads such as many updates and sync."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A remote employee needs a secure, encrypted connection from home into the company network. What should be configured?",
+      "choices": ["A VPN connection", "A proxy server", "A metered connection", "A workgroup"],
+      "answer": 0,
+      "explanation": "A VPN creates an encrypted tunnel over the internet into the company network."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A PC has a correct IP address and subnet mask and can reach other local computers, but it can't reach anything on the internet. Which setting is most likely wrong?",
+      "choices": ["The default gateway", "The computer name", "The network profile", "The power plan"],
+      "answer": 0,
+      "explanation": "The default gateway is the router that leads off the local network. If it's wrong or missing, the PC can only reach local devices."
+    }
+  ]
+}

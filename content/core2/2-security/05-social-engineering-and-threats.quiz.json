@@ -1,0 +1,74 @@
+{
+  "lessonId": "core2-2-05",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A company's CFO receives a personalized email, appearing to come from the board chair, asking her to approve a confidential payment. What type of attack is this?",
+      "choices": ["Whaling", "Smishing", "Vishing", "Dumpster diving"],
+      "answer": 0,
+      "explanation": "Whaling is targeted phishing aimed at senior executives. Smishing uses text messages and vishing uses phone calls."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A user gets a text message saying their package is delayed, with a link to 'reschedule delivery' that asks for card details. What is this?",
+      "choices": ["Smishing", "Vishing", "Whaling", "Tailgating"],
+      "answer": 0,
+      "explanation": "Smishing is phishing by SMS text message."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "At a coffee shop, a laptop connects to a network named exactly like the shop's Wi-Fi, but it's actually run by an attacker capturing traffic. What is this attack?",
+      "choices": ["Evil twin", "Zero-day", "SQL injection", "Brute-force"],
+      "answer": 0,
+      "explanation": "An evil twin is a fake access point that copies a real network's name to trick devices into connecting."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "An attacker enters special database commands into a website's login form and gets a list of all user records. What type of attack is this?",
+      "choices": ["SQL injection", "Cross-site scripting", "On-path attack", "Shoulder surfing"],
+      "answer": 0,
+      "explanation": "SQL injection puts database (SQL) commands into input fields so the website's database runs them."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Attackers break into a popular software vendor and add malware to its official update, which thousands of customers then install. What kind of attack is this?",
+      "choices": ["Supply chain attack", "Dictionary attack", "Evil twin", "Tailgating"],
+      "answer": 0,
+      "explanation": "A supply chain attack compromises a trusted vendor or update so the malware reaches its customers."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A website is flooded with traffic from thousands of infected computers around the world, and real customers can't reach it. What is this?",
+      "choices": ["A distributed denial-of-service (DDoS) attack", "A zero-day attack", "Impersonation", "Spear phishing"],
+      "answer": 0,
+      "explanation": "A DDoS attack overwhelms a service using many computers at once, often a botnet."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Attackers are exploiting a newly discovered flaw in a web browser, and the vendor hasn't released a patch yet. What is this called?",
+      "choices": ["A zero-day attack", "An insider threat", "Dumpster diving", "A dictionary attack"],
+      "answer": 0,
+      "explanation": "A zero-day attack exploits a vulnerability before the vendor has a fix available."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Someone found printed customer account lists in a company's recycling bin behind the building. Which defense would have prevented this?",
+      "choices": [
+        "Shredding sensitive documents before disposal",
+        "Installing a privacy screen",
+        "Using WPA3",
+        "Enabling UAC"
+      ],
+      "answer": 0,
+      "explanation": "This is dumpster diving. Shredding sensitive papers stops attackers from reading them in the trash."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "lessonId": "core2-2-02",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A shared folder gives the Sales group Full control share permission, but NTFS permission of Read. What can a salesperson do when opening it over the network?",
+      "choices": ["Only read files", "Full control", "Change files but not delete them", "Nothing at all"],
+      "answer": 0,
+      "explanation": "Over the network, both permission types apply and the more restrictive one wins. Here that's NTFS Read."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A user needs to encrypt a USB flash drive so the data is protected if it's lost. Which Windows feature fits?",
+      "choices": ["BitLocker To Go", "EFS", "UAC", "Windows Hello"],
+      "answer": 0,
+      "explanation": "BitLocker To Go encrypts removable drives such as USB flash drives. EFS encrypts individual files instead."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A standard user tries to install software, and Windows asks for an administrator's password. Which feature is causing this prompt?",
+      "choices": ["User Account Control (UAC)", "BitLocker", "Microsoft Defender Antivirus", "Folder redirection"],
+      "answer": 0,
+      "explanation": "UAC prompts before changes that need admin rights. Standard users must provide admin credentials to continue."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why is a Windows Hello PIN considered more secure than a password for signing in to a laptop?",
+      "choices": [
+        "The PIN is tied to that one device, so it's useless on other computers",
+        "PINs are always longer than passwords",
+        "PINs are sent to Microsoft for checking",
+        "PINs never need to be entered"
+      ],
+      "answer": 0,
+      "explanation": "A Windows Hello PIN only works on the device it was set up on. A stolen password could be used from any computer."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A company wants users' Documents folders saved on a file server instead of each laptop, so they are backed up and follow users to any computer. Which Active Directory feature does this?",
+      "choices": ["Folder redirection", "BitLocker", "EFS", "Inheritance"],
+      "answer": 0,
+      "explanation": "Folder redirection stores folders like Documents on a server while users still see them in the usual place."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Microsoft Defender didn't detect a newly released piece of malware on a PC that hasn't been online for months. What is the most likely reason?",
+      "choices": [
+        "Its virus definitions are out of date",
+        "The firewall is turned on",
+        "UAC is enabled",
+        "The user has a standard account"
+      ],
+      "answer": 0,
+      "explanation": "Antivirus relies on up-to-date definitions to recognize new malware. Update the definitions, then scan again."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A user copies a file from one folder to another folder on the same NTFS drive. What permissions does the copy have?",
+      "choices": [
+        "It inherits the permissions of the destination folder",
+        "It keeps the original file's permissions",
+        "It has no permissions",
+        "It gets Full control for everyone"
+      ],
+      "answer": 0,
+      "explanation": "A copy is a new file, so it inherits the destination folder's permissions. Only moving within the same drive keeps the original permissions."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "An administrator wants to give 40 marketing employees access to a shared folder. What is the best practice?",
+      "choices": [
+        "Add them to a security group and give the group permission",
+        "Give each user permission individually",
+        "Make all 40 users administrators",
+        "Enable the Guest account"
+      ],
+      "answer": 0,
+      "explanation": "Assigning permissions to a security group is easier to manage and less error-prone than setting them per person."
+    }
+  ]
+}

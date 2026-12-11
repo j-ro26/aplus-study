@@ -1,0 +1,74 @@
+{
+  "lessonId": "core2-2-01",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Employees keep holding the secure door open for people walking in behind them. Which physical control best prevents this tailgating?",
+      "choices": ["An access control vestibule", "Bollards", "Motion sensors", "Brighter lighting"],
+      "answer": 0,
+      "explanation": "An access control vestibule has two doors, and the second opens only after the first closes, so only one person enters at a time."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A company wants to stop cars from being driven into the glass front of its building. What should be installed?",
+      "choices": ["Bollards", "Badge readers", "Magnetometers", "Key fobs"],
+      "answer": 0,
+      "explanation": "Bollards are sturdy posts that block vehicles while still letting people walk past."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A sign-in requires a password and a code from an authenticator app on the user's phone. Why does this count as multifactor authentication?",
+      "choices": [
+        "It combines something you know with something you have",
+        "It uses two passwords",
+        "It uses two things you know",
+        "Any sign-in with a code is multifactor"
+      ],
+      "answer": 0,
+      "explanation": "MFA needs different kinds of factors. The password is something you know, and the phone app is something you have."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A new accounting clerk is given access only to the accounting folders, not to HR or engineering files. Which principle is being followed?",
+      "choices": ["Least privilege", "Single sign-on", "Zero-day", "Defense by obscurity"],
+      "answer": 0,
+      "explanation": "The principle of least privilege gives users only the access their job requires."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A company wants to automatically block emails that contain customer credit card numbers from being sent outside the organization. What should it use?",
+      "choices": ["Data loss prevention (DLP)", "Single sign-on (SSO)", "A magnetometer", "A badge reader"],
+      "answer": 0,
+      "explanation": "DLP detects sensitive data, such as card numbers, and stops it from leaving the company."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Users complain about signing in separately to email, the HR portal, and the file system. What lets them sign in once to reach all of them?",
+      "choices": ["Single sign-on (SSO)", "Least privilege", "An access control list", "Just-in-time access"],
+      "answer": 0,
+      "explanation": "SSO lets one sign-in grant access to many apps. Standards like SAML often make it work across websites."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "An organization stops automatically trusting devices just because they're on the internal network, and checks every access request instead. Which model is this?",
+      "choices": ["Zero Trust", "Least privilege", "Workgroup", "Defense by obscurity"],
+      "answer": 0,
+      "explanation": "Zero Trust means never trust, always verify: every user and device is checked for every request, wherever it is."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Administrators should get elevated rights only for the hour they need them for a task, after which the rights are removed automatically. What is this called?",
+      "choices": ["Just-in-time access", "Single sign-on", "Directory services", "Data loss prevention"],
+      "answer": 0,
+      "explanation": "Just-in-time access grants privileges only when needed and for a limited time, usually managed with PAM tools."
+    }
+  ]
+}

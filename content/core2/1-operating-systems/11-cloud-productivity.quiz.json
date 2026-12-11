@@ -1,0 +1,73 @@
+{
+  "lessonId": "core2-1-11",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A new employee can sign in to Microsoft 365 but can't open Word or use email. What did IT most likely forget?",
+      "choices": [
+        "To assign the user a Microsoft 365 license",
+        "To set up a static IP address",
+        "To install a dedicated graphics card",
+        "To format the user's drive"
+      ],
+      "answer": 0,
+      "explanation": "Cloud suites are licensed per user. Without an assigned license, the user doesn't get the apps or mailbox."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A company wants employees to sign in to its cloud apps with the same username and password they use for the office network. What does this require?",
+      "choices": ["Identity synchronization", "A metered connection", "Files on demand", "A proxy server"],
+      "answer": 0,
+      "explanation": "Identity synchronization copies on-premises Active Directory accounts to the cloud directory, so users use the same sign-in."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A laptop with a small SSD is filling up because OneDrive downloads every shared file. Which setting helps most?",
+      "choices": [
+        "Files On-Demand, so files download only when opened",
+        "Turning off the firewall",
+        "Assigning a second license",
+        "Using a 32-bit operating system"
+      ],
+      "answer": 0,
+      "explanation": "Files On-Demand shows files in File Explorer but downloads them only when opened, saving local space."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Five team members need to edit the same budget spreadsheet at the same time and always see the latest version. What should they use?",
+      "choices": [
+        "A cloud spreadsheet tool, such as Excel online or Google Sheets",
+        "Emailing copies of the file to each other",
+        "Each saving a copy on a USB drive",
+        "A printed copy"
+      ],
+      "answer": 0,
+      "explanation": "Cloud collaboration tools let several people edit one file at once, with everyone seeing the current version."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "An employee has left the company. Why should IT remove their cloud productivity license?",
+      "choices": [
+        "So the company stops paying for a license nobody uses",
+        "To speed up the office network",
+        "Because licenses expire after one user",
+        "To change the DNS settings"
+      ],
+      "answer": 0,
+      "explanation": "Licenses are paid per user. Removing it, after handling the user's data by policy, frees it up or stops the cost."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A user wants their Desktop and Documents folders backed up to the cloud automatically. Which sync setting does this?",
+      "choices": ["Known folder backup", "USB selective suspend", "Metered connection", "Network discovery"],
+      "answer": 0,
+      "explanation": "Known folder backup syncs the Desktop, Documents, and Pictures folders to cloud storage like OneDrive."
+    }
+  ]
+}

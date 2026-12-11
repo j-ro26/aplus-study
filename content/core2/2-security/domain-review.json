@@ -1,0 +1,122 @@
+{
+  "id": "core2-2-review",
+  "title": "Security Domain Review",
+  "fromLessons": 10,
+  "questions": [
+    {
+      "id": "q1",
+      "lessonId": "core2-2-01",
+      "type": "single",
+      "prompt": "A data center requires visitors to pass through a metal detector at the entrance. What is this device called on the A+ objectives?",
+      "choices": ["A magnetometer", "A bollard", "A key fob", "A badge reader"],
+      "answer": 0,
+      "explanation": "A magnetometer is a metal detector used to screen people for weapons or devices."
+    },
+    {
+      "id": "q2",
+      "lessonId": "core2-2-02",
+      "type": "single",
+      "prompt": "A user wants to protect a few sensitive files so other people who sign in to the same Windows Pro PC can't open them. The rest of the drive doesn't need encryption. Which feature fits best?",
+      "choices": ["Encrypting File System (EFS)", "BitLocker To Go", "UAC", "Windows Defender Firewall"],
+      "answer": 0,
+      "explanation": "EFS encrypts individual files and folders, tied to the user's account, so other users on the PC can't open them."
+    },
+    {
+      "id": "q3",
+      "lessonId": "core2-2-03",
+      "type": "single",
+      "prompt": "An office's Wi-Fi uses WPA2 Personal, and the password was shared with a former employee. What would avoid needing to change the password for everyone the next time someone leaves?",
+      "choices": [
+        "Switch to WPA2/WPA3 Enterprise with individual accounts checked by RADIUS",
+        "Switch to TKIP",
+        "Hide the SSID",
+        "Use a shorter password"
+      ],
+      "answer": 0,
+      "explanation": "Enterprise mode gives each person their own credentials, so a departing user's account can simply be disabled."
+    },
+    {
+      "id": "q4",
+      "lessonId": "core2-2-04",
+      "type": "single",
+      "prompt": "A user's browser home page keeps changing to an unfamiliar search site, and a toolbar appeared after they installed a free utility. What is this most likely?",
+      "choices": ["Adware or a PUP bundled with the download", "Ransomware", "A rootkit", "A boot sector virus"],
+      "answer": 0,
+      "explanation": "Changed home pages, unwanted toolbars, and ads are typical of adware and potentially unwanted programs bundled with free software."
+    },
+    {
+      "id": "q5",
+      "lessonId": "core2-2-05",
+      "type": "single",
+      "prompt": "An accounts payable clerk receives an email that appears to be from a long-time supplier, saying its bank details have changed and the next invoice should be paid to a new account. The supplier's email was actually hacked. What is this attack?",
+      "choices": ["Business email compromise (BEC)", "Cross-site scripting", "Evil twin", "Dumpster diving"],
+      "answer": 0,
+      "explanation": "BEC uses a hacked or faked business email account to trick staff into sending money. Verify payment changes by phone using a known number."
+    },
+    {
+      "id": "q6",
+      "lessonId": "core2-2-06",
+      "type": "single",
+      "prompt": "A technician removed malware, then immediately created a restore point without first disabling System Restore at any stage. What risk did this create?",
+      "choices": [
+        "Old restore points may still contain the malware, which could return after a restore",
+        "The PC will no longer boot",
+        "The firewall will be disabled",
+        "The user's files will be encrypted"
+      ],
+      "answer": 0,
+      "explanation": "Disabling System Restore during removal deletes restore points that may hold the malware. Skipping it leaves a way for the infection to come back."
+    },
+    {
+      "id": "q7",
+      "lessonId": "core2-2-07",
+      "type": "single",
+      "prompt": "A company's policy says workers can only sign in between 7 a.m. and 7 p.m. on weekdays. Which account management setting enforces this?",
+      "choices": ["Restrict log-in times", "Account expiration dates", "Failed attempts lockout", "Disable AutoRun"],
+      "answer": 0,
+      "explanation": "Log-in time restrictions allow sign-ins only during set hours, which limits after-hours misuse."
+    },
+    {
+      "id": "q8",
+      "lessonId": "core2-2-08",
+      "type": "single",
+      "prompt": "A sales rep's phone was wiped remotely after being stolen. How can their contacts, photos, and app data be put on the replacement phone?",
+      "choices": [
+        "Restore from the remote backup application's cloud backup",
+        "Undo the remote wipe",
+        "Use the locator application",
+        "Change the screen lock to a pattern"
+      ],
+      "answer": 0,
+      "explanation": "Remote backup apps like iCloud or Google One keep a copy in the cloud that can be restored to a new device."
+    },
+    {
+      "id": "q9",
+      "lessonId": "core2-2-09",
+      "type": "single",
+      "prompt": "Old hard drives containing patient health records will not be reused. Which approach best meets the need for certain, documented destruction?",
+      "choices": [
+        "Have a certified vendor shred them and provide a certificate of destruction",
+        "Quick-format them and put them in the trash",
+        "Delete the files and donate the drives",
+        "Disable SSID broadcast"
+      ],
+      "answer": 0,
+      "explanation": "Shredding makes the data unrecoverable, and a certificate of destruction documents it for regulations and audits."
+    },
+    {
+      "id": "q10",
+      "lessonId": "core2-2-10",
+      "type": "single",
+      "prompt": "A home user's router supports managing its settings from anywhere on the internet, but they only ever change settings from home. What should be done?",
+      "choices": [
+        "Disable remote management and manage the router over HTTPS from the inside network",
+        "Enable UPnP",
+        "Forward port 80 to the router",
+        "Use the default admin password"
+      ],
+      "answer": 0,
+      "explanation": "Turning off remote management removes an internet-facing way in. Managing over HTTPS from inside keeps sign-ins encrypted."
+    }
+  ]
+}

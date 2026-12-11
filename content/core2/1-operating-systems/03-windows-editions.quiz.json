@@ -1,0 +1,76 @@
+{
+  "lessonId": "core2-1-03",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A small business buys laptops with Windows 11 Home, then can't join them to the company's Active Directory domain. What is the fix?",
+      "choices": [
+        "Upgrade the laptops to Windows 11 Pro",
+        "Install the Media Feature Pack",
+        "Enable BitLocker",
+        "Convert the drives to GPT"
+      ],
+      "answer": 0,
+      "explanation": "Windows Home can't join a domain. Pro and higher can, and Home can be upgraded to Pro in place with a Pro product key."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A help desk technician can't connect with Remote Desktop to a user's PC running Windows 11 Home. Why?",
+      "choices": [
+        "Home can't act as a Remote Desktop host",
+        "Remote Desktop only works on macOS",
+        "The PC needs more RAM",
+        "Home doesn't support Wi-Fi"
+      ],
+      "answer": 0,
+      "explanation": "Windows Home can connect out to other computers with Remote Desktop, but other computers can't connect to it. Pro and higher can be RDP hosts."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A workstation with 256 GB of RAM installed shows only 128 GB usable. Which edition is it most likely running?",
+      "choices": ["Windows 11 Home", "Windows 11 Pro", "Windows 11 Enterprise", "Windows 10 Pro for Workstations"],
+      "answer": 0,
+      "explanation": "Windows 11 Home supports up to 128 GB of RAM. Pro supports 2 TB, and Enterprise and Pro for Workstations support 6 TB."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user in Europe bought 'Windows 11 Pro N' and can't find Windows Media Player. How can they get media features back?",
+      "choices": [
+        "Install the free Media Feature Pack",
+        "Upgrade to Windows 11 Home",
+        "Enable BitLocker",
+        "Join a domain"
+      ],
+      "answer": 0,
+      "explanation": "N editions leave out the built-in media apps. Microsoft's free Media Feature Pack adds them back."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "An older PC can't upgrade to Windows 11, and PC Health Check says the security chip requirement isn't met. What is missing?",
+      "choices": ["TPM 2.0", "An NVMe drive", "A dedicated graphics card", "Bluetooth"],
+      "answer": 0,
+      "explanation": "Windows 11 requires TPM 2.0 and UEFI with Secure Boot. Many older PCs lack TPM 2.0 or have it turned off in the firmware."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A user wants to encrypt their whole drive with BitLocker and manage settings with gpedit.msc. Which is the minimum Windows 11 edition they need?",
+      "choices": ["Pro", "Home", "Home N", "Any edition works"],
+      "answer": 0,
+      "explanation": "BitLocker and the Group Policy Editor aren't included in Home. Pro is the minimum edition with both."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A user wants to move from Windows 10 to Windows 11 and keep all their files, settings, and apps. Which upgrade path should they use?",
+      "choices": ["In-place upgrade", "Clean install", "Image deployment", "Recovery partition reset"],
+      "answer": 0,
+      "explanation": "An in-place upgrade installs the new version over the old one, keeping files, settings, and apps. A clean install erases everything."
+    }
+  ]
+}

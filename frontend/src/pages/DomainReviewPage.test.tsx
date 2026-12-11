@@ -63,7 +63,7 @@ test('passing the review saves it and points to the next domain', async () => {
 })
 
 test('a domain without a review shows "not found" at /review', () => {
-  open('/core2/1-operating-systems/review')
+  open('/core2/3-software-troubleshooting/review')
 
   expect(screen.getByText(/not found/i)).toBeInTheDocument()
 })

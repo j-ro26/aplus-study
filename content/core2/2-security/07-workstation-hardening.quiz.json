@@ -1,0 +1,76 @@
+{
+  "lessonId": "core2-2-07",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "An attacker is trying thousands of passwords against a user account. Which account setting best stops this?",
+      "choices": [
+        "Lock the account after a number of failed attempts",
+        "Disable AutoRun",
+        "Restrict log-in times",
+        "Set an account expiration date"
+      ],
+      "answer": 0,
+      "explanation": "Account lockout after failed attempts stops brute-force and dictionary guessing."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A contractor will work at the company for exactly three months. What should be set on their account?",
+      "choices": ["An account expiration date", "Administrator rights", "A Guest account", "AutoRun"],
+      "answer": 0,
+      "explanation": "An account expiration date disables the account automatically when the contract ends, even if someone forgets."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Someone could boot an office PC from their own USB drive to bypass Windows sign-in. What prevents changes to the boot order?",
+      "choices": ["A BIOS/UEFI password", "A screensaver lock", "A password manager", "Disabling the guest account"],
+      "answer": 0,
+      "explanation": "A BIOS/UEFI password stops unauthorized people from changing firmware settings, such as the boot order."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user plugs in a USB drive found in the parking lot, and a program on it starts automatically. Which hardening step would have prevented the automatic start?",
+      "choices": ["Disabling AutoRun", "Changing the password length", "Restricting log-in times", "Using a password manager"],
+      "answer": 0,
+      "explanation": "Disabling AutoRun/AutoPlay stops removable media from automatically running programs."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A user reuses the same password on every website, and one site was breached. What is the best long-term fix?",
+      "choices": [
+        "Use a password manager to create unique passwords for each account",
+        "Write the passwords on a sticky note",
+        "Add the number 1 to the end of the old password",
+        "Use the same, longer password everywhere"
+      ],
+      "answer": 0,
+      "explanation": "Unique passwords mean one breach can't unlock other accounts, and a password manager makes them easy to use."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A company laptop might be stolen from a car. Which measure keeps the data on its drive unreadable to a thief?",
+      "choices": ["Data-at-rest encryption, such as BitLocker", "A screensaver", "Disabling unused services", "Restricting log-in times"],
+      "answer": 0,
+      "explanation": "Encrypting data at rest means the drive can't be read without the key, even if it's removed from the laptop."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Users often walk away from their desks while still signed in. What is the best way to protect their unattended screens?",
+      "choices": [
+        "Set an automatic screen lock timeout and teach users to press Windows key + L",
+        "Disable the firewall",
+        "Increase the screen brightness",
+        "Turn off failed login lockout"
+      ],
+      "answer": 0,
+      "explanation": "An automatic timeout locks idle screens, and Windows key + L lets users lock instantly when they leave."
+    }
+  ]
+}

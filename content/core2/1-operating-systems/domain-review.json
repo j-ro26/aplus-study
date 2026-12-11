@@ -1,0 +1,117 @@
+{
+  "id": "core2-1-review",
+  "title": "Operating Systems Domain Review",
+  "fromLessons": 10,
+  "questions": [
+    {
+      "id": "q1",
+      "lessonId": "core2-1-01",
+      "type": "single",
+      "prompt": "A photographer formats a new 256 GB memory card so it works in both a Windows laptop and a MacBook, and it must hold 8 GB RAW video clips. Which file system should be chosen?",
+      "choices": ["exFAT", "FAT32", "NTFS", "ext4"],
+      "answer": 0,
+      "explanation": "exFAT is read and written by both Windows and macOS and has no 4 GB file size limit. FAT32 can't store files over 4 GB, and macOS can't write to NTFS by default."
+    },
+    {
+      "id": "q2",
+      "lessonId": "core2-1-02",
+      "type": "single",
+      "prompt": "A user's laptop is badly infected, and they want it returned to the way it was when they bought it. The manufacturer included a hidden restore partition. What should the technician use?",
+      "choices": ["The recovery partition", "An in-place upgrade", "PXE network boot", "A multiboot setup"],
+      "answer": 0,
+      "explanation": "A manufacturer's recovery partition restores the computer to factory settings. Back up the user's files first, because this erases them."
+    },
+    {
+      "id": "q3",
+      "lessonId": "core2-1-03",
+      "type": "single",
+      "prompt": "A small business owner wants to encrypt their laptops with BitLocker and manage them from a domain. The laptops run Windows 11 Home. What is the most cost-effective fix?",
+      "choices": [
+        "Upgrade the laptops to Windows 11 Pro",
+        "Buy new laptops with Windows 11 Home",
+        "Install the Media Feature Pack",
+        "Reformat the drives with exFAT"
+      ],
+      "answer": 0,
+      "explanation": "Home can't use BitLocker or join a domain. An in-place upgrade to Pro with a Pro key adds both, with no new hardware needed."
+    },
+    {
+      "id": "q4",
+      "lessonId": "core2-1-04",
+      "type": "single",
+      "prompt": "A technician needs to see which local Group Policy settings restrict a user from opening Control Panel, then change one. Which tool should be opened?",
+      "choices": ["gpedit.msc", "diskmgmt.msc", "certmgr.msc", "perfmon.msc"],
+      "answer": 0,
+      "explanation": "The Group Policy Editor (gpedit.msc) is where local policies, like blocking Control Panel, are set. It's not included in Home editions."
+    },
+    {
+      "id": "q5",
+      "lessonId": "core2-1-05",
+      "type": "single",
+      "prompt": "A user reports that a website loads for everyone else but not for them. ipconfig shows a valid address. Which command shows each router along the path, to find where traffic stops?",
+      "choices": ["tracert", "hostname", "gpupdate", "winver"],
+      "answer": 0,
+      "explanation": "tracert lists each hop between the computer and the destination, showing where the connection fails."
+    },
+    {
+      "id": "q6",
+      "lessonId": "core2-1-06",
+      "type": "single",
+      "prompt": "A technician needs to open a program's settings in the hidden AppData folder in File Explorer, but can't see it. What should be changed?",
+      "choices": [
+        "Turn on 'Show hidden files' in File Explorer Options",
+        "Turn on fast startup",
+        "Change the power plan",
+        "Set the network to private"
+      ],
+      "answer": 0,
+      "explanation": "AppData is a hidden folder. Showing hidden files in File Explorer Options (or the View menu) makes it visible."
+    },
+    {
+      "id": "q7",
+      "lessonId": "core2-1-07",
+      "type": "single",
+      "prompt": "Users on a laptop at home can't see the family's shared printer or other computers. The laptop's Wi-Fi network is set to Public. What should be changed?",
+      "choices": [
+        "Set the home network's profile to Private",
+        "Mark the connection as metered",
+        "Join the laptop to a domain",
+        "Assign an APIPA address"
+      ],
+      "answer": 0,
+      "explanation": "The Public profile turns off network discovery. On a trusted home network, the Private profile lets the laptop find and share with other devices."
+    },
+    {
+      "id": "q8",
+      "lessonId": "core2-1-08",
+      "type": "single",
+      "prompt": "A Mac user keeps forgetting their saved website and Wi-Fi passwords. Which macOS feature securely stores these?",
+      "choices": ["Keychain", "Spotlight", "Dock", "Mission Control"],
+      "answer": 0,
+      "explanation": "Keychain stores passwords, certificates, and keys securely, and the Keychain Access app can show saved passwords."
+    },
+    {
+      "id": "q9",
+      "lessonId": "core2-1-09",
+      "type": "single",
+      "prompt": "A Linux web server's website isn't loading. The technician wants to check whether the web service is running and restart it. Which component manages services?",
+      "choices": ["systemd (using systemctl)", "GRUB", "/etc/hosts", "nano"],
+      "answer": 0,
+      "explanation": "systemd starts and manages services. systemctl status shows whether a service is running, and systemctl restart restarts it."
+    },
+    {
+      "id": "q10",
+      "lessonId": "core2-1-10",
+      "type": "single",
+      "prompt": "A company plans to install a new video editing suite on 50 office PCs. Which question is a business impact consideration?",
+      "choices": [
+        "What do the licenses cost, and what happens if the software fails?",
+        "Does each PC have enough VRAM?",
+        "Will the installer fit on a USB drive?",
+        "Is the PC's file system NTFS?"
+      ],
+      "answer": 0,
+      "explanation": "Business impact covers cost, licensing, security, and risk to the company. VRAM and storage are device requirements."
+    }
+  ]
+}

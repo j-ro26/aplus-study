@@ -198,6 +198,8 @@ aplus-study/
 - Follow the official **220-1201 / 220-1202 (V15)** objectives. Core 1 source: *CompTIA A+ 220-1201 V15 Exam
   Objectives Document Version 4.0* (domain weights 13/23/25/11/28%). Notes: 2.2 still lists "802.11 standards" (keep
   the 802.11 table); SNMP is not on the 2.1 port list; Core 1 has no troubleshooting-methodology objective.
+  Core 2 source: *220-1202 Exam Objectives Version 1.1* (marked "Draft"; weights 28/28/23/21%), cross-checked against
+  Professor Messer's 220-1202 video list. Replace with the final document if found.
 - **Verify before publishing content.** Check every lesson against the official objective bullets (cover each one),
   fact-check specific claims (numbers, standards, commands, limits) against authoritative sources (CompTIA, IEEE,
   Microsoft, manufacturers), label theoretical maximums as such, and review each quiz question so exactly one answer
@@ -210,7 +212,7 @@ aplus-study/
 - Never commit `node_modules/`, `.venv/`, `dist/`, database files, or `.env` files (see `.gitignore`).
 
 ## Roadmap
-**Status (Dec 2026):** Phases 0–3 done and merged. Content: **all of Core 1 complete** (Domains 1–5, 28 lessons), each domain with a 20-question review; Core 2 empty. Quiz history with print/PDF done.
+**Status (Dec 2026):** Phases 0–3 done and merged. Content: **all of Core 1 complete** (Domains 1–5, 28 lessons), each domain with a 20-question review. Core 2: Domains 1 Operating Systems and 2 Security done (11 lessons + review each); Domains 3–4 empty. Quiz history with print/PDF done.
 - **Phase 0 — Setup:** scaffold `frontend/` (Vite + React + TS + Tailwind + Router + Vitest) and `backend/` (FastAPI + pytest).
   Frontend shows "Hello A+"; backend `/health` returns `{"status": "ok"}`.
 - **Phase 1 — Lessons (frontend):** load content, home page listing Core 1/Core 2 domains, lesson page rendering Markdown,
