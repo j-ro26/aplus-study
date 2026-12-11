@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { primaryButton, secondaryButton } from '../components/buttonStyles'
-import { describeQuiz } from '../lib/content'
+import LessonBreakdown from '../components/LessonBreakdown'
+import { describeQuiz, getAllDomainReviews } from '../lib/content'
 import { formatDate } from '../lib/formatDate'
 import { useAttemptDetail } from '../lib/useAttempts'
 import type { ReviewedQuestion } from '../types/progress'
@@ -27,6 +28,11 @@ export default function AttemptPage() {
 
   const data = attempt.data
   const quiz = describeQuiz(data.quizId)
+  const isDomainReview = getAllDomainReviews().some((r) => r.id === data.quizId)
+  // Questions still in the course, with the learner's answers (for the per-lesson breakdown)
+  const answered = data.questions.flatMap(({ ref, question, chosen }) =>
+    question ? [{ ref, question, chosen }] : [],
+  )
 
   return (
     <>
@@ -53,6 +59,8 @@ export default function AttemptPage() {
           </Link>
         )}
       </div>
+
+      {isDomainReview && <LessonBreakdown answered={answered} />}
 
       {!data.detailsSaved ? (
         <p className="mt-8 text-gray-600">

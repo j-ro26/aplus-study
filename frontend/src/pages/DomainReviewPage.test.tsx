@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { expect, test } from 'vitest'
 import { findQuestion, getDomainReview } from '../lib/content'
@@ -14,11 +14,12 @@ function open(url: string) {
 }
 
 // The review asks questions in a random order, so find the shown question by its prompt text,
-// then click its correct answer.
-function answerCurrentQuestionCorrectly() {
+// then click its correct answer (or a wrong one).
+function answerCurrentQuestion(correctly = true) {
   const prompt = screen.getByRole('group').querySelector('legend')!.textContent!
   const question = [...review.questions, ...allLessonQuestions()].find((q) => q.prompt === prompt)!
-  fireEvent.click(screen.getByLabelText(question.choices[question.answer]))
+  const choice = correctly ? question.answer : (question.answer + 1) % question.choices.length
+  fireEvent.click(screen.getByLabelText(question.choices[choice]))
   fireEvent.click(screen.getByRole('button', { name: 'Check answer' }))
   fireEvent.click(screen.getByRole('button', { name: /Next question|See results/ }))
 }
@@ -53,7 +54,7 @@ test('the review asks its own questions plus lesson questions', () => {
 
 test('passing the review saves it and points to the next domain', async () => {
   open('/core1/2-networking/review')
-  for (let i = 0; i < TOTAL; i++) answerCurrentQuestionCorrectly()
+  for (let i = 0; i < TOTAL; i++) answerCurrentQuestion()
 
   expect(await screen.findByText('100%')).toBeInTheDocument()
   expect(screen.getByText(/ready to move on/)).toBeInTheDocument()
@@ -65,4 +66,19 @@ test('a domain without a review shows "not found" at /review', () => {
   open('/core1/3-hardware/review')
 
   expect(screen.getByText(/not found/i)).toBeInTheDocument()
+})
+
+test('the results break the score down by lesson', async () => {
+  open('/core1/2-networking/review')
+  for (let i = 0; i < TOTAL; i++) answerCurrentQuestion(false)
+
+  expect(await screen.findByText('0%')).toBeInTheDocument()
+  const table = screen.getByRole('table')
+  // Review questions always cover the ports lesson, so it's always in the table
+  expect(within(table).getByRole('link', { name: 'TCP, UDP, and Common Ports' })).toHaveAttribute(
+    'href',
+    '/core1/2-networking/01-tcp-udp-ports',
+  )
+  expect(within(table).queryByText('✓ Good')).toBeNull()
+  expect(within(table).getAllByText('Needs review').length).toBeGreaterThan(0)
 })

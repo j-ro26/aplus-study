@@ -183,3 +183,18 @@ def test_cannot_open_another_learners_attempt(client: TestClient) -> None:
 
     assert client.get(f"{attempts_url(bob)}/{attempt_id}").status_code == 404
     assert client.get(attempts_url(bob)).json() == []
+
+
+def test_saved_domain_review_keeps_each_questions_lesson(client: TestClient) -> None:
+    learner = uuid.uuid4()
+    ids = review_question_ids()
+    attempt_id = client.post(
+        attempts_url(learner),
+        json={"lesson_id": REVIEW_ID, "question_ids": ids, "answers": [0] * len(ids)},
+    ).json()["attempt_id"]
+
+    detail = client.get(f"{attempts_url(learner)}/{attempt_id}").json()
+
+    # The history page uses lessonId to show the per-lesson breakdown
+    first_review_question = detail["questions"][0]["question"]
+    assert first_review_question["lessonId"] == "core1-2-01"

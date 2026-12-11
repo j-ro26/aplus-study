@@ -68,6 +68,9 @@ describe('domain review files', () => {
       expect(question.answer, question.id).toBeGreaterThanOrEqual(0)
       expect(question.answer, question.id).toBeLessThan(question.choices.length)
       expect(question.explanation, question.id).not.toBe('')
+      // Each review question names the lesson it tests, which must be in the same domain
+      const lesson = getAllLessons().find((l) => l.id === question.lessonId)
+      expect(lesson?.domain, `${question.id} lessonId`).toBe(review.domain)
       // Review questions must be new, not copies of lesson questions
       expect(allLessonPrompts.has(question.prompt), question.id).toBe(false)
     }

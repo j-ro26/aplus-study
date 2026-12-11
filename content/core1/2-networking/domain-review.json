@@ -5,6 +5,7 @@
   "questions": [
     {
       "id": "q1",
+      "lessonId": "core1-2-01",
       "type": "single",
       "prompt": "After a firewall change, users can no longer open shared folders on a Windows file server, but websites and email still work. Which port was most likely blocked?",
       "choices": ["3389", "445", "25", "143"],
@@ -13,6 +14,7 @@
     },
     {
       "id": "q2",
+      "lessonId": "core1-2-01",
       "type": "single",
       "prompt": "An application needs to look up user accounts and groups stored in Active Directory. Which protocol and port does it use?",
       "choices": ["SMTP on port 25", "Telnet on port 23", "LDAP on port 389", "POP3 on port 110"],
@@ -21,6 +23,7 @@
     },
     {
       "id": "q3",
+      "lessonId": "core1-2-06",
       "type": "single",
       "prompt": "A desktop is set to IP 192.168.1.50, subnet mask 255.255.255.0, and default gateway 192.168.2.1. It can print to a local printer but can't reach any internet address, even by IP. What is wrong?",
       "choices": [
@@ -34,6 +37,7 @@
     },
     {
       "id": "q4",
+      "lessonId": "core1-2-03",
       "type": "single",
       "prompt": "An old barcode scanner supports only 802.11g. Which band must the access point offer for the scanner to connect?",
       "choices": ["2.4 GHz", "5 GHz", "6 GHz", "Any band, since all 802.11 standards are compatible"],
@@ -42,6 +46,7 @@
     },
     {
       "id": "q5",
+      "lessonId": "core1-2-02",
       "type": "single",
       "prompt": "A small office gets internet service through the same coaxial cable line used for cable TV. Which device connects the office network to it?",
       "choices": ["Optical network terminal (ONT)", "Cable modem", "PoE injector", "Patch panel"],
@@ -50,6 +55,7 @@
     },
     {
       "id": "q6",
+      "lessonId": "core1-2-02",
       "type": "single",
       "prompt": "In a wiring closet, the cables from every wall jack end on the back of a panel, and short cables connect its front ports to the switch. What is this panel?",
       "choices": ["Firewall", "Access point", "Patch panel", "Load balancer"],
@@ -58,6 +64,7 @@
     },
     {
       "id": "q7",
+      "lessonId": "core1-2-05",
       "type": "single",
       "prompt": "A company wants its accounting computers kept on a separate network from other departments, even though everyone shares the same physical switches. What should be configured?",
       "choices": ["A VPN", "A DHCP reservation", "An MX record", "VLANs"],
@@ -66,6 +73,7 @@
     },
     {
       "id": "q8",
+      "lessonId": "core1-2-07",
       "type": "single",
       "prompt": "A coffee shop's Wi-Fi covers its seating area so customers can get online. Which type of network is this?",
       "choices": ["WLAN", "WAN", "PAN", "SAN"],
@@ -74,6 +82,7 @@
     },
     {
       "id": "q9",
+      "lessonId": "core1-2-01",
       "type": "single",
       "prompt": "Which transport protocol and port do most everyday DNS lookups use?",
       "choices": ["TCP port 443", "UDP port 67", "UDP port 53", "TCP port 25"],
@@ -82,6 +91,7 @@
     },
     {
       "id": "q10",
+      "lessonId": "core1-2-01",
       "type": "single",
       "prompt": "A technician needs to give remote staff encrypted command-line access to a network device. Which protocol should they allow, and which should they disable?",
       "choices": [

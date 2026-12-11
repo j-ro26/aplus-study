@@ -2,6 +2,7 @@ import { type ReactNode, useState } from 'react'
 import { Link } from 'react-router'
 import { shuffledIndexes } from '../lib/shuffle'
 import { useProgress } from '../lib/useProgress'
+import type { AnsweredQuestion } from '../lib/lessonBreakdown'
 import type { AskedQuestion } from '../types/content'
 import type { AttemptResult } from '../types/progress'
 import { primaryButton, secondaryButton } from './buttonStyles'
@@ -14,8 +15,9 @@ type Props = {
   // Chooses the questions. Called at the start and again on every retry, so a domain review
   // gets a fresh mix of questions each attempt.
   pickQuestions: () => AskedQuestion[]
-  // What to say after grading (pass/fail message and links), below the score
-  renderOutcome: (result: AttemptResult) => ReactNode
+  // What to show after grading (pass/fail message, links), below the score.
+  // `answered` lists each question with the learner's answer, e.g. for a per-lesson breakdown.
+  renderOutcome: (result: AttemptResult, answered: AnsweredQuestion[]) => ReactNode
 }
 
 // Runs any quiz: one question at a time, check answer, explanation, then the server grades it.
@@ -91,7 +93,10 @@ export default function QuizRunner({ quizId, header, pickQuestions, renderOutcom
             <p className="mt-2 text-gray-600">
               {result.correct} of {result.total} correct
             </p>
-            {renderOutcome(result)}
+            {renderOutcome(
+              result,
+              questions.map((q, i) => ({ ...q, chosen: answers[i] })),
+            )}
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <button type="button" onClick={restart} className={secondaryButton}>
                 Retry quiz

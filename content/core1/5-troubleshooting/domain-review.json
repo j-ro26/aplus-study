@@ -5,6 +5,7 @@
   "questions": [
     {
       "id": "q1",
+      "lessonId": "core1-5-01",
       "type": "single",
       "prompt": "Right after a technician adds a new RAM stick, a desktop beeps repeatedly at startup and shows nothing on screen. What should they do first?",
       "choices": [
@@ -18,6 +19,7 @@
     },
     {
       "id": "q2",
+      "lessonId": "core1-5-01",
       "type": "single",
       "prompt": "A desktop shuts down at random while under heavy load. CPU temperatures are normal and the fans are clean. A power supply tester shows unstable voltage. What is the best fix?",
       "choices": [
@@ -31,6 +33,7 @@
     },
     {
       "id": "q3",
+      "lessonId": "core1-5-02",
       "type": "single",
       "prompt": "One of the two drives in a RAID 1 mirror fails. What is the state of the data?",
       "choices": [
@@ -44,6 +47,7 @@
     },
     {
       "id": "q4",
+      "lessonId": "core1-5-02",
       "type": "single",
       "prompt": "A manager says the company doesn't need backups because its file server uses RAID 5. Why is that wrong?",
       "choices": [
@@ -57,6 +61,7 @@
     },
     {
       "id": "q5",
+      "lessonId": "core1-5-03",
       "type": "single",
       "prompt": "A laptop screen is almost black, but shining a flashlight at it shows a faint image of the desktop. Which part has most likely failed?",
       "choices": ["The graphics card", "The backlight", "The digitizer", "The CMOS battery"],
@@ -65,6 +70,7 @@
     },
     {
       "id": "q6",
+      "lessonId": "core1-5-03",
       "type": "single",
       "prompt": "A projector's image has become dim and its lamp warning light is on. The air filter was recently cleaned. What should the technician do?",
       "choices": [
@@ -78,6 +84,7 @@
     },
     {
       "id": "q7",
+      "lessonId": "core1-5-04",
       "type": "single",
       "prompt": "A two-year-old phone now needs charging twice a day, and its settings show the battery's maximum capacity has dropped well below its original level. What is the best fix?",
       "choices": [
@@ -91,6 +98,7 @@
     },
     {
       "id": "q8",
+      "lessonId": "core1-5-05",
       "type": "single",
       "prompt": "Users say a cloud application is slow. Which command shows each router hop on the way to the server, so the technician can see where the delay begins?",
       "choices": ["ipconfig", "nslookup", "tracert", "chkdsk"],
@@ -99,6 +107,7 @@
     },
     {
       "id": "q9",
+      "lessonId": "core1-5-06",
       "type": "single",
       "prompt": "Toner on a laser printer's pages smears and rubs off when touched. Which part is most likely failing?",
       "choices": ["The pickup rollers", "The separation pad", "The fuser", "The print head nozzles"],
@@ -107,6 +116,7 @@
     },
     {
       "id": "q10",
+      "lessonId": "core1-5-06",
       "type": "single",
       "prompt": "A new optional paper tray is installed on an office printer, but when printing, users can't choose it. The tray is seated correctly. What should be done?",
       "choices": [

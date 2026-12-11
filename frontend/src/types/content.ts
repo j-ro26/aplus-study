@@ -34,6 +34,7 @@ export type Question = {
   choices: string[]
   answer: number // position of the correct choice in `choices`, starting at 0
   explanation: string // shown after answering, right or wrong
+  lessonId?: string // domain review questions only: which lesson the question tests
 }
 
 // One quiz per lesson, stored next to it as <lesson-file-name>.quiz.json

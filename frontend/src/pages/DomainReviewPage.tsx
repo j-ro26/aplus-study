@@ -1,7 +1,9 @@
 import { Link, useParams } from 'react-router'
 import { primaryButton, secondaryButton } from '../components/buttonStyles'
+import LessonBreakdown from '../components/LessonBreakdown'
 import QuizRunner from '../components/QuizRunner'
 import { getDomain, getDomainReview, getExam } from '../lib/content'
+import type { AnsweredQuestion } from '../lib/lessonBreakdown'
 import { pickReviewQuestions } from '../lib/quizQuestions'
 import { PASS_PERCENT } from '../lib/useProgress'
 import type { DomainReview } from '../types/content'
@@ -31,12 +33,22 @@ export default function DomainReviewPage() {
         </>
       }
       pickQuestions={() => pickReviewQuestions(review)}
-      renderOutcome={(result) => <ReviewOutcome review={review} result={result} />}
+      renderOutcome={(result, answered) => (
+        <ReviewOutcome review={review} result={result} answered={answered} />
+      )}
     />
   )
 }
 
-function ReviewOutcome({ review, result }: { review: DomainReview; result: AttemptResult }) {
+function ReviewOutcome({
+  review,
+  result,
+  answered,
+}: {
+  review: DomainReview
+  result: AttemptResult
+  answered: AnsweredQuestion[]
+}) {
   const domains = getExam(review.exam)?.domains ?? []
   const nextDomain = domains[domains.findIndex((d) => d.slug === review.domain) + 1]
 
@@ -48,7 +60,7 @@ function ReviewOutcome({ review, result }: { review: DomainReview; result: Attem
         </p>
       ) : (
         <p className="mt-4 text-lg font-semibold text-red-700">
-          Not yet — you need {PASS_PERCENT}%. Review your answers to find the topics to study, then
+          Not yet — you need {PASS_PERCENT}%. Study the lessons marked "Needs review" below, then
           try again. Each attempt mixes in different lesson questions.
         </p>
       )}
@@ -63,6 +75,8 @@ function ReviewOutcome({ review, result }: { review: DomainReview; result: Attem
           </Link>
         )}
       </div>
+
+      <LessonBreakdown answered={answered} />
     </>
   )
 }

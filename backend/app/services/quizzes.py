@@ -21,6 +21,7 @@ class Question(BaseModel):
     choices: list[str]
     answer: int
     explanation: str
+    lessonId: str | None = None  # domain review questions: the lesson this question tests
 
 
 class Quiz(BaseModel):
