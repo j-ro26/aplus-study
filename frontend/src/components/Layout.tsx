@@ -7,10 +7,14 @@ export default function Layout() {
   return (
     <ProgressProvider>
       <div className="min-h-screen bg-gray-50 text-gray-900">
-        <header className="border-b border-gray-200 bg-white">
-          <nav className="mx-auto max-w-3xl px-4 py-3">
+        {/* print:hidden — leave the site header off printed pages and PDFs */}
+        <header className="border-b border-gray-200 bg-white print:hidden">
+          <nav className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
             <Link to="/" className="text-lg font-bold text-blue-700">
               A+ Study
+            </Link>
+            <Link to="/history" className="text-sm font-medium text-gray-700 hover:text-blue-700">
+              Quiz history
             </Link>
           </nav>
         </header>
@@ -29,7 +33,7 @@ function ServerStatusBanner() {
   if (status !== 'error') return null
 
   return (
-    <div role="alert" className="border-b border-amber-300 bg-amber-50">
+    <div role="alert" className="border-b border-amber-300 bg-amber-50 print:hidden">
       <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-3 px-4 py-3 text-sm text-amber-900">
         <span className="flex-1">
           <strong>Progress unavailable.</strong> {error} Lessons still work, but quiz results won't be

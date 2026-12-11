@@ -59,7 +59,7 @@ test('answering everything correctly passes, and the attempt is sent to the serv
   // findBy... waits for the server's answer to arrive
   expect(await screen.findByText('100%')).toBeInTheDocument()
   expect(screen.getByText(/Passed!/)).toBeInTheDocument()
-  expect(getFakeAttempts()).toEqual([{ lessonId: LESSON_ID, percent: 100, passed: true }])
+  expect(getFakeAttempts()).toEqual([{ quizId: LESSON_ID, percent: 100, passed: true }])
 })
 
 test('getting everything wrong fails, and retry starts over', async () => {
@@ -68,6 +68,13 @@ test('getting everything wrong fails, and retry starts over', async () => {
   expect(await screen.findByText('0%')).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Retry quiz' }))
   expect(screen.getByText(`Question 1 of ${quiz.questions.length}`)).toBeInTheDocument()
+})
+
+test('the results link to a saved copy of the quiz', async () => {
+  answerAll(true)
+
+  const link = await screen.findByRole('link', { name: 'Review answers / save as PDF' })
+  expect(link).toHaveAttribute('href', '/history/1')
 })
 
 test('if the server is down, shows an error with a working "Try again"', async () => {

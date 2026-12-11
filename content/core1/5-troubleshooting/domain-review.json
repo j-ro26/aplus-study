@@ -1,0 +1,132 @@
+{
+  "id": "core1-5-review",
+  "title": "Troubleshooting Domain Review",
+  "fromLessons": 10,
+  "questions": [
+    {
+      "id": "q1",
+      "lessonId": "core1-5-01",
+      "type": "single",
+      "prompt": "Right after a technician adds a new RAM stick, a desktop beeps repeatedly at startup and shows nothing on screen. What should they do first?",
+      "choices": [
+        "Replace the CMOS battery",
+        "Reseat the new RAM and confirm it's compatible with the motherboard",
+        "Reinstall the operating system",
+        "Replace the monitor"
+      ],
+      "answer": 1,
+      "explanation": "The problem started right after the RAM change, and memory errors are a common cause of POST beeps. Reseat the stick and check that it's the right type and speed for the board."
+    },
+    {
+      "id": "q2",
+      "lessonId": "core1-5-01",
+      "type": "single",
+      "prompt": "A desktop shuts down at random while under heavy load. CPU temperatures are normal and the fans are clean. A power supply tester shows unstable voltage. What is the best fix?",
+      "choices": [
+        "Replace the power supply",
+        "Apply new thermal paste",
+        "Replace the CMOS battery",
+        "Add another case fan"
+      ],
+      "answer": 0,
+      "explanation": "Overheating has been ruled out, and the tester shows the power supply isn't delivering steady power. A failing power supply causes random shutdowns, especially under load."
+    },
+    {
+      "id": "q3",
+      "lessonId": "core1-5-02",
+      "type": "single",
+      "prompt": "One of the two drives in a RAID 1 mirror fails. What is the state of the data?",
+      "choices": [
+        "All data is lost",
+        "Half of the files are lost",
+        "The array keeps working from the remaining drive, in a degraded state, until the failed drive is replaced",
+        "The array automatically converts to RAID 0"
+      ],
+      "answer": 2,
+      "explanation": "RAID 1 keeps an identical copy on each drive, so one drive can fail without losing data. The array is degraded and unprotected until the failed drive is replaced and rebuilt."
+    },
+    {
+      "id": "q4",
+      "lessonId": "core1-5-02",
+      "type": "single",
+      "prompt": "A manager says the company doesn't need backups because its file server uses RAID 5. Why is that wrong?",
+      "choices": [
+        "RAID 5 can't survive any drive failure",
+        "RAID 5 only works with SSDs",
+        "RAID 5 makes drives fail faster",
+        "RAID protects against a drive failing, not against deleted files, malware, or losing the whole server"
+      ],
+      "answer": 3,
+      "explanation": "RAID keeps the server running through a drive failure, but a deleted or encrypted file is deleted or encrypted on every drive at once. Backups are still needed."
+    },
+    {
+      "id": "q5",
+      "lessonId": "core1-5-03",
+      "type": "single",
+      "prompt": "A laptop screen is almost black, but shining a flashlight at it shows a faint image of the desktop. Which part has most likely failed?",
+      "choices": ["The graphics card", "The backlight", "The digitizer", "The CMOS battery"],
+      "answer": 1,
+      "explanation": "The image is being drawn, but nothing is lighting it up. That points to the backlight (or, on older CCFL laptops, its inverter)."
+    },
+    {
+      "id": "q6",
+      "lessonId": "core1-5-03",
+      "type": "single",
+      "prompt": "A projector's image has become dim and its lamp warning light is on. The air filter was recently cleaned. What should the technician do?",
+      "choices": [
+        "Replace the bulb, after letting the projector cool",
+        "Turn on keystone correction",
+        "Change the input source",
+        "Lower the screen resolution"
+      ],
+      "answer": 0,
+      "explanation": "Projector lamps wear out with use. A dim image with the lamp light on means the bulb is at the end of its life. Let it cool before replacing it."
+    },
+    {
+      "id": "q7",
+      "lessonId": "core1-5-04",
+      "type": "single",
+      "prompt": "A two-year-old phone now needs charging twice a day, and its settings show the battery's maximum capacity has dropped well below its original level. What is the best fix?",
+      "choices": [
+        "Reset the network settings",
+        "Recalibrate the touch screen",
+        "Replace the battery",
+        "Clean the charging port"
+      ],
+      "answer": 2,
+      "explanation": "Lithium-ion batteries lose capacity with age and charge cycles. Poor battery health shown in settings means the battery itself is worn and should be replaced."
+    },
+    {
+      "id": "q8",
+      "lessonId": "core1-5-05",
+      "type": "single",
+      "prompt": "Users say a cloud application is slow. Which command shows each router hop on the way to the server, so the technician can see where the delay begins?",
+      "choices": ["ipconfig", "nslookup", "tracert", "chkdsk"],
+      "answer": 2,
+      "explanation": "tracert (traceroute on Linux/macOS) lists every hop and how long each takes. ipconfig shows local settings, nslookup tests DNS, and chkdsk checks a drive."
+    },
+    {
+      "id": "q9",
+      "lessonId": "core1-5-06",
+      "type": "single",
+      "prompt": "Toner on a laser printer's pages smears and rubs off when touched. Which part is most likely failing?",
+      "choices": ["The pickup rollers", "The separation pad", "The fuser", "The print head nozzles"],
+      "answer": 2,
+      "explanation": "The fuser melts toner onto the paper with heat and pressure. If it isn't working properly, the toner isn't bonded and smears. Inkjets have print heads, not fusers."
+    },
+    {
+      "id": "q10",
+      "lessonId": "core1-5-06",
+      "type": "single",
+      "prompt": "A new optional paper tray is installed on an office printer, but when printing, users can't choose it. The tray is seated correctly. What should be done?",
+      "choices": [
+        "Replace the tray",
+        "Enable the installed tray in the printer driver's device settings",
+        "Restart the Print Spooler service",
+        "Give the printer a static IP address"
+      ],
+      "answer": 1,
+      "explanation": "The driver has to know the optional tray is installed. Enabling it in the driver's device (installable options) settings makes it available to users."
+    }
+  ]
+}

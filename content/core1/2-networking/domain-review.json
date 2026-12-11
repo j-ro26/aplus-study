@@ -1,0 +1,107 @@
+{
+  "id": "core1-2-review",
+  "title": "Networking Domain Review",
+  "fromLessons": 10,
+  "questions": [
+    {
+      "id": "q1",
+      "lessonId": "core1-2-01",
+      "type": "single",
+      "prompt": "After a firewall change, users can no longer open shared folders on a Windows file server, but websites and email still work. Which port was most likely blocked?",
+      "choices": ["3389", "445", "25", "143"],
+      "answer": 1,
+      "explanation": "Port 445 is SMB, which Windows uses for file and printer sharing. 3389 is RDP, 25 is SMTP, and 143 is IMAP."
+    },
+    {
+      "id": "q2",
+      "lessonId": "core1-2-01",
+      "type": "single",
+      "prompt": "An application needs to look up user accounts and groups stored in Active Directory. Which protocol and port does it use?",
+      "choices": ["SMTP on port 25", "Telnet on port 23", "LDAP on port 389", "POP3 on port 110"],
+      "answer": 2,
+      "explanation": "LDAP (port 389) is the protocol for querying directories such as Active Directory."
+    },
+    {
+      "id": "q3",
+      "lessonId": "core1-2-06",
+      "type": "single",
+      "prompt": "A desktop is set to IP 192.168.1.50, subnet mask 255.255.255.0, and default gateway 192.168.2.1. It can print to a local printer but can't reach any internet address, even by IP. What is wrong?",
+      "choices": [
+        "The subnet mask should be 255.0.0.0",
+        "The IP address is a public address",
+        "The DNS server is missing",
+        "The default gateway isn't on the computer's own network"
+      ],
+      "answer": 3,
+      "explanation": "With mask 255.255.255.0, the computer's network is 192.168.1.x, but the gateway is on 192.168.2.x, so it can't be reached. Local traffic works; anything off the network fails. DNS isn't the cause, because even IP addresses fail."
+    },
+    {
+      "id": "q4",
+      "lessonId": "core1-2-03",
+      "type": "single",
+      "prompt": "An old barcode scanner supports only 802.11g. Which band must the access point offer for the scanner to connect?",
+      "choices": ["2.4 GHz", "5 GHz", "6 GHz", "Any band, since all 802.11 standards are compatible"],
+      "answer": 0,
+      "explanation": "802.11g works only in the 2.4 GHz band. If the access point offers only 5 or 6 GHz, the scanner can't connect."
+    },
+    {
+      "id": "q5",
+      "lessonId": "core1-2-02",
+      "type": "single",
+      "prompt": "A small office gets internet service through the same coaxial cable line used for cable TV. Which device connects the office network to it?",
+      "choices": ["Optical network terminal (ONT)", "Cable modem", "PoE injector", "Patch panel"],
+      "answer": 1,
+      "explanation": "A cable modem connects to the provider's coax line. An ONT is used for fiber, a PoE injector adds power to an Ethernet cable, and a patch panel organizes cable runs."
+    },
+    {
+      "id": "q6",
+      "lessonId": "core1-2-02",
+      "type": "single",
+      "prompt": "In a wiring closet, the cables from every wall jack end on the back of a panel, and short cables connect its front ports to the switch. What is this panel?",
+      "choices": ["Firewall", "Access point", "Patch panel", "Load balancer"],
+      "answer": 2,
+      "explanation": "A patch panel is where permanent cable runs from wall jacks are punched down. Short patch cables then connect its ports to the switch, which makes moves and changes easy."
+    },
+    {
+      "id": "q7",
+      "lessonId": "core1-2-05",
+      "type": "single",
+      "prompt": "A company wants its accounting computers kept on a separate network from other departments, even though everyone shares the same physical switches. What should be configured?",
+      "choices": ["A VPN", "A DHCP reservation", "An MX record", "VLANs"],
+      "answer": 3,
+      "explanation": "VLANs split one physical switch into separate logical networks. A VPN creates an encrypted tunnel over another network; it doesn't divide a local switch."
+    },
+    {
+      "id": "q8",
+      "lessonId": "core1-2-07",
+      "type": "single",
+      "prompt": "A coffee shop's Wi-Fi covers its seating area so customers can get online. Which type of network is this?",
+      "choices": ["WLAN", "WAN", "PAN", "SAN"],
+      "answer": 0,
+      "explanation": "A WLAN (wireless LAN) covers a local area such as a shop or office. A WAN spans large distances, a PAN covers one person's devices, and a SAN connects servers to storage."
+    },
+    {
+      "id": "q9",
+      "lessonId": "core1-2-01",
+      "type": "single",
+      "prompt": "Which transport protocol and port do most everyday DNS lookups use?",
+      "choices": ["TCP port 443", "UDP port 67", "UDP port 53", "TCP port 25"],
+      "answer": 2,
+      "explanation": "DNS uses port 53, and most lookups use UDP because they're small and fast. DNS can also use TCP, for example for large responses. 67 is DHCP, 443 is HTTPS, and 25 is SMTP."
+    },
+    {
+      "id": "q10",
+      "lessonId": "core1-2-01",
+      "type": "single",
+      "prompt": "A technician needs to give remote staff encrypted command-line access to a network device. Which protocol should they allow, and which should they disable?",
+      "choices": [
+        "Allow Telnet (23), disable SSH (22)",
+        "Allow SSH (22), disable Telnet (23)",
+        "Allow RDP (3389), disable SSH (22)",
+        "Allow FTP (21), disable Telnet (23)"
+      ],
+      "answer": 1,
+      "explanation": "SSH encrypts the session. Telnet sends everything, including passwords, unencrypted, so it should be disabled. RDP is a graphical desktop, and FTP is for file transfer."
+    }
+  ]
+}

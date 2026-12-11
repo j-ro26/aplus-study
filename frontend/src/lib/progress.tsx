@@ -47,9 +47,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const submitQuiz = useCallback(
-    async (lessonId: string, answers: (number | null)[]) => {
+    async (quizId: string, questionRefs: string[], answers: (number | null)[]) => {
       const learnerId = getLearnerId()
-      const result = await submitAttempt(learnerId, lessonId, answers)
+      const result = await submitAttempt(learnerId, quizId, questionRefs, answers)
       // Refresh progress in the background so ✓ marks and progress bars update
       fetchProgress(learnerId).then(loaded, () => {})
       return result

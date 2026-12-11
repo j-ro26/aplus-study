@@ -1,5 +1,5 @@
 import curriculum from '../../../content/curriculum.json'
-import type { Domain, Exam, ExamId, Lesson, Quiz } from '../types/content'
+import type { Domain, DomainReview, Exam, ExamId, Lesson, Question, Quiz } from '../types/content'
 import { parseFrontMatter } from './frontMatter'
 
 // Vite finds every lesson file at build time and bundles its text into the app.
@@ -93,4 +93,62 @@ export function getAllQuizzes(): Quiz[] {
 
 export function getQuiz(lessonId: string): Quiz | undefined {
   return getAllQuizzes().find((quiz) => quiz.lessonId === lessonId)
+}
+
+// ---------------------------------------------------------------------------
+// Domain reviews: one domain-review.json per domain (optional)
+// ---------------------------------------------------------------------------
+
+type DomainReviewFile = Omit<DomainReview, 'exam' | 'domain'>
+
+const reviewFiles = import.meta.glob('../../../content/**/domain-review.json', {
+  import: 'default',
+  eager: true,
+}) as Record<string, DomainReviewFile>
+
+export function getAllDomainReviews(): DomainReview[] {
+  return Object.entries(reviewFiles).map(([path, review]) => {
+    const match = path.match(/content\/(core\d)\/([^/]+)\/domain-review\.json$/)
+    if (!match) throw new Error(`Domain review is in an unexpected place: ${path}`)
+    return { ...review, exam: match[1] as ExamId, domain: match[2] }
+  })
+}
+
+export function getDomainReview(examId: string, domainSlug: string): DomainReview | undefined {
+  return getAllDomainReviews().find((r) => r.exam === examId && r.domain === domainSlug)
+}
+
+export function reviewUrl(review: DomainReview): string {
+  return `/${review.exam}/${review.domain}/review`
+}
+
+// ---------------------------------------------------------------------------
+// Questions across all quizzes
+// ---------------------------------------------------------------------------
+
+// A name for a question that's unique across every quiz: "core1-2-01:q3"
+export function questionRef(quizId: string, questionId: string): string {
+  return `${quizId}:${questionId}`
+}
+
+// Finds any question (lesson quiz or domain review) by its ref.
+export function findQuestion(ref: string): Question | undefined {
+  const quizzes = [
+    ...getAllQuizzes().map((q) => ({ id: q.lessonId, questions: q.questions })),
+    ...getAllDomainReviews(),
+  ]
+  for (const quiz of quizzes) {
+    const found = quiz.questions.find((q) => questionRef(quiz.id, q.id) === ref)
+    if (found) return found
+  }
+  return undefined
+}
+
+// The title and page of any quiz id, for the quiz history.
+export function describeQuiz(quizId: string): { title: string; url: string | null } {
+  const lesson = getAllLessons().find((l) => l.id === quizId)
+  if (lesson) return { title: `${lesson.title} quiz`, url: lessonUrl(lesson) }
+  const review = getAllDomainReviews().find((r) => r.id === quizId)
+  if (review) return { title: review.title, url: reviewUrl(review) }
+  return { title: 'A quiz that is no longer available', url: null }
 }

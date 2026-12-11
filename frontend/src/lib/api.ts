@@ -1,6 +1,12 @@
 // Every call to the backend goes through this file, so components never use fetch() directly.
 
-import type { AttemptResult, ProgressByLesson } from '../types/progress'
+import type { Question } from '../types/content'
+import type {
+  AttemptDetail,
+  AttemptResult,
+  AttemptSummary,
+  ProgressByLesson,
+} from '../types/progress'
 
 // Where the backend runs. Set VITE_API_URL in a .env file to point somewhere else.
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
@@ -47,14 +53,61 @@ export async function fetchProgress(learnerId: string): Promise<ProgressByLesson
   return progress
 }
 
-// Sends the chosen answers; the server grades them and saves the attempt.
+// Sends which questions were asked and the chosen answers; the server grades and saves the attempt.
 export async function submitAttempt(
   learnerId: string,
-  lessonId: string,
+  quizId: string,
+  questionRefs: string[],
   answers: (number | null)[],
 ): Promise<AttemptResult> {
-  return request<AttemptResult>(`/learners/${learnerId}/attempts`, {
+  const data = await request<ApiScore & { attempt_id: number }>(`/learners/${learnerId}/attempts`, {
     method: 'POST',
-    body: JSON.stringify({ lesson_id: lessonId, answers }),
+    body: JSON.stringify({ lesson_id: quizId, question_ids: questionRefs, answers }),
   })
+  return {
+    attemptId: data.attempt_id,
+    correct: data.correct,
+    total: data.total,
+    percent: data.percent,
+    passed: data.passed,
+  }
+}
+
+type ApiScore = { correct: number; total: number; percent: number; passed: boolean }
+type ApiAttemptSummary = ApiScore & { id: number; lesson_id: string; created_at: string }
+type ApiAttemptDetail = ApiAttemptSummary & {
+  details_saved: boolean
+  questions: { question_id: string; chosen: number | null; question: Question | null }[]
+}
+
+function toSummary(data: ApiAttemptSummary): AttemptSummary {
+  return {
+    id: data.id,
+    quizId: data.lesson_id,
+    correct: data.correct,
+    total: data.total,
+    percent: data.percent,
+    passed: data.passed,
+    createdAt: data.created_at,
+  }
+}
+
+// The learner's quiz history, newest first.
+export async function fetchAttempts(learnerId: string): Promise<AttemptSummary[]> {
+  const data = await request<ApiAttemptSummary[]>(`/learners/${learnerId}/attempts`)
+  return data.map(toSummary)
+}
+
+// One saved quiz with every question and the learner's answers.
+export async function fetchAttempt(learnerId: string, attemptId: number): Promise<AttemptDetail> {
+  const data = await request<ApiAttemptDetail>(`/learners/${learnerId}/attempts/${attemptId}`)
+  return {
+    ...toSummary(data),
+    detailsSaved: data.details_saved,
+    questions: data.questions.map((q) => ({
+      ref: q.question_id,
+      chosen: q.chosen,
+      question: q.question,
+    })),
+  }
 }

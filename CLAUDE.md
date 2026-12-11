@@ -124,7 +124,11 @@ aplus-study/
 - All calls to the backend go through `src/lib/api.ts` — components never call `fetch` directly.
 - Lesson content is read only through `src/lib/content.ts` (Vite bundles `content/**/*.md` via `import.meta.glob`).
 - Lesson URLs are `/:exam/:domain/:lesson`, matching the folder and file names in `content/`.
-- Quiz URLs add `/quiz`. Quiz scoring lives in `src/lib/scoring.ts` (pass mark 80%).
+- Quiz URLs add `/quiz`; a domain review is at `/:exam/:domain/review`; quiz history is `/history` and
+  `/history/:attemptId` (with a "Save as PDF / Print" button that uses the browser's print window).
+- Every quiz runs through `components/QuizRunner.tsx`. `lib/quizQuestions.ts` decides which questions are asked.
+  Each asked question has a **ref**, `"<quiz id>:<question id>"` (e.g. `core1-2-01:q3`), sent to the server.
+  The server grades (pass mark 80%); `PASS_PERCENT` in the frontend is for display only.
 - Progress comes from the backend. `<ProgressProvider>` (`src/lib/progress.tsx`, inside `Layout`) loads it once;
   pages read it and submit quizzes with `useProgress()` (`src/lib/useProgress.ts`). The server grades quizzes.
 - Until Phase 4 accounts, each browser has an anonymous learner UUID (`src/lib/learner.ts`, kept in localStorage).
@@ -137,11 +141,18 @@ aplus-study/
 - Keep routers thin: they handle HTTP in/out and call functions in `services/`, where the real logic lives and is tested.
 - Backend tests live in `backend/tests/` named `test_<module>.py`.
 - API tests use the `client` fixture from `tests/conftest.py`, which swaps in a fresh in-memory database per test.
-- Endpoints: `POST /learners/{id}/attempts` (grade + save a quiz) and `GET /learners/{id}/progress`.
-  Progress is calculated from `QuizAttempt` rows, not stored separately.
+- Endpoints: `POST /learners/{id}/attempts` (grade + save a quiz; body `lesson_id` = quiz id, `question_ids`,
+  `answers`), `GET /learners/{id}/progress`, `GET /learners/{id}/attempts` (history) and
+  `GET /learners/{id}/attempts/{attempt_id}` (one saved quiz with questions and answers).
+  Progress is calculated from `QuizAttempt` rows, not stored separately. Attempts save `question_ids` and `answers`
+  (JSON columns) so a quiz can be reviewed later.
+- `services/quizzes.py` checks the question set the browser sends (`select_questions`): every required question,
+  exactly `pick` from the pool, no repeats or questions from other quizzes.
 - The backend reads quiz answers from `content/` (`app/services/quizzes.py`) — never trust a score sent by the browser.
-- Tables are created at startup (`create_db_and_tables`). No migrations yet: if a model changes, delete
-  `backend/aplus.db` during development. Add Alembic before real users have data.
+- Tables are created at startup (`create_db_and_tables`). No migrations yet: if a model changes, either delete
+  `backend/aplus.db` during development or add the column with a one-off `ALTER TABLE` to keep the owner's progress
+  (done Dec 2026 for `question_ids`/`answers`). Add Alembic before real users have data.
+- SQLite drops time zones; `AttemptSummary.created_at` re-marks times as UTC so browsers show local time correctly.
 
 **Content**
 - Numbered kebab-case file names so they sort in order (`03-ram-types.md`).
@@ -172,6 +183,10 @@ aplus-study/
     ]
   }
   ```
+- **Domain review** (optional, one per domain): `domain-review.json` in the domain folder. Id `<exam>-<domain number>-review`
+  (e.g. `core1-2-review`), a `title`, `fromLessons` (how many random lesson questions to add, currently 10), and
+  ~10 new `questions` in the quiz question format. Review questions must be new — not copies of lesson questions
+  (the content test checks prompts). Mix topics from across the domain.
 - **Content must be original.** Write questions from the official exam objectives; never copy real exam questions
   ("brain dumps") — that violates CompTIA's policy.
 - **Lesson ids are permanent.** Saved progress is keyed by lesson id, so never change or reuse an id, even when a
@@ -192,7 +207,7 @@ aplus-study/
 - Never commit `node_modules/`, `.venv/`, `dist/`, database files, or `.env` files (see `.gitignore`).
 
 ## Roadmap
-**Status (Dec 2026):** Phases 0–3 done and merged. Content: Core 1 Networking (2.1–2.8) and Troubleshooting (5.1–5.6) complete; other domains empty.
+**Status (Dec 2026):** Phases 0–3 done and merged. Content: Core 1 Networking (2.1–2.8) and Troubleshooting (5.1–5.6) complete, each with a 20-question domain review; other domains empty. Quiz history with print/PDF done.
 - **Phase 0 — Setup:** scaffold `frontend/` (Vite + React + TS + Tailwind + Router + Vitest) and `backend/` (FastAPI + pytest).
   Frontend shows "Hello A+"; backend `/health` returns `{"status": "ok"}`.
 - **Phase 1 — Lessons (frontend):** load content, home page listing Core 1/Core 2 domains, lesson page rendering Markdown,

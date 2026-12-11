@@ -1,6 +1,13 @@
 import { Link, useParams } from 'react-router'
 import ProgressBar from '../components/ProgressBar'
-import { getDomain, getExam, getLessonsInDomain, lessonUrl } from '../lib/content'
+import {
+  getDomain,
+  getDomainReview,
+  getExam,
+  getLessonsInDomain,
+  lessonUrl,
+  reviewUrl,
+} from '../lib/content'
 import { countCompleted } from '../lib/curriculumProgress'
 import { useProgress } from '../lib/useProgress'
 import NotFoundPage from './NotFoundPage'
@@ -14,6 +21,7 @@ export default function DomainPage() {
   if (!exam || !domain) return <NotFoundPage />
 
   const lessons = getLessonsInDomain(examId, domainSlug)
+  const review = getDomainReview(examId, domainSlug)
 
   return (
     <>
@@ -62,6 +70,18 @@ export default function DomainPage() {
             </li>
           ))}
         </ol>
+      )}
+
+      {review && (
+        <section className="mt-8 rounded-lg border-2 border-blue-200 bg-blue-50 p-5">
+          <h2 className="text-xl font-bold">Take Domain Review</h2>
+          <Link
+            to={reviewUrl(review)}
+            className="mt-4 inline-block rounded-lg bg-blue-700 px-5 py-2.5 font-semibold text-white hover:bg-blue-800"
+          >
+            {review.title}
+          </Link>
+        </section>
       )}
     </>
   )

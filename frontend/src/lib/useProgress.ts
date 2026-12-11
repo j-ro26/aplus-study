@@ -8,7 +8,12 @@ export type ProgressContextValue = {
   status: 'loading' | 'ready' | 'error'
   error: string | null
   lessons: ProgressByLesson
-  submitQuiz: (lessonId: string, answers: (number | null)[]) => Promise<AttemptResult>
+  // quizId is a lesson id or a domain review id; questionRefs says which questions were asked
+  submitQuiz: (
+    quizId: string,
+    questionRefs: string[],
+    answers: (number | null)[],
+  ) => Promise<AttemptResult>
   retry: () => void
 }
 

@@ -34,12 +34,32 @@ export type Question = {
   choices: string[]
   answer: number // position of the correct choice in `choices`, starting at 0
   explanation: string // shown after answering, right or wrong
+  lessonId?: string // domain review questions only: which lesson the question tests
 }
 
 // One quiz per lesson, stored next to it as <lesson-file-name>.quiz.json
 export type Quiz = {
   lessonId: string
   questions: Question[]
+}
+
+// A bigger end-of-domain quiz, stored as domain-review.json in the domain's folder. Each attempt asks
+// all of `questions` (written just for the review) plus `fromLessons` random questions from the
+// domain's lesson quizzes.
+export type DomainReview = {
+  id: string // "core1-2-review"
+  title: string
+  fromLessons: number
+  questions: Question[]
+  exam: ExamId // added from the file's folder when loading
+  domain: string
+}
+
+// One question as asked in a quiz run. `ref` names it uniquely across all quizzes,
+// as "<quiz id>:<question id>" (e.g. "core1-2-01:q3"), so the server knows exactly what was asked.
+export type AskedQuestion = {
+  ref: string
+  question: Question
 }
 
 // The result of parseFrontMatter
