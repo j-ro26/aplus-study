@@ -48,6 +48,14 @@
       "choices": ["Replace the cable with a crossover cable", "Install a PoE injector", "Add a patch panel", "Use a hub instead"],
       "answer": 1,
       "explanation": "A PoE injector sits between the switch and the device and adds power to a single cable, so you don't need to replace the whole switch."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Which of these is a MAC address?",
+      "choices": ["192.168.1.25", "00:1A:2B:3C:4D:5E", "fe80::1", "255.255.255.0"],
+      "answer": 1,
+      "explanation": "A MAC address is 48 bits written as six pairs of hexadecimal digits. 192.168.1.25 is an IPv4 address, fe80::1 is an IPv6 address, and 255.255.255.0 is a subnet mask."
     }
   ]
 }

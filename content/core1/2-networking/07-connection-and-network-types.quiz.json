@@ -1,0 +1,61 @@
+{
+  "lessonId": "core1-2-07",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A customer in a remote mountain cabin has no cable, DSL, fiber, or cell service. Which internet connection is most likely to be available?",
+      "choices": ["Fiber", "Satellite", "DSL", "Cable"],
+      "answer": 1,
+      "explanation": "Satellite internet works almost anywhere with a clear view of the sky, so it's often the only option in very remote areas."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A gamer complains of long delays between pressing a button and seeing the result, even though downloads are reasonably fast. They use traditional satellite internet. What is the issue?",
+      "choices": ["Low bandwidth", "High latency", "A bad DNS server", "An IP conflict"],
+      "answer": 1,
+      "explanation": "Traditional satellite signals travel a very long distance, which adds delay (latency). Bandwidth, the amount of data, can still be fine."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A customer's internet speed drops every evening when the neighborhood is online. Which connection type is most likely?",
+      "choices": ["Cable", "Fiber", "Satellite", "Dedicated leased line"],
+      "answer": 0,
+      "explanation": "Cable internet bandwidth is shared among neighbors on the same line, so speeds can drop at busy times."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which internet connection type is delivered over telephone lines and gets slower the farther the customer is from the provider?",
+      "choices": ["Cable", "DSL", "WISP", "Fiber"],
+      "answer": 1,
+      "explanation": "DSL uses phone lines, and its signal weakens with distance from the provider's equipment."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A phone, a smartwatch, and wireless earbuds connected over Bluetooth form which type of network?",
+      "choices": ["LAN", "PAN", "MAN", "SAN"],
+      "answer": 1,
+      "explanation": "A PAN (personal area network) covers just a few meters around one person, which usually means Bluetooth devices."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A company connects its offices in Chicago, Dallas, and Seattle into one network. What type of network is this?",
+      "choices": ["LAN", "MAN", "WAN", "WLAN"],
+      "answer": 2,
+      "explanation": "A WAN (wide area network) spans large distances like states or countries. A MAN covers a single city or campus."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Which network type provides fast, dedicated connections between servers and shared storage in a data center?",
+      "choices": ["PAN", "SAN", "WLAN", "MAN"],
+      "answer": 1,
+      "explanation": "A SAN (storage area network) is built specifically to connect servers to storage. It's defined by its purpose, not its size."
+    }
+  ]
+}

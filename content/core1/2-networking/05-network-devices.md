@@ -1,8 +1,8 @@
 ---
 id: core1-2-02
-title: Networking Hardware
-objective: "2.2"
-order: 2
+title: Network Devices
+objective: "2.5"
+order: 5
 ---
 
 A network is built from devices that each have one job: connect computers together, move traffic between networks, or protect and power the network. A technician needs to recognize each one and know what it's for.
@@ -10,6 +10,16 @@ A network is built from devices that each have one job: connect computers togeth
 ## Connecting devices on the same network
 
 **Network interface card (NIC)** — the hardware in a computer that connects it to a network, wired (Ethernet port) or wireless. Every NIC has a unique hardware address called a **MAC address**.
+
+### The MAC address
+A **MAC (media access control) address** is the physical address burned into a network adapter by its manufacturer.
+
+- It's **48 bits**, written as 12 hexadecimal digits in pairs: `00:1A:2B:3C:4D:5E` (or `00-1A-2B-3C-4D-5E` on Windows).
+- The **first half** identifies the manufacturer; the second half identifies the specific adapter.
+- Switches use MAC addresses to deliver traffic within a local network. Routers use **IP addresses** to move traffic between networks.
+- Find it on Windows with `ipconfig /all` (listed as "Physical Address").
+
+**MAC vs. IP address:** the MAC address is like a person's name — it stays with the device. The IP address is like a mailing address — it changes when the device joins a different network.
 
 **Hub** — an old device that repeats every incoming signal out to *every* port. Simple but wasteful, and everyone shares the bandwidth. Rarely used today.
 
