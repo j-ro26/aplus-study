@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A company's servers must keep running even if a power supply fails. What should they have?",
-      "choices": ["A modular power supply", "Redundant power supplies", "An 80 PLUS Bronze power supply", "A 20+4 pin connector"],
+      "choices": [
+        "A modular power supply",
+        "Redundant power supplies",
+        "An 80 PLUS Bronze power supply",
+        "A 20+4 pin connector"
+      ],
       "answer": 1,
       "explanation": "Redundant power supplies let a second PSU carry the load if one fails. The failed one can often be replaced while the server keeps running."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "Which power supply output voltage provides most of the power to the CPU and graphics card?",
-      "choices": ["3.3 V", "5 V", "12 V", "120 V"],
+      "choices": [
+        "3.3 V",
+        "5 V",
+        "12 V",
+        "120 V"
+      ],
       "answer": 2,
       "explanation": "The 12 V rail powers the most power-hungry parts: the CPU, graphics card, drive motors, and fans. 120 V is wall (AC) power, not a PSU output."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A technician wants a power supply where unused cables can be removed to improve airflow. What type should they buy?",
-      "choices": ["Redundant", "Modular", "Auto-switching", "Single-rail"],
+      "choices": [
+        "Redundant",
+        "Modular",
+        "Auto-switching",
+        "Single-rail"
+      ],
       "answer": 1,
       "explanation": "A modular power supply has detachable cables, so only the needed ones are plugged in. That reduces clutter and improves airflow."
     },
@@ -76,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "Graphics cards draw a lot of power under load. If the PSU can't supply enough, the PC shuts down. Choose a PSU with enough wattage and headroom."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user wants to reuse the modular cables from their old power supply with a new PSU from a different brand, since the plugs fit. What should the technician advise?",
+      "choices": [
+        "Don't; the pin wiring can differ between brands and models and can damage parts",
+        "It's fine, because all modular plugs are wired identically",
+        "Only the SATA cables are safe to swap",
+        "It's fine as long as both PSUs are 80 PLUS certified"
+      ],
+      "answer": 0,
+      "explanation": "Modular cables aren't standardized at the PSU end. A cable that fits may carry the wrong voltages to the wrong pins and destroy drives or other parts."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A PC needs 400 W of DC power, and its power supply is 80% efficient. About how much power does it draw from the wall outlet?",
+      "choices": [
+        "500 W",
+        "400 W",
+        "320 W",
+        "800 W"
+      ],
+      "answer": 0,
+      "explanation": "400 W divided by 0.80 is 500 W. The extra 100 W is lost as heat inside the power supply."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A desktop shows no signs of life when the power button is pressed: no fans, no lights. The outlet works. Which component should the technician test first?",
+      "choices": [
+        "The power supply, using a PSU tester or a known-good PSU",
+        "The monitor's refresh rate",
+        "The RAM's XMP profile",
+        "The TPM chip"
+      ],
+      "answer": 0,
+      "explanation": "A complete lack of power (no fans or lights) usually points to the power supply, or its connections to the motherboard."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A server has two redundant power supplies. What is the best way to connect them for maximum protection?",
+      "choices": [
+        "Connect each to a different power circuit or UPS",
+        "Connect both to the same power strip",
+        "Connect only one and keep the other unplugged",
+        "Daisy-chain one into the other"
+      ],
+      "answer": 0,
+      "explanation": "Using separate circuits means a single tripped breaker or failed UPS can't take down both power supplies."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A traveler's laptop power brick is labeled 'Input: 100-240V ~ 50/60Hz.' They're visiting a country with 230 V outlets. What do they need?",
+      "choices": [
+        "Only a plug adapter for the outlet shape",
+        "A voltage converter to step 230 V down to 115 V",
+        "A new power supply rated for 230 V only",
+        "A redundant power supply"
+      ],
+      "answer": 0,
+      "explanation": "A 100-240V input rating means the brick is auto-switching and works on either voltage. Only the plug shape needs adapting."
     }
   ]
 }

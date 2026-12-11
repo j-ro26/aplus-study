@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A video editor needs the fastest possible drive for a new desktop that has an M.2 slot supporting PCIe. What should they buy?",
-      "choices": ["A 7,200 RPM HDD", "A 2.5-inch SATA SSD", "An NVMe M.2 SSD", "An mSATA SSD"],
+      "choices": [
+        "A 7,200 RPM HDD",
+        "A 2.5-inch SATA SSD",
+        "An NVMe M.2 SSD",
+        "An mSATA SSD"
+      ],
       "answer": 2,
       "explanation": "NVMe SSDs use PCIe lanes and are many times faster than SATA SSDs, which top out around 600 MB/s. HDDs are slower still."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "Which hard drive spindle speed is most typical for an enterprise server drive?",
-      "choices": ["5,400 RPM", "7,200 RPM", "15,000 RPM", "900 RPM"],
+      "choices": [
+        "5,400 RPM",
+        "7,200 RPM",
+        "15,000 RPM",
+        "900 RPM"
+      ],
       "answer": 2,
       "explanation": "Enterprise server drives often spin at 10,000 or 15,000 RPM for faster access. 5,400 RPM is common in laptops and 7,200 RPM in desktops."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A server has four 2 TB drives in RAID 5. About how much usable storage does it have?",
-      "choices": ["2 TB", "4 TB", "6 TB", "8 TB"],
+      "choices": [
+        "2 TB",
+        "4 TB",
+        "6 TB",
+        "8 TB"
+      ],
       "answer": 2,
       "explanation": "RAID 5 uses one drive's worth of space for parity, so four 2 TB drives give about 6 TB usable."
     },
@@ -42,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "Which drive interface is designed mainly for servers and enterprise storage?",
-      "choices": ["SAS", "mSATA", "USB 2.0", "eSATA"],
+      "choices": [
+        "SAS",
+        "mSATA",
+        "USB 2.0",
+        "eSATA"
+      ],
       "answer": 0,
       "explanation": "SAS (Serial Attached SCSI) is built for servers and heavy workloads. SAS controllers can also run SATA drives."
     },
@@ -50,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A customer needs a lot of cheap storage for archiving old video files, and speed isn't important. Which drive is the best value?",
-      "choices": ["A large HDD", "An NVMe SSD", "An mSATA SSD", "A RAID 0 array of SSDs"],
+      "choices": [
+        "A large HDD",
+        "An NVMe SSD",
+        "An mSATA SSD",
+        "A RAID 0 array of SSDs"
+      ],
       "answer": 0,
       "explanation": "HDDs cost much less per gigabyte than SSDs, which makes them the best value when capacity matters more than speed."
     },
@@ -58,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "Which optical disc holds about 25 GB on a single layer?",
-      "choices": ["CD", "DVD", "Blu-ray", "Dual-layer DVD"],
+      "choices": [
+        "CD",
+        "DVD",
+        "Blu-ray",
+        "Dual-layer DVD"
+      ],
       "answer": 2,
       "explanation": "A single-layer Blu-ray holds 25 GB. A CD holds 700 MB, a DVD 4.7 GB, and a dual-layer DVD 8.5 GB."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user wants to run a disk defragmenter on their new SSD to speed it up. What should the technician advise?",
+      "choices": [
+        "Don't defragment the SSD; Windows keeps it fast with TRIM through Optimize Drives",
+        "Defragment it daily for best speed",
+        "Convert it to RAID 0 first",
+        "Format it as a Blu-ray disc"
+      ],
+      "answer": 0,
+      "explanation": "SSDs have no moving heads, so defragmenting doesn't help and adds unnecessary writes. Windows sends TRIM commands to SSDs instead."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A video editor stores temporary render files on two drives in RAID 0 for speed. One drive fails. What happens to the data on the array?",
+      "choices": [
+        "All the data on the array is lost",
+        "The data is safe on the other drive",
+        "The array rebuilds automatically from parity",
+        "Only half the files are lost"
+      ],
+      "answer": 0,
+      "explanation": "RAID 0 stripes data across drives with no redundancy. When any drive fails, the whole array is lost."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A laptop's hard drive has started making clicking noises. What should the technician do first?",
+      "choices": [
+        "Back up the user's data immediately",
+        "Defragment the drive",
+        "Increase the drive's RPM in BIOS",
+        "Set up RAID 0"
+      ],
+      "answer": 0,
+      "explanation": "Clicking or grinding noises are warning signs that a hard drive is failing. Back up the data right away, then replace the drive."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A file server uses RAID 5. One drive fails, but the server is still working, though slower. What should be done?",
+      "choices": [
+        "Replace the failed drive promptly so the array can rebuild",
+        "Nothing; RAID 5 can't lose any more data",
+        "Convert the array to RAID 0",
+        "Delete the remaining parity data"
+      ],
+      "answer": 0,
+      "explanation": "The array is running degraded and can't survive another failure. Replace the failed drive so it can rebuild, and make sure backups are current."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "An older camera can't read a new 256 GB SDXC memory card, but it reads a 16 GB card fine. What is the most likely reason?",
+      "choices": [
+        "The camera only supports SDHC cards, up to 32 GB",
+        "SDXC cards are for laptops only",
+        "The card needs to be defragmented",
+        "The camera needs an NVMe driver"
+      ],
+      "answer": 0,
+      "explanation": "Older devices may only support SDHC (up to 32 GB). Larger SDXC cards use a newer format they can't read."
     }
   ]
 }

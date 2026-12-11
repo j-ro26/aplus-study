@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "An HR department worries that confidential pages are left sitting in the shared printer's tray. Which feature solves this?",
-      "choices": ["Duplex printing", "Secured prints", "Audit logs", "Scan to email"],
+      "choices": [
+        "Duplex printing",
+        "Secured prints",
+        "Audit logs",
+        "Scan to email"
+      ],
       "answer": 1,
       "explanation": "Secured prints hold the job until the user is at the printer and releases it with a PIN or badge, so pages never sit unattended."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A graphic designer needs printed pages to look exactly the same on every printer the company owns. Which driver type should be used?",
-      "choices": ["PCL", "PostScript", "A USB driver", "A generic text-only driver"],
+      "choices": [
+        "PCL",
+        "PostScript",
+        "A USB driver",
+        "A generic text-only driver"
+      ],
       "answer": 1,
       "explanation": "PostScript is device-independent, so a page looks the same on any PostScript printer. PCL is fast for office documents but can vary slightly between models."
     },
@@ -47,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A user needs to scan pages from a thick, bound book. Which part of the multifunction device should they use?",
-      "choices": ["The automatic document feeder", "The flatbed scanner", "The duplex unit", "The output tray"],
+      "choices": [
+        "The automatic document feeder",
+        "The flatbed scanner",
+        "The duplex unit",
+        "The output tray"
+      ],
       "answer": 1,
       "explanation": "A book can't go through the automatic document feeder. The flatbed lets you lay it open on the glass one page at a time."
     },
@@ -55,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A manager wants a record of which employees printed and copied documents, and when. Which feature provides this?",
-      "choices": ["Audit logs", "Secured prints", "Orientation settings", "Firmware updates"],
+      "choices": [
+        "Audit logs",
+        "Secured prints",
+        "Orientation settings",
+        "Firmware updates"
+      ],
       "answer": 0,
       "explanation": "Audit logs record who used the device, what they did (print, copy, scan, fax), and when."
     },
@@ -71,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "Leftover packing material or shipping locks inside a new printer can block moving parts. Removing all of it is part of unboxing properly."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user sends a document to a newly added printer, and it prints pages full of random symbols and code. What is the most likely cause?",
+      "choices": [
+        "The wrong printer driver is installed",
+        "The toner is low",
+        "The printer needs secured prints enabled",
+        "The paper tray is set to landscape"
+      ],
+      "answer": 0,
+      "explanation": "Garbled output usually means the printer received commands it doesn't understand, which happens when the wrong driver or page description language is used."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A company's leased copier is being returned at the end of its lease. What should be done first to protect company data?",
+      "choices": [
+        "Wipe or remove the copier's internal storage, which may hold images of scanned and printed documents",
+        "Remove the toner cartridge",
+        "Print an audit log",
+        "Switch it to duplex mode"
+      ],
+      "answer": 0,
+      "explanation": "Many MFDs store copies of documents on an internal drive. That data must be securely erased before the device leaves the company."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "After the password for the copier's service account changed, every 'scan to network folder' job fails, though printing works. What should the technician update?",
+      "choices": [
+        "The saved SMB share credentials on the copier",
+        "The copier's SMTP server address",
+        "The printer driver on every PC",
+        "The ADF rollers"
+      ],
+      "answer": 0,
+      "explanation": "Scanning to an SMB folder uses saved credentials. When the account's password changes, the copier's saved password must be updated too."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Every page scanned through the automatic document feeder has a thin vertical line, but pages scanned on the flatbed glass are clean. What should be cleaned?",
+      "choices": [
+        "The ADF scanning glass strip",
+        "The fuser",
+        "The printer driver cache",
+        "The paper tray"
+      ],
+      "answer": 0,
+      "explanation": "Pages fed through the ADF pass over a narrow glass strip. A smudge or dirt there causes a line on every ADF scan, while flatbed scans are unaffected."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A user wants all of their own print jobs to default to double-sided, without changing anyone else's settings. Where should this be set?",
+      "choices": [
+        "In the user's printing preferences",
+        "In the printer's firmware",
+        "In the print server's audit logs",
+        "In the DHCP reservation"
+      ],
+      "answer": 0,
+      "explanation": "Printing preferences set a user's default options, such as duplex. Printer properties change the device's configuration for everyone."
     }
   ]
 }

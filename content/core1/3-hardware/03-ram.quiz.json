@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A customer wants to add memory to their laptop, which has an open memory slot. Which form factor should the technician buy?",
-      "choices": ["DIMM", "SODIMM", "M.2", "mSATA"],
+      "choices": [
+        "DIMM",
+        "SODIMM",
+        "M.2",
+        "mSATA"
+      ],
       "answer": 1,
       "explanation": "Laptops use the smaller SODIMM form factor. DIMMs are for desktops, and M.2 and mSATA are storage form factors."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A company is buying a database server where memory errors must be detected and corrected automatically. What should it use?",
-      "choices": ["Non-ECC RAM", "ECC RAM", "SODIMM RAM", "Single-channel RAM"],
+      "choices": [
+        "Non-ECC RAM",
+        "ECC RAM",
+        "SODIMM RAM",
+        "Single-channel RAM"
+      ],
       "answer": 1,
       "explanation": "ECC RAM detects and corrects single-bit memory errors as they happen. The server's motherboard and CPU must also support ECC."
     },
@@ -47,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "What is the standard operating voltage of DDR5 memory?",
-      "choices": ["1.1 V", "1.2 V", "1.5 V", "3.3 V"],
+      "choices": [
+        "1.1 V",
+        "1.2 V",
+        "1.5 V",
+        "3.3 V"
+      ],
       "answer": 0,
       "explanation": "DDR5 runs at 1.1 V, lower than DDR4 (1.2 V) and DDR3 (1.5 V). Each generation uses less power."
     },
@@ -76,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "Many thin laptops have RAM soldered directly to the motherboard. It can't be removed or upgraded, so check before promising an upgrade."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user's new DDR5-6000 memory kit shows as running at 4800 MT/s in Task Manager. What should the technician do?",
+      "choices": [
+        "Enable the XMP or EXPO profile in BIOS/UEFI setup",
+        "Replace the RAM because it's faulty",
+        "Move the sticks to a laptop",
+        "Lower the RAM voltage to 1.0 V"
+      ],
+      "answer": 0,
+      "explanation": "Performance RAM runs at a standard default speed until its XMP (Intel) or EXPO (AMD) profile is enabled in firmware setup."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A desktop has one 3200 MT/s stick, and the user adds a second stick rated at 2666 MT/s. What will most likely happen?",
+      "choices": [
+        "Both sticks will run at the slower 2666 MT/s speed",
+        "Both sticks will run at 3200 MT/s",
+        "The computer will run each stick at its own speed",
+        "The faster stick will be disabled"
+      ],
+      "answer": 0,
+      "explanation": "When memory speeds are mixed, all sticks run at the speed of the slowest one. A matched kit avoids this."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A PC is fast with a few programs open but becomes very slow with many browser tabs, and Task Manager shows memory use near 100%. What is happening?",
+      "choices": [
+        "RAM is full, so Windows is paging data to the much slower drive",
+        "The CPU socket is the wrong type",
+        "The power supply is too small",
+        "The monitor's refresh rate is too low"
+      ],
+      "answer": 0,
+      "explanation": "When RAM runs out, Windows moves data to the page file on the drive, which is far slower than RAM. Adding RAM fixes this."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A PC randomly crashes with blue screens, and a technician suspects faulty memory. Which built-in Windows tool can test the RAM?",
+      "choices": [
+        "Windows Memory Diagnostic (mdsched.exe)",
+        "Disk Cleanup",
+        "powercfg /batteryreport",
+        "ipconfig /all"
+      ],
+      "answer": 0,
+      "explanation": "Windows Memory Diagnostic restarts the PC and tests RAM for errors. MemTest86 is a popular third-party alternative."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A desktop's integrated graphics perform poorly. It has a single 16 GB stick of RAM. Which upgrade would most likely help graphics performance?",
+      "choices": [
+        "Replacing it with two matching 8 GB sticks to run in dual-channel",
+        "Adding an ECC stick",
+        "Using a SODIMM adapter",
+        "Lowering the RAM speed"
+      ],
+      "answer": 0,
+      "explanation": "Integrated graphics use system RAM, so they benefit from the extra bandwidth of dual-channel memory."
     }
   ]
 }
