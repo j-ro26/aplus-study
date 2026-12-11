@@ -1,0 +1,86 @@
+{
+  "lessonId": "core1-5-05",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Users say internet phone calls sound choppy and robotic, even though downloads are fast. A repeated ping shows reply times jumping between 20 ms and 300 ms. What is the problem?",
+      "choices": ["Jitter", "Port flapping", "An authentication failure", "A DNS failure"],
+      "answer": 0,
+      "explanation": "Jitter is variation in latency. Voice calls need packets to arrive at a steady pace, so uneven delays make the audio choppy even when bandwidth is fine."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which router feature helps VoIP call quality by putting voice traffic ahead of other traffic?",
+      "choices": ["DHCP reservation", "Quality of service (QoS)", "Port forwarding", "MAC filtering"],
+      "answer": 1,
+      "explanation": "QoS prioritizes time-sensitive traffic like voice, so large downloads don't delay it."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A laptop shows 'connected, no internet,' and ipconfig shows the address 169.254.10.20. What is the most likely cause?",
+      "choices": [
+        "The laptop couldn't get an address from a DHCP server",
+        "The website is down",
+        "The laptop has jitter",
+        "The switch port is flapping"
+      ],
+      "answer": 0,
+      "explanation": "169.254.x.x is an APIPA address, assigned when no DHCP server answers. That's a common cause of limited connectivity."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Wi-Fi in an office break room drops every time someone uses the microwave. What is happening?",
+      "choices": [
+        "External interference on the 2.4 GHz band",
+        "An expired DHCP lease",
+        "A DNS misconfiguration",
+        "Port flapping"
+      ],
+      "answer": 0,
+      "explanation": "Microwave ovens give off energy in the 2.4 GHz range and interfere with Wi-Fi there. Using 5 or 6 GHz, or moving the access point, helps."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A switch's logs show that port 14 keeps going down and coming back up every few seconds. What should the technician check first?",
+      "choices": [
+        "The cable connected to port 14",
+        "The DNS server",
+        "The Wi-Fi channel",
+        "The user's password"
+      ],
+      "answer": 0,
+      "explanation": "This is port flapping. A damaged cable or loose connector is the most common cause, so swap the cable first."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "An employee can't join the company Wi-Fi and keeps getting 'authentication failed,' while coworkers connect fine. What is the most likely cause?",
+      "choices": [
+        "Wrong or expired credentials for that user",
+        "External interference",
+        "The internet provider is down",
+        "A failed access point"
+      ],
+      "answer": 0,
+      "explanation": "Only one user fails, and the error is about authentication, so the problem is most likely their password or account, not the network itself."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Every device in a small office loses internet access for a few minutes several times a day, while local file sharing keeps working. Where is the problem most likely?",
+      "choices": [
+        "Each computer's network card",
+        "The router, modem, or internet service",
+        "The printer's driver",
+        "The users' passwords"
+      ],
+      "answer": 1,
+      "explanation": "All devices drop at the same time while local traffic still works, so the shared path to the internet is failing: the router, modem, or ISP."
+    }
+  ]
+}

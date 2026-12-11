@@ -41,17 +41,23 @@ Channels can be bonded together to make a wider channel: **20, 40, 80, or 160 MH
 
 In the crowded 2.4 GHz band, stick to **20 MHz** channels.
 
-## Wi-Fi generations (background)
+## The 802.11 standards
 
-You'll see these names on routers and laptops. Newer generations are faster and handle many devices better.
+Wi-Fi standards are named **802.11** plus letters (set by the IEEE). Newer ones also have friendlier "Wi-Fi" generation numbers. Know which bands each uses.
 
-| Name | Bands |
-|---|---|
-| Wi-Fi 4 | 2.4 and 5 GHz |
-| Wi-Fi 5 | 5 GHz |
-| Wi-Fi 6 | 2.4 and 5 GHz |
-| Wi-Fi 6E | adds **6 GHz** |
-| Wi-Fi 7 | 2.4, 5, and 6 GHz |
+| Standard | Wi-Fi name | Bands | Max speed (theoretical) |
+|---|---|---|---|
+| 802.11a | — | 5 GHz | 54 Mbps |
+| 802.11b | — | 2.4 GHz | 11 Mbps |
+| 802.11g | — | 2.4 GHz | 54 Mbps |
+| 802.11n | Wi-Fi 4 | 2.4 and 5 GHz | 600 Mbps |
+| 802.11ac | Wi-Fi 5 | 5 GHz | about 6.9 Gbps |
+| 802.11ax | Wi-Fi 6 / **Wi-Fi 6E** | 2.4 and 5 GHz (**6E adds 6 GHz**) | about 9.6 Gbps |
+| 802.11be | Wi-Fi 7 | 2.4, 5, and 6 GHz | about 46 Gbps |
+
+The speeds are **theoretical maximums** under ideal conditions with the most antennas and widest channels. Real devices get much less — a typical laptop gets a fraction of these numbers.
+
+**Memory tip:** 802.11**g** combined **b**'s band (2.4 GHz) with **a**'s speed (54 Mbps).
 
 A device can only use a band it supports — an older laptop won't see a 6 GHz network at all.
 
@@ -65,6 +71,7 @@ A device can only use a band it supports — an older laptop won't see a 6 GHz n
 
 ## Key takeaways
 - 2.4 GHz: longest range, slowest, most crowded — use channels 1, 6, or 11.
-- 5 GHz and 6 GHz: faster with less interference, but shorter range; 6 GHz needs newer devices.
+- 5 GHz and 6 GHz: faster with less interference, but shorter range; 6 GHz needs Wi-Fi 6E or Wi-Fi 7.
+- Know the 802.11 standards: a (5 GHz), b and g (2.4 GHz), n/Wi-Fi 4 (both), ac/Wi-Fi 5 (5 GHz), ax/Wi-Fi 6 (both; 6E adds 6 GHz), be/Wi-Fi 7 (all three).
 - Choose channels with a Wi-Fi analyzer. Wider channels are faster but more prone to interference.
 - Bluetooth pairs devices, NFC works only at a few centimeters, RFID tracks tagged items.

@@ -1,0 +1,96 @@
+{
+  "lessonId": "core1-5-06",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Every user's print jobs are stuck in the queue and nothing prints. Canceling the first job doesn't help. What should the technician do next?",
+      "choices": [
+        "Replace the toner cartridge",
+        "Restart the Print Spooler service",
+        "Replace the pickup rollers",
+        "Change the page orientation"
+      ],
+      "answer": 1,
+      "explanation": "The Print Spooler service manages the print queue. Restarting it clears a frozen queue so jobs can print again."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A printer outputs pages of random symbols instead of the document. Other documents do the same. What is the most likely cause?",
+      "choices": [
+        "A wrong or corrupted printer driver",
+        "Low toner",
+        "A worn separation pad",
+        "A dirty fuser"
+      ],
+      "answer": 0,
+      "explanation": "Garbled output means the printer is getting instructions it can't interpret, usually because of the wrong or a corrupted driver. Install the correct driver."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "An inkjet printer prints with thin white lines and missing streaks across the text. What should be done first?",
+      "choices": [
+        "Run the print head cleaning utility",
+        "Replace the fuser",
+        "Restart the Print Spooler service",
+        "Reinstall the operating system"
+      ],
+      "answer": 0,
+      "explanation": "Lines and gaps on inkjet prints usually come from clogged nozzles. The printer's built-in print head cleaning utility often clears them."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A laser printer keeps pulling several sheets of paper through at once. What are the most likely fixes?",
+      "choices": [
+        "Fan the paper before loading, and check or replace the separation pad",
+        "Replace the toner cartridge",
+        "Update the printer driver",
+        "Give the printer a static IP address"
+      ],
+      "answer": 0,
+      "explanation": "Multipage misfeeds come from sheets sticking together or a worn separation pad, the part that lets only one sheet through at a time."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A network printer worked for months, but now shows offline to everyone. Its configuration page shows a different IP address than before. What is the best long-term fix?",
+      "choices": [
+        "Give the printer a static IP address or a DHCP reservation",
+        "Replace the network cable every month",
+        "Restart the Print Spooler service daily",
+        "Switch the printer to economy mode"
+      ],
+      "answer": 0,
+      "explanation": "The printer got a new address from DHCP, so computers can no longer find it. A static IP or DHCP reservation keeps its address the same."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Laser printouts show a faint second copy of the text repeated lower on each page. Which part is most likely responsible?",
+      "choices": [
+        "The imaging drum (toner cartridge)",
+        "The print head nozzles",
+        "The network card",
+        "The paper tray"
+      ],
+      "answer": 0,
+      "explanation": "Ghost (echo) images usually come from the imaging drum not being cleaned of old toner, so replacing the toner cartridge or drum fixes it. A worn fuser can also cause it."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A user's documents print noticeably lighter than usual on a laser printer that has plenty of toner. What should be checked?",
+      "choices": [
+        "Whether toner-saving (economy) mode is turned on",
+        "Whether the stapler has jammed",
+        "Whether the tray is recognized",
+        "Whether the page orientation is landscape"
+      ],
+      "answer": 0,
+      "explanation": "Economy (toner-saving) mode deliberately uses less toner, which makes prints look faded. With plenty of toner left, it's the likely cause."
+    }
+  ]
+}

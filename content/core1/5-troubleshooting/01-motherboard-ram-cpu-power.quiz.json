@@ -1,0 +1,81 @@
+{
+  "lessonId": "core1-5-01",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Every time a desktop is unplugged overnight, the date and time reset and BIOS settings are lost. What should the technician replace?",
+      "choices": ["The power supply", "The CMOS battery", "The RAM", "The CPU cooler"],
+      "answer": 1,
+      "explanation": "The CMOS battery, a coin cell on the motherboard, keeps the clock and BIOS settings while the computer is off. When it dies, they reset."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A computer turns on but the screen stays blank, and it makes a pattern of beeps. What is the best next step?",
+      "choices": [
+        "Replace the monitor",
+        "Look up the beep pattern in the motherboard or computer manufacturer's documentation",
+        "Reinstall the operating system",
+        "Replace the CMOS battery"
+      ],
+      "answer": 1,
+      "explanation": "POST beep codes report hardware failures, but their meaning differs by manufacturer. The documentation tells you what the pattern means."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A user notices a burning smell coming from their computer. What should they do first?",
+      "choices": [
+        "Run a virus scan",
+        "Open the case to find the source while it's running",
+        "Shut it down and unplug it immediately",
+        "Turn up the fan speed in the BIOS"
+      ],
+      "answer": 2,
+      "explanation": "A burning smell can mean a failing power supply or shorted component. Power it off and unplug it right away to prevent further damage or fire."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "While inspecting an unstable computer, a technician sees several small cylinders on the motherboard with bulging, leaking tops. What is the correct fix?",
+      "choices": [
+        "Replace the motherboard",
+        "Add more RAM",
+        "Update the BIOS",
+        "Apply new thermal paste"
+      ],
+      "answer": 0,
+      "explanation": "Those are swollen capacitors, a sign of failure. Technicians replace the whole motherboard rather than individual capacitors."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A computer shuts off by itself during games. Inside, the fans and heat sinks are thick with dust. What is the most likely cause?",
+      "choices": ["A dead CMOS battery", "Overheating", "A failed hard drive", "An incorrect boot order"],
+      "answer": 1,
+      "explanation": "Dust blocks airflow, so the CPU or GPU overheats and the system shuts down to protect itself. Cleaning the fans and heat sinks is the fix."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A Windows PC repeatedly crashes with a stop error. The technician suspects memory. Which built-in tool can test the RAM?",
+      "choices": ["Disk Cleanup", "Windows Memory Diagnostic", "Task Scheduler", "Device Manager"],
+      "answer": 1,
+      "explanation": "Windows Memory Diagnostic tests RAM for errors. Faulty RAM is a common cause of stop errors."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Pressing the power button on a desktop does nothing: no lights and no fans. What should the technician check first?",
+      "choices": [
+        "Whether the power cable and outlet are working",
+        "Whether the RAM is seated",
+        "Whether the CPU is overheating",
+        "Whether the hard drive is clicking"
+      ],
+      "answer": 0,
+      "explanation": "Start with the simplest causes. A loose cable, a dead outlet, or the power supply's switch being off explains a completely dead computer."
+    }
+  ]
+}

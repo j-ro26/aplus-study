@@ -1,0 +1,96 @@
+{
+  "lessonId": "core1-5-02",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user's computer makes a repeated clicking sound from its hard disk drive, and files take a long time to open. What should the technician do first?",
+      "choices": [
+        "Defragment the drive",
+        "Back up the user's data",
+        "Reinstall the operating system",
+        "Update the graphics driver"
+      ],
+      "answer": 1,
+      "explanation": "Repeated clicking means the HDD's read/write head is failing. Save the data while it's still readable, then replace the drive."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "At startup, a computer shows a S.M.A.R.T. warning for its drive. What does this mean?",
+      "choices": [
+        "The drive's health monitoring predicts it may fail soon",
+        "The drive needs to be defragmented",
+        "The boot order is wrong",
+        "The drive is too full"
+      ],
+      "answer": 0,
+      "explanation": "S.M.A.R.T. is a drive's built-in health monitoring. A warning predicts failure, so back up the data and replace the drive."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A computer shows 'Bootable device not found' after a user left a USB flash drive plugged in overnight. What is the most likely fix?",
+      "choices": [
+        "Replace the hard drive",
+        "Remove the USB drive or set the system drive first in the boot order",
+        "Replace the CMOS battery",
+        "Run a S.M.A.R.T. test"
+      ],
+      "answer": 1,
+      "explanation": "The computer tried to boot from the USB drive, which has no operating system. Remove it or fix the boot order in BIOS/UEFI."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A technician installs a brand-new second drive. The BIOS/UEFI detects it, but it doesn't appear in File Explorer. What should they do?",
+      "choices": [
+        "Return the drive as defective",
+        "Initialize and format it in Disk Management",
+        "Change the boot order",
+        "Replace the SATA cable"
+      ],
+      "answer": 1,
+      "explanation": "New drives must be initialized and formatted, which creates a volume and assigns a drive letter, before Windows shows them in File Explorer."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A server's RAID 5 array reports one failed drive but is still running. What should the technician do?",
+      "choices": [
+        "Nothing, because RAID 5 can't lose data",
+        "Replace the failed drive promptly so the array can rebuild",
+        "Convert the array to RAID 0 for speed",
+        "Remove a second drive to test the array"
+      ],
+      "answer": 1,
+      "explanation": "RAID 5 survives one drive failure, but while degraded it has no protection left. A second failure would lose the array, so replace the drive and let it rebuild."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A RAID 0 array has two drives, and one of them fails. What happens to the data?",
+      "choices": [
+        "It is all still available on the other drive",
+        "The array runs in a degraded state",
+        "The data on the array is lost",
+        "Parity information rebuilds it automatically"
+      ],
+      "answer": 2,
+      "explanation": "RAID 0 only stripes data across drives for speed, with no redundancy. Losing any one drive loses the whole array."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A storage enclosure starts beeping loudly, and one of its drive bays shows an amber light. What does this most likely indicate?",
+      "choices": [
+        "A drive in the array has failed",
+        "The enclosure needs a firmware update",
+        "The array is rebuilding normally",
+        "The enclosure is overheating from too many files"
+      ],
+      "answer": 0,
+      "explanation": "RAID enclosures commonly sound an alarm and light an amber or red LED on the failed drive's bay. Check the RAID software to confirm, then replace that drive."
+    }
+  ]
+}
