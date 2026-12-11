@@ -50,6 +50,9 @@ The owner writes some of the code themselves so they actually learn it. **They h
 | Testing | **Vitest** (frontend), **pytest** (backend) | Automated tests. |
 | Linting | **Oxlint** (frontend), **Ruff** (backend) | Catches style problems and common bugs. |
 
+On Windows, Vite's file watcher can miss changes made by `git switch`; if the browser shows old code, touch the
+file or restart `npm run dev`.
+
 Requires Node.js LTS and Python 3.12+. On this machine use `py` to call Python (the `python` command is a Windows Store stub)
 until a virtual environment is activated.
 
