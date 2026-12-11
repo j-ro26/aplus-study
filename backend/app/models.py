@@ -1,7 +1,7 @@
 import uuid
 from datetime import UTC, datetime
 
-from pydantic import field_validator
+from pydantic import EmailStr, field_validator
 from sqlalchemy import JSON, Column
 from sqlmodel import Field, SQLModel
 
@@ -16,7 +16,7 @@ class QuizAttempt(SQLModel, table=True):
     """One finished quiz. Progress (best score, passed) is calculated from these rows."""
 
     id: int | None = Field(default=None, primary_key=True)  # filled in by the database
-    learner_id: uuid.UUID = Field(index=True)  # who took it (an anonymous id until Phase 4)
+    learner_id: uuid.UUID = Field(index=True)  # who took it: a guest id or a User's learner_id
     # Which quiz: a lesson id ("core1-2-01") or a domain review id ("core1-2-review")
     lesson_id: str = Field(index=True)
     correct: int
@@ -28,6 +28,17 @@ class QuizAttempt(SQLModel, table=True):
     # None for attempts made before quiz history existed.
     question_ids: list[str] | None = Field(default=None, sa_column=Column(JSON))
     answers: list[int | None] | None = Field(default=None, sa_column=Column(JSON))
+
+
+class User(SQLModel, table=True):
+    """An account. Its quiz attempts are the QuizAttempt rows with its learner_id."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    email: str = Field(unique=True, index=True)  # stored in lowercase
+    password_hash: str  # never the password itself (see services/auth.py)
+    # Every account has its own learner id, so quiz attempts work the same for guests and users
+    learner_id: uuid.UUID = Field(default_factory=uuid.uuid4, unique=True, index=True)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 # ---------------------------------------------------------------------------
@@ -99,3 +110,27 @@ class Progress(SQLModel):
     """All of one learner's progress, keyed by quiz id (lessons and domain reviews)."""
 
     lessons: dict[str, LessonProgress]
+
+
+class Credentials(SQLModel):
+    """What the sign-up and log-in forms send."""
+
+    email: EmailStr  # FastAPI rejects anything that isn't a valid email address
+    password: str
+    # The browser's guest id, if it has one: its quiz attempts move into the account
+    guest_id: uuid.UUID | None = None
+
+
+class UserPublic(SQLModel):
+    """What the API shows about an account (never the password hash)."""
+
+    email: str
+    learner_id: uuid.UUID
+
+
+class AuthResult(SQLModel):
+    """Sent back after signing up or logging in."""
+
+    access_token: str  # the browser sends this back as "Authorization: Bearer <token>"
+    token_type: str = "bearer"
+    user: UserPublic
