@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
-import { getAllLessons, getAllQuizzes, getExam } from './content'
+import { getAllDomainReviews, getAllLessons, getAllQuizzes, getExam } from './content'
+import { domainLessonQuestions } from './quizQuestions'
 
 // These tests check the study CONTENT for mistakes, so a typo in a .md or .quiz.json file
 // gets caught by `npm test` instead of breaking a page.
@@ -40,6 +41,35 @@ describe('quiz files', () => {
       expect(question.answer, question.id).toBeGreaterThanOrEqual(0)
       expect(question.answer, question.id).toBeLessThan(question.choices.length)
       expect(question.explanation, question.id).not.toBe('')
+    }
+  })
+})
+
+describe('domain review files', () => {
+  const allLessonPrompts = new Set(
+    getAllQuizzes().flatMap((quiz) => quiz.questions.map((q) => q.prompt)),
+  )
+
+  test.each(getAllDomainReviews().map((r) => [r.id, r]))('%s is valid', (_, review) => {
+    expect(review.id).toBe(`${review.exam}-${review.domain.split('-')[0]}-review`)
+    expect(review.title).toBeTruthy()
+    expect(getExam(review.exam)?.domains.map((d) => d.slug)).toContain(review.domain)
+
+    // There must be enough lesson questions in the domain to draw from
+    expect(review.fromLessons).toBeGreaterThan(0)
+    expect(domainLessonQuestions(review.exam, review.domain).length).toBeGreaterThanOrEqual(
+      review.fromLessons,
+    )
+
+    const questionIds = review.questions.map((q) => q.id)
+    expect(new Set(questionIds).size).toBe(questionIds.length)
+    for (const question of review.questions) {
+      expect(question.choices.length, question.id).toBeGreaterThanOrEqual(2)
+      expect(question.answer, question.id).toBeGreaterThanOrEqual(0)
+      expect(question.answer, question.id).toBeLessThan(question.choices.length)
+      expect(question.explanation, question.id).not.toBe('')
+      // Review questions must be new, not copies of lesson questions
+      expect(allLessonPrompts.has(question.prompt), question.id).toBe(false)
     }
   })
 })

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { expect, test } from 'vitest'
 import { getQuiz } from './lib/content'
+import { lessonQuestions } from './lib/quizQuestions'
 import { routes } from './routes'
 import { setServerDown, submitAttempt } from './test/fakeApi'
 
@@ -13,8 +14,14 @@ function renderAt(url: string) {
 
 // Records a perfect quiz attempt in the fake backend
 async function passQuiz(lessonId: string) {
-  const answers = getQuiz(lessonId)!.questions.map((q) => q.answer)
-  await submitAttempt('test-learner', lessonId, answers)
+  const asked = lessonQuestions(getQuiz(lessonId)!)
+  const answers = asked.map((a) => a.question.answer)
+  await submitAttempt(
+    'test-learner',
+    lessonId,
+    asked.map((a) => a.ref),
+    answers,
+  )
 }
 
 test('home page lists both exams and their domains', () => {

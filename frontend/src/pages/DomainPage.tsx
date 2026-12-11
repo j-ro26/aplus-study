@@ -1,6 +1,13 @@
 import { Link, useParams } from 'react-router'
 import ProgressBar from '../components/ProgressBar'
-import { getDomain, getExam, getLessonsInDomain, lessonUrl } from '../lib/content'
+import {
+  getDomain,
+  getDomainReview,
+  getExam,
+  getLessonsInDomain,
+  lessonUrl,
+  reviewUrl,
+} from '../lib/content'
 import { countCompleted } from '../lib/curriculumProgress'
 import { useProgress } from '../lib/useProgress'
 import NotFoundPage from './NotFoundPage'
@@ -14,6 +21,8 @@ export default function DomainPage() {
   if (!exam || !domain) return <NotFoundPage />
 
   const lessons = getLessonsInDomain(examId, domainSlug)
+  const review = getDomainReview(examId, domainSlug)
+  const reviewProgress = review && progress[review.id]
 
   return (
     <>
@@ -62,6 +71,32 @@ export default function DomainPage() {
             </li>
           ))}
         </ol>
+      )}
+
+      {review && (
+        <section className="mt-8 rounded-lg border-2 border-blue-200 bg-blue-50 p-5">
+          <h2 className="text-xl font-bold">{review.title}</h2>
+          <p className="mt-1 text-gray-700">
+            Ready to move on? This {review.questions.length + review.fromLessons}-question quiz
+            covers the whole domain: {review.questions.length} new questions plus{' '}
+            {review.fromLessons} random ones from the lessons. A different mix every attempt.
+          </p>
+          {reviewProgress && (
+            <p className="mt-2 text-sm font-semibold">
+              {reviewProgress.passed ? (
+                <span className="text-green-700">✓ Passed — best score {reviewProgress.bestPercent}%</span>
+              ) : (
+                <span className="text-gray-700">Best score so far: {reviewProgress.bestPercent}%</span>
+              )}
+            </p>
+          )}
+          <Link
+            to={reviewUrl(review)}
+            className="mt-4 inline-block rounded-lg bg-blue-700 px-5 py-2.5 font-semibold text-white hover:bg-blue-800"
+          >
+            {reviewProgress ? 'Take the domain review again' : 'Take the domain review'}
+          </Link>
+        </section>
       )}
     </>
   )
