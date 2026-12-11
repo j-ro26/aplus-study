@@ -2,6 +2,8 @@
 // real backend running. It keeps attempts in memory and grades them the same way the server does.
 
 import { findQuestion } from '../lib/content'
+import { getToken } from '../lib/learner'
+import type { AuthResult, User } from '../types/auth'
 import type {
   AttemptDetail,
   AttemptResult,
@@ -9,16 +11,32 @@ import type {
   ProgressByLesson,
 } from '../types/progress'
 
-export class ApiError extends Error {}
+export class ApiError extends Error {
+  status: number
+
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
+  }
+}
 
 type Attempt = AttemptSummary & { questionRefs: string[]; answers: (number | null)[] }
 
 let attempts: Attempt[] = []
 let serverDown = false
+// Accounts: email → password. The fake keeps one shared list of attempts, so a guest's
+// progress is automatically "moved" into the account, like on the real server.
+let users = new Map<string, string>()
 
 export function resetFakeApi(): void {
   attempts = []
   serverDown = false
+  users = new Map()
+}
+
+// Lets tests start with an existing account
+export function addFakeUser(email: string, password: string): void {
+  users.set(email.toLowerCase(), password)
 }
 
 export function setServerDown(down: boolean): void {
@@ -31,7 +49,7 @@ export function getFakeAttempts(): { quizId: string; percent: number; passed: bo
 }
 
 function checkServer(): void {
-  if (serverDown) throw new ApiError("Can't reach the server. Is the backend running?")
+  if (serverDown) throw new ApiError("Can't reach the server. Is the backend running?", 0)
 }
 
 export async function fetchProgress(_learnerId: string): Promise<ProgressByLesson> {
@@ -58,7 +76,7 @@ export async function submitAttempt(
   checkServer()
   const questions = questionRefs.map((ref) => findQuestion(ref))
   if (questions.some((q) => q === undefined) || questions.length !== answers.length) {
-    throw new ApiError('The server returned an error (422).')
+    throw new ApiError('The server returned an error (422).', 422)
   }
 
   const total = questions.length
@@ -95,7 +113,7 @@ export async function fetchAttempts(_learnerId: string): Promise<AttemptSummary[
 export async function fetchAttempt(_learnerId: string, attemptId: number): Promise<AttemptDetail> {
   checkServer()
   const attempt = attempts.find((a) => a.id === attemptId)
-  if (!attempt) throw new ApiError('The server returned an error (404).')
+  if (!attempt) throw new ApiError('Attempt not found', 404)
 
   const { questionRefs, answers, ...summary } = attempt
   return {
@@ -107,4 +125,41 @@ export async function fetchAttempt(_learnerId: string, attemptId: number): Promi
       question: findQuestion(ref) ?? null,
     })),
   }
+}
+
+// --- Accounts (same rules and messages as the real server) ----------------------------------
+
+function fakeUser(email: string): User {
+  return { email, learnerId: `account-${email}` }
+}
+
+function signedIn(email: string): AuthResult {
+  return { token: `fake-token:${email}`, user: fakeUser(email) }
+}
+
+export async function signUp(email: string, password: string, _guestId: string): Promise<AuthResult> {
+  checkServer()
+  const key = email.toLowerCase()
+  if (password.length < 12) throw new ApiError('Password must be at least 12 characters.', 422)
+  if (users.has(key)) {
+    throw new ApiError('An account with this email already exists. Try logging in.', 409)
+  }
+  users.set(key, password)
+  return signedIn(key)
+}
+
+export async function logIn(email: string, password: string, _guestId: string): Promise<AuthResult> {
+  checkServer()
+  const key = email.toLowerCase()
+  if (users.get(key) !== password) throw new ApiError('Incorrect email or password.', 401)
+  return signedIn(key)
+}
+
+export async function fetchMe(): Promise<User> {
+  checkServer()
+  const email = getToken()?.replace('fake-token:', '')
+  if (!email || !users.has(email)) {
+    throw new ApiError('Your sign-in has expired. Please log in again.', 401)
+  }
+  return fakeUser(email)
 }

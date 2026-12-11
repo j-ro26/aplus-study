@@ -1,33 +1,76 @@
-import { Link, Outlet } from 'react-router'
+import { Link, Outlet, useNavigate } from 'react-router'
+import { AuthProvider } from '../lib/auth'
 import { ProgressProvider } from '../lib/progress'
+import { useAuth } from '../lib/useAuth'
 import { useProgress } from '../lib/useProgress'
 
 // The frame around every page. <Outlet /> is where the current page appears.
 export default function Layout() {
   return (
-    <ProgressProvider>
-      <div className="min-h-screen bg-slate-950 text-slate-50">
-        {/* print:hidden — leave the site header off printed pages and PDFs */}
-        <header className="border-b border-slate-800 bg-slate-900 print:hidden">
-          <nav className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-            <Link to="/" className="flex items-center gap-2 text-lg font-bold text-slate-50">
-              {/* A terminal-style prompt for the "coding" look; hidden from screen readers */}
-              <span aria-hidden="true" className="font-mono text-emerald-400">
-                &gt;_
-              </span>
-              A+ Study
-            </Link>
-            <Link to="/history" className="text-sm font-medium text-slate-300 hover:text-sky-300">
-              Quiz history
-            </Link>
-          </nav>
-        </header>
-        <ServerStatusBanner />
-        <main className="mx-auto max-w-3xl px-4 py-8">
-          <Outlet />
-        </main>
-      </div>
-    </ProgressProvider>
+    // AuthProvider goes outside ProgressProvider: progress needs to know who's signed in
+    <AuthProvider>
+      <ProgressProvider>
+        <div className="min-h-screen bg-slate-950 text-slate-50">
+          {/* print:hidden — leave the site header off printed pages and PDFs */}
+          <header className="border-b border-slate-800 bg-slate-900 print:hidden">
+            <nav className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+              <Link to="/" className="flex items-center gap-2 text-lg font-bold text-slate-50">
+                {/* A terminal-style prompt for the "coding" look; hidden from screen readers */}
+                <span aria-hidden="true" className="font-mono text-emerald-400">
+                  &gt;_
+                </span>
+                A+ Study
+              </Link>
+              <div className="flex items-center gap-4 text-sm font-medium">
+                <Link to="/history" className="text-slate-300 hover:text-sky-300">
+                  Quiz history
+                </Link>
+                <AccountLinks />
+              </div>
+            </nav>
+          </header>
+          <ServerStatusBanner />
+          <main className="mx-auto max-w-3xl px-4 py-8">
+            <Outlet />
+          </main>
+        </div>
+      </ProgressProvider>
+    </AuthProvider>
+  )
+}
+
+// "Log in / Sign up" for guests; the email and "Log out" for signed-in users.
+function AccountLinks() {
+  const { status, user, logOut } = useAuth()
+  const navigate = useNavigate()
+  if (status === 'checking') return null
+
+  if (user) {
+    return (
+      <>
+        <span className="hidden text-slate-400 sm:inline">{user.email}</span>
+        <button
+          type="button"
+          onClick={() => {
+            logOut()
+            navigate('/')
+          }}
+          className="text-slate-300 hover:text-sky-300"
+        >
+          Log out
+        </button>
+      </>
+    )
+  }
+  return (
+    <>
+      <Link to="/login" className="text-slate-300 hover:text-sky-300">
+        Log in
+      </Link>
+      <Link to="/signup" className="rounded-md bg-sky-400 px-3 py-1.5 text-slate-950 hover:bg-sky-300">
+        Sign up
+      </Link>
+    </>
   )
 }
 

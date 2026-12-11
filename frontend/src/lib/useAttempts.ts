@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import type { AttemptDetail, AttemptSummary } from '../types/progress'
 import { fetchAttempt, fetchAttempts } from './api'
-import { getLearnerId } from './learner'
+import { useAuth } from './useAuth'
 
 export type Loadable<T> =
   | { status: 'loading' }
@@ -11,6 +11,7 @@ export type Loadable<T> =
   | { status: 'ready'; data: T }
 
 // Runs `load` when the page opens (and again if `key` changes), tracking loading and errors.
+// A `key` of null means "wait": it stays loading until the key is set.
 function useLoad<T>(load: () => Promise<T>, key: unknown): Loadable<T> {
   const [state, setState] = useState<{ key: unknown; value: Loadable<T> }>({
     key,
@@ -18,6 +19,7 @@ function useLoad<T>(load: () => Promise<T>, key: unknown): Loadable<T> {
   })
 
   useEffect(() => {
+    if (key === null) return // not ready to load yet (still checking who's signed in)
     let cancelled = false // ignore the answer if the page closed meanwhile
     load().then(
       (data) => {
@@ -41,10 +43,19 @@ function useLoad<T>(load: () => Promise<T>, key: unknown): Loadable<T> {
   return state.key === key ? state.value : { status: 'loading' }
 }
 
+// Both reload when someone signs in or out, because the learner id changes.
 export function useAttemptList(): Loadable<AttemptSummary[]> {
-  return useLoad(() => fetchAttempts(getLearnerId()), 'all')
+  const { status, learnerId } = useAuth()
+  return useLoad(
+    () => fetchAttempts(learnerId),
+    status === 'checking' ? null : learnerId,
+  )
 }
 
 export function useAttemptDetail(attemptId: number): Loadable<AttemptDetail> {
-  return useLoad(() => fetchAttempt(getLearnerId(), attemptId), attemptId)
+  const { status, learnerId } = useAuth()
+  return useLoad(
+    () => fetchAttempt(learnerId, attemptId),
+    status === 'checking' ? null : `${learnerId}:${attemptId}`,
+  )
 }
