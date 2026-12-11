@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A shipping company prints invoices on three-part carbonless forms. Which type of printer is required?",
-      "choices": ["Laser", "Inkjet", "Thermal", "Impact"],
+      "choices": [
+        "Laser",
+        "Inkjet",
+        "Thermal",
+        "Impact"
+      ],
       "answer": 3,
       "explanation": "Impact printers strike the paper, so the force transfers through every layer of a multipart form. Other printer types can't print multiple copies at once."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A receipt printer prints faint, patchy text even with a fresh roll of the correct paper. What should be cleaned?",
-      "choices": ["The fuser", "The heating element", "The ink cartridge", "The toner drum"],
+      "choices": [
+        "The fuser",
+        "The heating element",
+        "The ink cartridge",
+        "The toner drum"
+      ],
       "answer": 1,
       "explanation": "Thermal printers print by heating special paper. Residue on the heating element causes faint or missing printing, and it can be cleaned with isopropyl alcohol."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "Which tool should be used to clean spilled toner inside a laser printer?",
-      "choices": ["A regular household vacuum", "Compressed air only", "A toner vacuum", "A damp paper towel"],
+      "choices": [
+        "A regular household vacuum",
+        "Compressed air only",
+        "A toner vacuum",
+        "A damp paper towel"
+      ],
       "answer": 2,
       "explanation": "A toner vacuum has a special filter that traps the fine toner particles. A regular vacuum blows them back into the air."
     },
@@ -68,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "A dot matrix printer's output has become faint and hard to read. What is the most likely fix?",
-      "choices": ["Replace the ribbon", "Replace the toner", "Clean the heating element", "Align the printheads"],
+      "choices": [
+        "Replace the ribbon",
+        "Replace the toner",
+        "Clean the heating element",
+        "Align the printheads"
+      ],
       "answer": 0,
       "explanation": "Impact printers strike an inked ribbon. As the ribbon dries out, printing gets faint, so replacing it is the usual fix."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Toner on pages from a laser printer smears and rubs off when touched. Which part is most likely failing?",
+      "choices": [
+        "The fuser",
+        "The ink cartridge",
+        "The thermal printhead",
+        "The tractor feed"
+      ],
+      "answer": 0,
+      "explanation": "The fuser melts and presses toner into the paper. If it isn't heating properly, the toner sits loose on the page and smears."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "In the laser printing process, which step uses heat and pressure to bond toner to the paper?",
+      "choices": [
+        "Fusing",
+        "Charging",
+        "Exposing",
+        "Cleaning"
+      ],
+      "answer": 0,
+      "explanation": "In the fusing step, a heated roller and a pressure roller melt the toner and press it into the paper."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A clerk loads a new roll into a direct thermal receipt printer, and it prints only blank receipts. The paper is the correct thermal type. What is the most likely cause?",
+      "choices": [
+        "The roll is loaded upside down, with the coated side away from the heating element",
+        "The ribbon is out of ink",
+        "The toner cartridge is empty",
+        "The printer needs a maintenance kit"
+      ],
+      "answer": 0,
+      "explanation": "Thermal paper only darkens on its coated side. If the roll is loaded backward, the heat never reaches the coating and nothing prints."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A school's inkjet printer, unused over the summer, now prints with gaps in one color. What should the technician try first?",
+      "choices": [
+        "Run the printhead cleaning utility and print a nozzle check",
+        "Install a laser maintenance kit",
+        "Replace the fuser",
+        "Clean the heating element with isopropyl alcohol"
+      ],
+      "answer": 0,
+      "explanation": "Ink can dry and clog nozzles when an inkjet sits unused. The cleaning utility clears clogs, and a nozzle check shows whether it worked."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "Every line of text from a dot matrix printer has a thin blank horizontal stripe through it in the same place. What is the most likely cause?",
+      "choices": [
+        "A broken or worn pin in the printhead",
+        "A worn-out ribbon",
+        "The wrong thermal paper",
+        "A dirty fuser"
+      ],
+      "answer": 0,
+      "explanation": "Each pin prints one row of dots. If a pin breaks, the same row is missing from every line. Replace the printhead."
     }
   ]
 }

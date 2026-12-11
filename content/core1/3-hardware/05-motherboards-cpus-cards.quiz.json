@@ -18,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "Which motherboard form factor is the smallest?",
-      "choices": ["ATX", "microATX", "Mini-ITX", "Extended ATX"],
+      "choices": [
+        "ATX",
+        "microATX",
+        "Mini-ITX",
+        "Extended ATX"
+      ],
       "answer": 2,
       "explanation": "Mini-ITX boards are 6.7 × 6.7 inches, for compact PCs. microATX is up to 9.6 × 9.6 inches and ATX is 12 × 9.6 inches."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A user's computer won't upgrade to Windows 11 because of a security requirement. Which chip must be present and enabled?",
-      "choices": ["HSM", "TPM 2.0", "CMOS", "NIC"],
+      "choices": [
+        "HSM",
+        "TPM 2.0",
+        "CMOS",
+        "NIC"
+      ],
       "answer": 1,
       "explanation": "Windows 11 requires TPM 2.0, a security chip that stores encryption keys. It may need to be turned on in the BIOS/UEFI."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "An administrator wants to stop anyone from changing the BIOS/UEFI settings, while still letting users start the computer normally. What should be set?",
-      "choices": ["A boot password", "A BIOS (supervisor) password", "Secure Boot", "USB permissions"],
+      "choices": [
+        "A boot password",
+        "A BIOS (supervisor) password",
+        "Secure Boot",
+        "USB permissions"
+      ],
       "answer": 1,
       "explanation": "A BIOS (supervisor or setup) password protects the firmware settings. A boot password would stop users from starting the computer at all."
     },
@@ -42,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "Which BIOS/UEFI feature only allows trusted, digitally signed boot loaders to run, helping block rootkits?",
-      "choices": ["Secure Boot", "Temperature monitoring", "Boot order", "Fan curves"],
+      "choices": [
+        "Secure Boot",
+        "Temperature monitoring",
+        "Boot order",
+        "Fan curves"
+      ],
       "answer": 0,
       "explanation": "Secure Boot checks that the boot loader is signed by a trusted source before letting it run, so malware that loads before the OS can't start."
     },
@@ -50,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A streamer wants to record gameplay from a separate game console on their PC. Which expansion card do they need?",
-      "choices": ["Sound card", "Capture card", "Network interface card", "RAID card"],
+      "choices": [
+        "Sound card",
+        "Capture card",
+        "Network interface card",
+        "RAID card"
+      ],
       "answer": 1,
       "explanation": "A capture card takes video from an outside source, such as a console or camera, so the PC can record or stream it."
     },
@@ -66,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "Removing the cooler breaks the layer of thermal paste. Clean off the old paste and apply a small amount of new paste so heat transfers properly."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user installed a new graphics card, but games still run as slowly as before. The monitor cable is plugged into an HDMI port on the rear I/O panel next to the USB ports. What should the technician do?",
+      "choices": [
+        "Move the monitor cable to an output on the graphics card",
+        "Replace the CMOS battery",
+        "Enable Secure Boot",
+        "Install more thermal paste"
+      ],
+      "answer": 0,
+      "explanation": "Video ports on the motherboard's rear panel use the CPU's integrated graphics. The monitor must be connected to the graphics card to use it."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A customer's CPU runs hot and its speed drops under load. The heat sink and fan are clogged with dust. What is happening, and what's the fix?",
+      "choices": [
+        "The CPU is throttling from heat; clean the dust out with compressed air",
+        "The CPU is the wrong architecture; install an ARM CPU",
+        "The TPM is disabled; enable it in UEFI",
+        "The RAM is in single-channel; move the sticks"
+      ],
+      "answer": 0,
+      "explanation": "When a CPU overheats, it slows itself down (throttles). Cleaning dust from the heat sink, fans, and filters restores cooling."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A company wants a single secure device that creates and protects the encryption keys used by many of its web servers. What should it use?",
+      "choices": [
+        "A hardware security module (HSM)",
+        "A TPM chip in each laptop",
+        "A capture card",
+        "A Clear CMOS jumper"
+      ],
+      "answer": 0,
+      "explanation": "An HSM is a dedicated device that generates and protects keys for many systems. A TPM protects keys for one computer."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A technician needs to boot a desktop from a 4 TB drive using GPT partitioning. Which firmware type is required?",
+      "choices": [
+        "UEFI",
+        "Legacy BIOS",
+        "Either one; firmware doesn't matter for booting",
+        "Only a multisocket BIOS"
+      ],
+      "answer": 0,
+      "explanation": "Booting from a GPT drive larger than 2 TB requires UEFI. Legacy BIOS boots from MBR disks, which are limited to 2 TB."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A user wants to run an older 64-bit Windows program on a new laptop with an ARM processor. What should the technician tell them?",
+      "choices": [
+        "It may run through emulation, but it could be slower and some programs or drivers may not work",
+        "It will run exactly as on an x64 PC, with no differences",
+        "ARM laptops can't run Windows",
+        "They must enable Hyper-Threading first"
+      ],
+      "answer": 0,
+      "explanation": "Software built for x64 runs on ARM Windows through emulation, which can be slower. Some programs and especially drivers may not work at all."
     }
   ]
 }

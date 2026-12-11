@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "Network cable must run through the space above a drop ceiling that is used for air circulation. What kind of cable is required?",
-      "choices": ["Direct burial", "Plenum-rated", "Coaxial", "Multimode fiber"],
+      "choices": [
+        "Direct burial",
+        "Plenum-rated",
+        "Coaxial",
+        "Multimode fiber"
+      ],
       "answer": 1,
       "explanation": "Air-handling spaces are called plenums. Fire codes require plenum-rated cable there, because its jacket gives off less smoke and fewer toxic fumes in a fire."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "Two buildings on a campus are 5 kilometers apart. Which cable should connect them?",
-      "choices": ["Cat 6a", "Multimode fiber", "Single-mode fiber", "Coaxial"],
+      "choices": [
+        "Cat 6a",
+        "Multimode fiber",
+        "Single-mode fiber",
+        "Coaxial"
+      ],
       "answer": 2,
       "explanation": "Single-mode fiber reaches many kilometers. Copper Ethernet is limited to 100 meters, and multimode fiber is meant for shorter runs inside buildings."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A network must run 10 Gbps over 90-meter copper cable runs. Which category is the minimum that supports this?",
-      "choices": ["Cat 5e", "Cat 6", "Cat 6a", "Cat 3"],
+      "choices": [
+        "Cat 5e",
+        "Cat 6",
+        "Cat 6a",
+        "Cat 3"
+      ],
       "answer": 2,
       "explanation": "Cat 6a supports 10 Gbps at the full 100 meters. Cat 6 only reaches 10 Gbps up to about 55 meters, and Cat 5e is rated for 1 Gbps."
     },
@@ -42,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "Which fiber optic connector is square and uses a push-pull design?",
-      "choices": ["ST", "LC", "SC", "F-type"],
+      "choices": [
+        "ST",
+        "LC",
+        "SC",
+        "F-type"
+      ],
       "answer": 2,
       "explanation": "SC is the square, push-pull connector. ST twists to lock, LC is the small latching connector, and F-type is for coaxial cable."
     },
@@ -50,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A technician connects a computer to a monitor and needs both video and audio over a single cable. Which cable would NOT work?",
-      "choices": ["HDMI", "DisplayPort", "VGA", "USB-C with DisplayPort support"],
+      "choices": [
+        "HDMI",
+        "DisplayPort",
+        "VGA",
+        "USB-C with DisplayPort support"
+      ],
       "answer": 2,
       "explanation": "VGA carries only analog video, no audio. HDMI, DisplayPort, and USB-C (on devices that output video through it) carry both video and audio."
     },
@@ -58,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "A technician needs to connect a laptop to a network switch's console port to configure it. Which kind of connection is traditionally used?",
-      "choices": ["Serial (DB9)", "Thunderbolt", "eSATA", "F-type coaxial"],
+      "choices": [
+        "Serial (DB9)",
+        "Thunderbolt",
+        "eSATA",
+        "F-type coaxial"
+      ],
       "answer": 0,
       "explanation": "Network devices have long used RS-232 serial console ports with DB9 connectors. Today a USB-to-serial adapter is often used on the laptop side."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user's new external SSD copies files slowly. It's plugged into a black USB-A port on the PC, and the PC also has blue USB-A ports. What should the technician do?",
+      "choices": [
+        "Plug the drive into a blue USB 3 port",
+        "Replace the drive with an eSATA drive",
+        "Use a VGA adapter",
+        "Use a longer USB cable"
+      ],
+      "answer": 0,
+      "explanation": "Black USB-A ports are often USB 2.0 (480 Mbps). Blue ports are usually USB 3 (5 Gbps or more), so the drive will copy much faster there."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A technician needs to connect a laptop's HDMI output to an old projector that only has a VGA input. What kind of adapter is required?",
+      "choices": [
+        "An active adapter that converts digital to analog",
+        "A passive adapter that only rewires pins",
+        "A DB9 serial adapter",
+        "An F-type coaxial adapter"
+      ],
+      "answer": 0,
+      "explanation": "HDMI is digital and VGA is analog. Converting between them needs an active adapter with a chip inside."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A network cable runs past a large industrial motor, and the connection keeps dropping. Which cable is the best replacement?",
+      "choices": [
+        "STP (shielded twisted pair), properly grounded",
+        "Plenum-rated UTP",
+        "RG-59 coaxial",
+        "USB 2.0"
+      ],
+      "answer": 0,
+      "explanation": "STP's shielding protects against electromagnetic interference from motors and heavy equipment. The shield must be grounded to be effective."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Why should a technician never look directly into the end of a connected fiber optic cable?",
+      "choices": [
+        "The laser light can be invisible and can damage the eye",
+        "Fiber carries high voltage",
+        "The glass can shatter outward",
+        "It erases the data on the cable"
+      ],
+      "answer": 0,
+      "explanation": "Fiber, especially single-mode, uses lasers whose light may be invisible but can still harm the eyes."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A user wants to connect two supporting monitors to a desktop by running one cable from the graphics card to the first monitor and a second cable from the first monitor to the second. Which video interface supports this daisy-chaining?",
+      "choices": [
+        "DisplayPort",
+        "VGA",
+        "DVI-A",
+        "RJ11"
+      ],
+      "answer": 0,
+      "explanation": "DisplayPort can daisy-chain supporting monitors from a single output. VGA and DVI can't, and RJ11 is a phone connector."
     }
   ]
 }
