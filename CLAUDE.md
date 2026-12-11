@@ -166,7 +166,7 @@ aplus-study/
   ---
   ```
 - Quiz format: one quiz per lesson, next to it, named after the lesson file (`01-tcp-udp-ports.md` → `01-tcp-udp-ports.quiz.json`).
-  `answer` is the 0-based index of the correct choice. Aim for 5–8 scenario-style questions, each with an explanation.
+  `answer` is the 0-based index of the correct choice. Aim for 10–12 scenario-style questions, each with an explanation. Lessons include "How it works" explanations, "On the job" examples, and an "Exam tips and traps" section.
   `src/lib/content.test.ts` validates every lesson and quiz file — run `npm test` after editing content.
 - **New content files need both dev servers restarted.** Vite doesn't watch `content/` for new files (it's outside
   `frontend/`), and the backend caches quizzes at startup (`load_quiz_specs`). Edits to existing files show up; new

@@ -18,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A user wants to add a second phone line from a different carrier without inserting a physical card. What should they use?",
-      "choices": ["An eSIM", "NFC", "A hotspot", "Bluetooth tethering"],
+      "choices": [
+        "An eSIM",
+        "NFC",
+        "A hotspot",
+        "Bluetooth tethering"
+      ],
       "answer": 0,
       "explanation": "An eSIM is a chip built into the phone. The carrier's profile is downloaded, often by scanning a QR code, so no physical card is needed."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A hiker's phone shows their position accurately on a mountain trail with no cell service. Which location method is it using?",
-      "choices": ["GPS", "Cellular location services", "Wi-Fi positioning", "NFC"],
+      "choices": [
+        "GPS",
+        "Cellular location services",
+        "Wi-Fi positioning",
+        "NFC"
+      ],
       "answer": 0,
       "explanation": "GPS receives signals from satellites, so it works anywhere with a view of the sky, even without cell service."
     },
@@ -81,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "US carriers shut down their 3G networks by the end of 2022. A 3G-only phone can no longer get cellular service there and should be replaced."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user's phone shows '5G' in the status bar, but downloads are barely faster than on 4G. What is the most likely reason?",
+      "choices": [
+        "The phone is on low-band 5G, which has long range but only modest speed gains",
+        "The phone is in airplane mode",
+        "The SIM card needs a PUK",
+        "GPS is turned off"
+      ],
+      "answer": 0,
+      "explanation": "Low-band 5G covers large areas but is only a bit faster than 4G. Mid-band and mmWave are much faster but have shorter range."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "After a user entered the wrong SIM PIN three times, the phone asks for a PUK code. What should they do?",
+      "choices": [
+        "Get the PUK from the carrier and enter it carefully",
+        "Guess PUK codes until one works",
+        "Turn on airplane mode",
+        "Factory reset the phone"
+      ],
+      "answer": 0,
+      "explanation": "The PUK comes from the carrier. Too many wrong PUK attempts permanently disables the SIM."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A user moved their SIM card from a carrier-bought phone to a new carrier's SIM, and the phone says the SIM isn't supported. Signal works with the original carrier's SIM. What is the most likely cause?",
+      "choices": [
+        "The phone is carrier-locked and must be unlocked by the original carrier",
+        "The phone needs a new battery",
+        "Bluetooth is turned off",
+        "Location services are disabled"
+      ],
+      "answer": 0,
+      "explanation": "Carrier-locked phones only accept that carrier's SIMs until the carrier unlocks them."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A ride-share driver's map app can't show their location, but the weather app shows the correct city. Location services are on. What should be checked?",
+      "choices": [
+        "The map app's location permission",
+        "The SIM card tray",
+        "Whether 3G is enabled",
+        "The Bluetooth pairing PIN"
+      ],
+      "answer": 0,
+      "explanation": "Each app needs its own location permission. The map app may be set to Never or only approximate location."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A Bluetooth speaker paired before but now refuses to connect, even though it's charged and nearby. Turning Bluetooth off and on didn't help. What should the user try next?",
+      "choices": [
+        "Forget the speaker on the phone and pair it again from scratch",
+        "Replace the phone's SIM card",
+        "Turn off cellular data",
+        "Switch to low-band 5G"
+      ],
+      "answer": 0,
+      "explanation": "Removing the saved pairing and pairing again clears out a bad stored connection, which fixes most stubborn Bluetooth problems."
     }
   ]
 }
