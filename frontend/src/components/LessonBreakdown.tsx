@@ -10,9 +10,9 @@ export default function LessonBreakdown({ answered }: { answered: AnsweredQuesti
   return (
     <section className="mt-8 break-inside-avoid text-left">
       <h2 className="text-xl font-bold">Results by lesson</h2>
-      <table className="mt-3 w-full border-collapse overflow-hidden rounded-lg bg-white text-sm">
+      <table className="mt-3 w-full border-collapse overflow-hidden rounded-lg bg-slate-900 text-sm">
         <thead>
-          <tr className="border-b border-gray-200 text-left text-gray-600">
+          <tr className="border-b border-slate-800 text-left text-slate-400">
             <th className="py-2 pr-3 font-semibold">Lesson</th>
             <th className="py-2 pr-3 font-semibold">Correct</th>
             <th className="py-2 font-semibold">Status</th>
@@ -20,9 +20,9 @@ export default function LessonBreakdown({ answered }: { answered: AnsweredQuesti
         </thead>
         <tbody>
           {scores.map(({ lesson, correct, total, needsReview }) => (
-            <tr key={lesson.id} className="border-b border-gray-100">
+            <tr key={lesson.id} className="border-b border-slate-800">
               <td className="py-2 pr-3">
-                <Link to={lessonUrl(lesson)} className="text-blue-700 hover:underline">
+                <Link to={lessonUrl(lesson)} className="text-sky-400 hover:underline">
                   {lesson.title}
                 </Link>
               </td>
@@ -30,7 +30,7 @@ export default function LessonBreakdown({ answered }: { answered: AnsweredQuesti
                 {correct} of {total}
               </td>
               <td
-                className={`py-2 font-semibold whitespace-nowrap ${needsReview ? 'text-red-700' : 'text-green-700'}`}
+                className={`py-2 font-semibold whitespace-nowrap ${needsReview ? 'text-rose-400' : 'text-emerald-400'}`}
               >
                 {needsReview ? 'Needs review' : '✓ Good'}
               </td>

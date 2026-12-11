@@ -12,14 +12,14 @@ export default function AttemptPage() {
   const attemptId = Number(useParams().attemptId)
   const attempt = useAttemptDetail(attemptId)
 
-  if (attempt.status === 'loading') return <p className="text-gray-600">Loading…</p>
+  if (attempt.status === 'loading') return <p className="text-slate-400">Loading…</p>
   if (attempt.status === 'error') {
     return (
       <>
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-rose-400">
           Couldn't load this quiz. {attempt.error}
         </p>
-        <Link to="/history" className="mt-4 inline-block text-blue-700 hover:underline">
+        <Link to="/history" className="mt-4 inline-block text-sky-400 hover:underline">
           ← Quiz history
         </Link>
       </>
@@ -36,15 +36,15 @@ export default function AttemptPage() {
 
   return (
     <>
-      <p className="text-sm text-gray-500 print:hidden">
+      <p className="text-sm text-slate-400 print:hidden">
         <Link to="/history" className="hover:underline">
           ← Quiz history
         </Link>
       </p>
       <h1 className="mt-1 text-3xl font-bold">{quiz.title}</h1>
-      <p className="mt-2 text-gray-600">
+      <p className="mt-2 text-slate-400">
         {formatDate(data.createdAt)} · {data.correct} of {data.total} correct ({data.percent}%) ·{' '}
-        <span className={data.passed ? 'text-green-700' : 'text-red-700'}>
+        <span className={data.passed ? 'text-emerald-400' : 'text-rose-400'}>
           {data.passed ? 'Passed' : 'Not passed'}
         </span>
       </p>
@@ -63,7 +63,7 @@ export default function AttemptPage() {
       {isDomainReview && <LessonBreakdown answered={answered} />}
 
       {!data.detailsSaved ? (
-        <p className="mt-8 text-gray-600">
+        <p className="mt-8 text-slate-400">
           This quiz was taken before quiz history was added, so only the score was saved.
         </p>
       ) : (
@@ -81,7 +81,7 @@ function ReviewedQuestionCard({ number, reviewed }: { number: number; reviewed: 
   const { question, chosen } = reviewed
   if (!question) {
     return (
-      <li className="rounded-lg border border-gray-200 bg-white p-5 text-gray-600">
+      <li className="rounded-lg border border-slate-800 bg-slate-900 p-5 text-slate-400">
         {number}. This question has since been removed from the course.
       </li>
     )
@@ -91,11 +91,11 @@ function ReviewedQuestionCard({ number, reviewed }: { number: number; reviewed: 
 
   return (
     // break-inside-avoid keeps a question from being split across two printed pages
-    <li className="break-inside-avoid rounded-lg border border-gray-200 bg-white p-5">
+    <li className="break-inside-avoid rounded-lg border border-slate-800 bg-slate-900 p-5">
       <p className="font-semibold">
         {number}. {question.prompt}
       </p>
-      <p className={`mt-1 text-sm font-semibold ${correct ? 'text-green-700' : 'text-red-700'}`}>
+      <p className={`mt-1 text-sm font-semibold ${correct ? 'text-emerald-400' : 'text-rose-400'}`}>
         {correct ? '✓ Correct' : chosen === null ? '✗ Skipped' : '✗ Incorrect'}
       </p>
 
@@ -108,10 +108,10 @@ function ReviewedQuestionCard({ number, reviewed }: { number: number; reviewed: 
               key={i}
               className={`rounded border px-3 py-2 ${
                 isAnswer
-                  ? 'border-green-400 bg-green-50'
+                  ? 'border-emerald-600 bg-emerald-950/40'
                   : isChosen
-                    ? 'border-red-400 bg-red-50'
-                    : 'border-gray-200'
+                    ? 'border-rose-600 bg-rose-950/40'
+                    : 'border-slate-800'
               }`}
             >
               {choice}
@@ -122,7 +122,7 @@ function ReviewedQuestionCard({ number, reviewed }: { number: number; reviewed: 
         })}
       </ul>
 
-      <p className="mt-3 text-gray-800">
+      <p className="mt-3 text-slate-200">
         <span className="font-semibold">Explanation:</span> {question.explanation}
       </p>
     </li>

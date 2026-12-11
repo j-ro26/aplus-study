@@ -88,9 +88,9 @@ export default function QuizRunner({ quizId, header, pickQuestions, renderOutcom
       <>
         {header}
         {result && (
-          <div className="mt-6 rounded-lg border border-gray-200 bg-white p-6 text-center">
+          <div className="mt-6 rounded-lg border border-slate-800 bg-slate-900 p-6 text-center">
             <p className="text-5xl font-bold">{result.percent}%</p>
-            <p className="mt-2 text-gray-600">
+            <p className="mt-2 text-slate-400">
               {result.correct} of {result.total} correct
             </p>
             {renderOutcome(
@@ -107,11 +107,11 @@ export default function QuizRunner({ quizId, header, pickQuestions, renderOutcom
             </div>
           </div>
         )}
-        {submitting && <p className="mt-6 text-gray-600">Grading your quiz…</p>}
+        {submitting && <p className="mt-6 text-slate-400">Grading your quiz…</p>}
         {submitError && (
-          <div role="alert" className="mt-6 rounded-lg border border-red-300 bg-red-50 p-5">
-            <p className="font-semibold text-red-800">Couldn't save your result.</p>
-            <p className="mt-1 text-gray-800">{submitError}</p>
+          <div role="alert" className="mt-6 rounded-lg border border-rose-800 bg-rose-950/40 p-5">
+            <p className="font-semibold text-rose-300">Couldn't save your result.</p>
+            <p className="mt-1 text-slate-200">{submitError}</p>
             <button type="button" onClick={() => void submit()} className={`mt-4 ${primaryButton}`}>
               Try again
             </button>
@@ -125,7 +125,7 @@ export default function QuizRunner({ quizId, header, pickQuestions, renderOutcom
     <>
       {header}
       <div className="mt-3">
-        <p className="mb-1 text-sm text-gray-600">
+        <p className="mb-1 text-sm text-slate-400">
           Question {index + 1} of {questions.length}
         </p>
         <ProgressBar value={index + 1} max={questions.length} label="Quiz progress" />
