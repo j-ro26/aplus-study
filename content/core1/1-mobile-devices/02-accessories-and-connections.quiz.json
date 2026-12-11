@@ -1,0 +1,71 @@
+{
+  "lessonId": "core1-1-02",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A traveling employee needs internet on their laptop, a tablet, and a second phone at the same time, using their phone's cellular data. What should they turn on?",
+      "choices": ["A mobile hotspot", "NFC", "Airplane mode", "A port replicator"],
+      "answer": 0,
+      "explanation": "A hotspot turns the phone into a Wi-Fi access point, so several devices can share its cellular data connection at once."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which wireless technology works only when devices are a few centimeters apart, and is used for contactless payments?",
+      "choices": ["Bluetooth", "Wi-Fi", "NFC", "Cellular"],
+      "answer": 2,
+      "explanation": "NFC (near-field communication) works at a few centimeters, which suits tap-to-pay and tap-to-pair."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A user's active stylus suddenly stops working on their tablet, though finger touch still works. What should the technician check first?",
+      "choices": [
+        "Whether the stylus is charged and still paired",
+        "Whether the tablet's Wi-Fi is on",
+        "Whether the tablet has a SIM card",
+        "Whether the screen resolution is correct"
+      ],
+      "answer": 0,
+      "explanation": "Active styluses need power and are often paired over Bluetooth. A dead battery or lost pairing is the most common cause."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "An office wants each laptop to connect to two monitors, a wired network, a keyboard, and a mouse with a single cable, and also charge. What should it buy?",
+      "choices": ["A docking station", "A Bluetooth headset", "A drawing pad", "An NFC reader"],
+      "answer": 0,
+      "explanation": "A docking station connects the laptop to monitors, network, and peripherals through one connection, and many also charge it."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What is the main difference between a port replicator and a docking station?",
+      "choices": [
+        "A port replicator only copies the laptop's ports, while a docking station adds more features",
+        "A port replicator is wireless and a docking station is wired",
+        "A docking station only works with phones",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "A port replicator duplicates the laptop's existing ports. A docking station does that and adds features such as extra video outputs, charging, or expansion slots."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A user with an older iPhone 12 needs a replacement charging cable. Which connector does that phone use?",
+      "choices": ["Lightning", "microUSB", "miniUSB", "DB9"],
+      "answer": 0,
+      "explanation": "iPhones before the iPhone 15 use Apple's Lightning connector. iPhone 15 and newer use USB-C."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A laptop has a small rubber pointing stick in the middle of its keyboard. What is it called?",
+      "choices": ["Track point", "Trackpad", "Drawing pad", "Digitizer"],
+      "answer": 0,
+      "explanation": "A track point is a pointing stick between the G, H, and B keys. A trackpad is the flat touch surface below the keyboard."
+    }
+  ]
+}

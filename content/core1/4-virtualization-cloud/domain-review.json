@@ -1,0 +1,117 @@
+{
+  "id": "core1-4-review",
+  "title": "Virtualization and Cloud Computing Domain Review",
+  "fromLessons": 10,
+  "questions": [
+    {
+      "id": "q1",
+      "lessonId": "core1-4-01",
+      "type": "single",
+      "prompt": "On a brand-new PC, VirtualBox reports that hardware virtualization isn't available, though the CPU supports it. What is the most likely cause?",
+      "choices": [
+        "The virtualization feature (VT-x or AMD-V) is disabled in the BIOS/UEFI",
+        "The PC needs a docking station",
+        "The PC is connected to a public cloud",
+        "The PC's display is the wrong resolution"
+      ],
+      "answer": 0,
+      "explanation": "CPU virtualization support often ships turned off. Enabling VT-x or AMD-V in the BIOS/UEFI lets the hypervisor use it."
+    },
+    {
+      "id": "q2",
+      "lessonId": "core1-4-01",
+      "type": "single",
+      "prompt": "A host computer has 16 GB of RAM. A user wants to run three VMs at the same time, each set to use 8 GB. What is the problem?",
+      "choices": [
+        "The host doesn't have enough RAM for itself plus all three VMs",
+        "VMs can't use more than 4 GB each",
+        "Three VMs need a Type 2 hypervisor",
+        "The VMs need bridged networking"
+      ],
+      "answer": 0,
+      "explanation": "The three VMs alone would need 24 GB, and the host OS needs memory too. Plan enough RAM for the host plus every VM running at once."
+    },
+    {
+      "id": "q3",
+      "lessonId": "core1-4-01",
+      "type": "single",
+      "prompt": "Malware running inside a virtual machine exploits a hypervisor flaw and infects the host computer. What is this called?",
+      "choices": ["VM escape", "Elasticity", "Multitenancy", "Port flapping"],
+      "answer": 0,
+      "explanation": "A VM escape is when code breaks out of a VM's isolation and reaches the host. Keeping the hypervisor patched helps prevent it."
+    },
+    {
+      "id": "q4",
+      "lessonId": "core1-4-01",
+      "type": "single",
+      "prompt": "A group of test VMs must be able to talk to each other and the host, but must not reach the office network or internet. Which network mode fits?",
+      "choices": ["Host-only (internal)", "Bridged", "NAT", "Public cloud"],
+      "answer": 0,
+      "explanation": "Host-only (or internal) networking keeps VMs on a private virtual network with the host and each other, cut off from the real network."
+    },
+    {
+      "id": "q5",
+      "lessonId": "core1-4-01",
+      "type": "single",
+      "prompt": "A developer wants their app packaged with its libraries so it runs the same way on their laptop and on servers, and starts in seconds. What should they use?",
+      "choices": ["A container", "A Type 1 hypervisor", "VDI", "A community cloud"],
+      "answer": 0,
+      "explanation": "Containers package an app with its dependencies and share the host's OS kernel, so they're lightweight, portable, and quick to start."
+    },
+    {
+      "id": "q6",
+      "lessonId": "core1-4-02",
+      "type": "single",
+      "prompt": "A company runs virtual servers using IaaS. Who is responsible for installing security patches on the servers' operating systems?",
+      "choices": ["The customer", "The cloud provider", "No one, because cloud servers can't be patched", "The internet service provider"],
+      "answer": 0,
+      "explanation": "With IaaS, the provider runs the hardware and virtualization, but the customer manages the operating system and everything on it, including patches."
+    },
+    {
+      "id": "q7",
+      "lessonId": "core1-4-02",
+      "type": "single",
+      "prompt": "A company's cloud bill charges only for the hours its virtual servers actually ran this month. Which cloud characteristic is this?",
+      "choices": ["Metered utilization", "Multitenancy", "Community cloud", "File synchronization"],
+      "answer": 0,
+      "explanation": "Metered utilization means paying for the resources actually used, like a utility bill."
+    },
+    {
+      "id": "q8",
+      "lessonId": "core1-4-02",
+      "type": "single",
+      "prompt": "A bank must keep certain regulated data on infrastructure used only by the bank, run in its own data center. Which cloud model fits?",
+      "choices": ["Private cloud", "Public cloud", "Community cloud", "SaaS"],
+      "answer": 0,
+      "explanation": "A private cloud is used by one organization only, on its own or dedicated hardware."
+    },
+    {
+      "id": "q9",
+      "lessonId": "core1-4-02",
+      "type": "single",
+      "prompt": "A cloud provider's contract promises its service will be up 99.9% of the time. Which cloud characteristic is this promise about, and where is it written?",
+      "choices": [
+        "Availability, in a service-level agreement (SLA)",
+        "Elasticity, in a firewall rule",
+        "Ingress, in a DNS record",
+        "Multitenancy, in a VLAN"
+      ],
+      "answer": 0,
+      "explanation": "Availability is how reliably a service stays up. Providers commit to uptime levels in a service-level agreement."
+    },
+    {
+      "id": "q10",
+      "lessonId": "core1-4-02",
+      "type": "single",
+      "prompt": "Which statement about cloud data transfer costs is generally true?",
+      "choices": [
+        "Moving data out of the cloud (egress) is commonly charged, while moving data in (ingress) is often free or cheap",
+        "Ingress is always charged and egress is always free",
+        "Data transfer is never charged in a public cloud",
+        "Only private clouds charge for data transfer"
+      ],
+      "answer": 0,
+      "explanation": "Many providers charge little or nothing for ingress but charge for egress, so pulling large amounts of data out of the cloud can be expensive."
+    }
+  ]
+}

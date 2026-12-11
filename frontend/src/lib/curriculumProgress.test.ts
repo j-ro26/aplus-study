@@ -38,6 +38,6 @@ describe('findNextLesson', () => {
 describe('getLessonsInStudyOrder', () => {
   test('lists the real lessons in order', () => {
     const ids = getLessonsInStudyOrder().map((l) => l.id)
-    expect(ids.slice(0, 3)).toEqual(['core1-2-01', 'core1-2-03', 'core1-2-04'])
+    expect(ids.slice(0, 3)).toEqual(['core1-1-01', 'core1-1-02', 'core1-1-03'])
   })
 })

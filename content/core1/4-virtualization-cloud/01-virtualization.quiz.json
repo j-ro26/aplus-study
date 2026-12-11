@@ -1,0 +1,89 @@
+{
+  "lessonId": "core1-4-01",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A data center wants to run dozens of virtual machines with the best performance, with no general-purpose operating system underneath. Which hypervisor type should it use?",
+      "choices": ["Type 1", "Type 2", "A container engine", "VDI"],
+      "answer": 0,
+      "explanation": "A Type 1 (bare-metal) hypervisor runs directly on the hardware, which is more efficient. Type 2 hypervisors run on top of a regular OS."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A student wants to try Linux inside a window on their Windows laptop. Which hypervisor type is this, and what is an example?",
+      "choices": [
+        "Type 2, such as VirtualBox",
+        "Type 1, such as ESXi",
+        "A container, such as Docker",
+        "VDI, such as a thin client"
+      ],
+      "answer": 0,
+      "explanation": "Running a hypervisor as an app on an existing OS is a Type 2 (hosted) setup. VirtualBox and VMware Workstation are examples."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A security analyst needs to open a suspicious email attachment safely to see what it does. What is the best use of virtualization here?",
+      "choices": [
+        "Open it in a sandbox VM isolated from the real network and data",
+        "Open it on the analyst's main computer",
+        "Run it inside VDI shared with other users",
+        "Copy it to a USB drive first"
+      ],
+      "answer": 0,
+      "explanation": "A sandbox VM isolates the risky file. If it's malware, the damage stays inside the VM, which can be deleted or rolled back."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A tester is about to install a risky software update in a VM and wants to undo it quickly if it fails. What should they do first?",
+      "choices": ["Take a snapshot", "Install antivirus", "Switch to bridged networking", "Add more RAM"],
+      "answer": 0,
+      "explanation": "A snapshot saves the VM's current state, so the tester can roll back to it instantly if the update causes problems."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A company's accounting program only runs on Windows XP, but its old computer is failing. What should the technician suggest?",
+      "choices": [
+        "Run Windows XP and the program in a virtual machine on newer hardware",
+        "Install the program on a phone",
+        "Use a docking station",
+        "Upgrade the program by renaming it"
+      ],
+      "answer": 0,
+      "explanation": "A VM can run an old operating system for legacy software. Ideally it's isolated from the network, since Windows XP no longer gets security updates."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which statement correctly describes containers compared to virtual machines?",
+      "choices": [
+        "Containers share the host's OS kernel and are lighter and faster to start",
+        "Containers each include a full operating system",
+        "Containers need a Type 1 hypervisor",
+        "Containers can only run on Windows"
+      ],
+      "answer": 0,
+      "explanation": "A container packages an app and its dependencies but shares the host's OS kernel. That makes it much smaller and quicker to start than a full VM."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A hospital wants staff to reach their own desktop from any thin client, with all desktops running on central servers. What is this called?",
+      "choices": ["VDI", "A container", "A Type 2 hypervisor", "A sandbox"],
+      "answer": 0,
+      "explanation": "Virtual desktop infrastructure (VDI) runs desktops as VMs on central servers, and users connect to them from any device."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A VM must appear on the office network as its own computer, with its own IP address from the office DHCP server. Which network mode should be used?",
+      "choices": ["Bridged", "NAT", "Host-only", "No network"],
+      "answer": 0,
+      "explanation": "Bridged mode connects the VM to the real network like a separate computer. NAT shares the host's IP address, and host-only keeps the VM off the network."
+    }
+  ]
+}
