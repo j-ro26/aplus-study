@@ -1,0 +1,81 @@
+{
+  "lessonId": "core1-5-03",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A conference room projector keeps shutting itself off after about 20 minutes. The air filter is clogged with dust. What is the most likely cause?",
+      "choices": ["A burnt-out bulb", "Overheating", "The wrong input source", "A bad video driver"],
+      "answer": 1,
+      "explanation": "A clogged filter blocks airflow, so the projector overheats and shuts down to protect itself. Clean or replace the filter."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A user connects a laptop to a TV with HDMI and sees the picture, but sound still comes from the laptop speakers. What should be checked first?",
+      "choices": [
+        "Replace the HDMI cable with VGA",
+        "Select the TV as the playback device in the operating system",
+        "Update the BIOS",
+        "Change the screen resolution"
+      ],
+      "answer": 1,
+      "explanation": "HDMI carries audio, but the OS has to send sound to the TV. Choosing the TV as the playback device usually fixes it. VGA carries no audio at all."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A monitor shows 'No signal' even though the computer is on and the cable is connected. What is the quickest thing to check?",
+      "choices": [
+        "Whether the monitor is set to the correct input source",
+        "Whether the monitor has dead pixels",
+        "Whether the CMOS battery is dead",
+        "Whether the RAID array is degraded"
+      ],
+      "answer": 0,
+      "explanation": "If the monitor is set to a different input than the one the cable is plugged into, it shows 'No signal.' Select the correct input."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A projector mounted at an angle shows an image that is wider at the top than at the bottom. What feature fixes this?",
+      "choices": ["Overscan", "Keystone correction", "Refresh rate", "Color profile"],
+      "answer": 1,
+      "explanation": "Keystone correction straightens the trapezoid-shaped image you get when a projector is angled toward the screen."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "An OLED display in a lobby shows a faint company logo even when other content is playing. The logo had been displayed nonstop for months. What is this?",
+      "choices": ["Dead pixels", "Burn-in", "A burnt-out bulb", "Incorrect input source"],
+      "answer": 1,
+      "explanation": "Burn-in is a permanent ghost image left by content that stayed on screen too long. OLED displays are especially prone to it."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Text on a new monitor looks fuzzy, even though the monitor and cable work correctly. What is the most likely fix?",
+      "choices": [
+        "Set the resolution to the monitor's native resolution",
+        "Replace the graphics card",
+        "Turn on keystone correction",
+        "Replace the monitor's backlight"
+      ],
+      "answer": 0,
+      "explanation": "LCD monitors look sharpest at their native resolution. Other resolutions have to be scaled, which makes text blurry."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A monitor connected by VGA shows everything with a strong pink tint, and wiggling the cable changes the colors. What is the most likely cause?",
+      "choices": [
+        "A damaged cable or bent connector pin",
+        "Display burn-in",
+        "The wrong input source",
+        "A failing projector bulb"
+      ],
+      "answer": 0,
+      "explanation": "VGA carries red, green, and blue on separate pins. A damaged cable or bent pin can drop a color and tint the image, and wiggling the cable changing it is a giveaway."
+    }
+  ]
+}

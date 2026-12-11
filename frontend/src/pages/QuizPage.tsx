@@ -4,6 +4,7 @@ import ProgressBar from '../components/ProgressBar'
 import QuestionCard from '../components/QuestionCard'
 import { getDomain, getLesson, getLessonsInDomain, getQuiz, lessonUrl } from '../lib/content'
 import { getAdjacentLessons } from '../lib/navigation'
+import { shuffledIndexes } from '../lib/shuffle'
 import { PASS_PERCENT, useProgress } from '../lib/useProgress'
 import type { Lesson, Quiz } from '../types/content'
 import type { AttemptResult } from '../types/progress'
@@ -31,6 +32,8 @@ function QuizRunner({ lesson, quiz }: { lesson: Lesson; quiz: Quiz }) {
   const [submitting, setSubmitting] = useState(false) // waiting for the server to grade?
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [result, setResult] = useState<AttemptResult | null>(null) // the server's grade
+  // A random choice order for each question, so the correct answer isn't always in the same spot
+  const [orders, setOrders] = useState(() => shuffleAll(quiz))
 
   const questions = quiz.questions
   const question = questions[index]
@@ -73,6 +76,7 @@ function QuizRunner({ lesson, quiz }: { lesson: Lesson; quiz: Quiz }) {
     setFinished(false)
     setSubmitError(null)
     setResult(null)
+    setOrders(shuffleAll(quiz)) // new order for the retry
   }
 
   const header = (
@@ -116,6 +120,7 @@ function QuizRunner({ lesson, quiz }: { lesson: Lesson; quiz: Quiz }) {
       <div className="mt-6">
         <QuestionCard
           question={question}
+          order={orders[index]}
           selected={selected}
           checked={checked}
           onSelect={setSelected}
@@ -140,6 +145,10 @@ function QuizRunner({ lesson, quiz }: { lesson: Lesson; quiz: Quiz }) {
       </div>
     </>
   )
+}
+
+function shuffleAll(quiz: Quiz): number[][] {
+  return quiz.questions.map((q) => shuffledIndexes(q.choices.length))
 }
 
 function QuizResults({

@@ -177,10 +177,14 @@ aplus-study/
 - **Lesson ids are permanent.** Saved progress is keyed by lesson id, so never change or reuse an id, even when a
   lesson is renamed, renumbered, or moved. New lessons take the next unused number (e.g. `core1-2-09`), so ids
   don't always match file order — that's fine.
-- Follow the **220-1201/1202 (V15)** objectives. Notable 1201 changes from 1101: specific 802.11 letter standards were
-  dropped (teach bands/channels instead); Networking order is 2.1 ports, 2.2 wireless, 2.3 services, 2.4 network
-  config (DNS/DHCP/VLAN/VPN), 2.5 devices, 2.6 IP addressing, 2.7 connection and network types, 2.8 tools.
-  Objective numbers so far come from Professor Messer's 220-1201 course index; verify against the official CompTIA PDF.
+- Follow the official **220-1201 / 220-1202 (V15)** objectives. Core 1 source: *CompTIA A+ 220-1201 V15 Exam
+  Objectives Document Version 4.0* (domain weights 13/23/25/11/28%). Notes: 2.2 still lists "802.11 standards" (keep
+  the 802.11 table); SNMP is not on the 2.1 port list; Core 1 has no troubleshooting-methodology objective.
+- **Verify before publishing content.** Check every lesson against the official objective bullets (cover each one),
+  fact-check specific claims (numbers, standards, commands, limits) against authoritative sources (CompTIA, IEEE,
+  Microsoft, manufacturers), label theoretical maximums as such, and review each quiz question so exactly one answer
+  is correct and every distractor is clearly wrong. Prefer "check the manual" over guessing vendor-specific details
+  (e.g. POST beep codes). Note anything unverified for the owner rather than presenting it as fact.
 
 ## Git
 - Commit small, working steps with clear messages: `Add quiz scoring logic`, not `stuff`.
@@ -188,7 +192,7 @@ aplus-study/
 - Never commit `node_modules/`, `.venv/`, `dist/`, database files, or `.env` files (see `.gitignore`).
 
 ## Roadmap
-**Status (Dec 2026):** Phases 0–3 done and merged. Content: Core 1 Networking (2.1–2.8) complete; all other domains empty.
+**Status (Dec 2026):** Phases 0–3 done and merged. Content: Core 1 Networking (2.1–2.8) and Troubleshooting (5.1–5.6) complete; other domains empty.
 - **Phase 0 — Setup:** scaffold `frontend/` (Vite + React + TS + Tailwind + Router + Vitest) and `backend/` (FastAPI + pytest).
   Frontend shows "Hello A+"; backend `/health` returns `{"status": "ok"}`.
 - **Phase 1 — Lessons (frontend):** load content, home page listing Core 1/Core 2 domains, lesson page rendering Markdown,

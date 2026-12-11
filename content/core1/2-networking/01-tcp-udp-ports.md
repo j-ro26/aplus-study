@@ -49,11 +49,12 @@ Think of the IP address as an apartment building's street address and the port a
 | 110 | POP3 | TCP | **Downloading** email to one device. |
 | 137–139 | NetBIOS/NetBT | TCP/UDP | Older Windows file/printer sharing and name lookups. |
 | 143 | IMAP | TCP | **Syncing** email across many devices. |
-| 161, 162 | SNMP | UDP | Monitoring/managing network devices (162 = alerts, "traps"). |
 | 389 | LDAP | TCP/UDP | Directory lookups (users, groups) — e.g. Active Directory. |
 | 443 | HTTPS | TCP | Secure web pages (HTTP + TLS encryption). |
 | 445 | SMB/CIFS | TCP | Modern Windows file and printer sharing. |
 | 3389 | RDP | TCP | Remote Desktop — control a Windows PC's screen remotely. |
+
+This table matches the port list in the official 220-1201 objectives. (You may also see **SNMP**, UDP 161/162, used for monitoring network devices — it's useful in IT jobs but isn't on the current A+ port list.)
 
 ### Memory tips
 - **SMTP = Send Mail To People.** POP3 and IMAP are for *receiving*.

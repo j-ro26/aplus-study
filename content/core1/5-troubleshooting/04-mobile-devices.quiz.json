@@ -1,0 +1,86 @@
+{
+  "lessonId": "core1-5-04",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user notices their phone's case is bulging and the screen is lifting away from the frame. What should the technician advise?",
+      "choices": [
+        "Press the screen back into place and keep using it",
+        "Stop using and charging the phone, and have the battery replaced",
+        "Charge it overnight to recalibrate the battery",
+        "Install a battery-saver app"
+      ],
+      "answer": 1,
+      "explanation": "Those are signs of a swollen lithium-ion battery, which is a fire hazard. Stop using and charging the phone, don't press on it, and have the battery replaced and recycled."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A user dropped their phone in a sink. It still turns on. What should they do first?",
+      "choices": [
+        "Plug it in to check that charging works",
+        "Power it off and don't charge it",
+        "Use a hair dryer on high heat",
+        "Run a malware scan"
+      ],
+      "answer": 1,
+      "explanation": "Electricity plus liquid can short-circuit components. Power it off immediately and don't charge it until it's been dried and inspected."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A phone only charges when the cable is held at an angle. A known-good cable behaves the same way. What should the technician check next?",
+      "choices": [
+        "The charging port, for lint or damage",
+        "The screen's digitizer",
+        "The phone's storage space",
+        "The Wi-Fi settings"
+      ],
+      "answer": 0,
+      "explanation": "Since the cable is fine, the port is the likely problem. Lint packed into the port or a damaged connector stops the cable from seating properly."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A tablet's bottom third no longer responds to touch, but the display looks perfect. Which component is most likely failing?",
+      "choices": ["The battery", "The digitizer", "The backlight", "The Wi-Fi antenna"],
+      "answer": 1,
+      "explanation": "The digitizer is the layer that senses touch. The image is fine but touch fails in one area, which points to the digitizer."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A user can't install any new apps on their phone, and the app store says there isn't enough space. What should they do?",
+      "choices": [
+        "Replace the battery",
+        "Free up storage by removing unused apps, photos, or files",
+        "Turn on airplane mode",
+        "Recalibrate the touch screen"
+      ],
+      "answer": 1,
+      "explanation": "Apps need free storage to install. Removing unused apps and files, or moving photos to cloud storage, frees up space."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A company phone can't install a game, and the error says installation is blocked by the organization. What is the most likely reason?",
+      "choices": [
+        "Mobile device management (MDM) policies restrict app installs",
+        "The phone's battery health is poor",
+        "The digitizer is damaged",
+        "The charging port is dirty"
+      ],
+      "answer": 0,
+      "explanation": "Organizations use MDM to control company devices, which can include blocking unapproved apps."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A user's phone suddenly shows pop-up ads, has unfamiliar apps, and uses far more data and battery than usual. What is the most likely cause?",
+      "choices": ["A swollen battery", "Malware", "A damaged digitizer", "Poor Wi-Fi signal"],
+      "answer": 1,
+      "explanation": "Pop-ups, unknown apps, and unusually high data and battery use are classic signs of malware. Remove suspicious apps, run security software, and update the OS."
+    }
+  ]
+}
