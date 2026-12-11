@@ -37,8 +37,8 @@ function allLessonQuestions() {
 test('the domain page links to the domain review', () => {
   open('/core1/2-networking')
 
-  expect(screen.getByRole('heading', { name: review.title })).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'Take the domain review' })).toHaveAttribute(
+  expect(screen.getByRole('heading', { name: 'Take Domain Review' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: review.title })).toHaveAttribute(
     'href',
     '/core1/2-networking/review',
   )
