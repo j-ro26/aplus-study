@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A technician needs to find which of 48 unlabeled cables in a wiring closet runs to office 214. Which tool should they use?",
-      "choices": ["Crimper", "Toner probe", "Loopback plug", "Wi-Fi analyzer"],
+      "choices": [
+        "Crimper",
+        "Toner probe",
+        "Loopback plug",
+        "Wi-Fi analyzer"
+      ],
       "answer": 1,
       "explanation": "The toner sends a signal down the cable from the office end, and the probe beeps when it's near the right cable in the closet."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "Which tool attaches an RJ45 connector to the end of an Ethernet cable?",
-      "choices": ["Punchdown tool", "Crimper", "Cable tester", "Network tap"],
+      "choices": [
+        "Punchdown tool",
+        "Crimper",
+        "Cable tester",
+        "Network tap"
+      ],
       "answer": 1,
       "explanation": "A crimper presses the RJ45 connector's pins into the wires. A punchdown tool is for patch panels and wall jacks."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A technician is installing a new wall jack and needs to seat each wire into the keystone jack. Which tool is used?",
-      "choices": ["Punchdown tool", "Crimper", "Toner probe", "Cable stripper"],
+      "choices": [
+        "Punchdown tool",
+        "Crimper",
+        "Toner probe",
+        "Cable stripper"
+      ],
       "answer": 0,
       "explanation": "A punchdown tool pushes wires into keystone jacks, patch panels, and 110 blocks, then trims the excess."
     },
@@ -29,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A newly made patch cable doesn't work. Which tool checks whether each wire is connected correctly end to end?",
-      "choices": ["Loopback plug", "Cable tester", "Wi-Fi analyzer", "Toner probe"],
+      "choices": [
+        "Loopback plug",
+        "Cable tester",
+        "Wi-Fi analyzer",
+        "Toner probe"
+      ],
       "answer": 1,
       "explanation": "A cable tester checks the wire map, finding breaks, shorts, and wires in the wrong order."
     },
@@ -37,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A technician suspects the network port on a desktop's motherboard is dead. Which tool tests the port by itself, without the rest of the network?",
-      "choices": ["Loopback plug", "Network tap", "Crimper", "Punchdown tool"],
+      "choices": [
+        "Loopback plug",
+        "Network tap",
+        "Crimper",
+        "Punchdown tool"
+      ],
       "answer": 0,
       "explanation": "A loopback plug sends the port's signal straight back to it, which shows whether the port itself works."
     },
@@ -45,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "Users report slow Wi-Fi in one area of an office. Which tool helps check for channel overlap and weak signal?",
-      "choices": ["Cable tester", "Toner probe", "Wi-Fi analyzer", "Loopback plug"],
+      "choices": [
+        "Cable tester",
+        "Toner probe",
+        "Wi-Fi analyzer",
+        "Loopback plug"
+      ],
       "answer": 2,
       "explanation": "A Wi-Fi analyzer shows nearby networks, the channels they use, and signal strength. That makes it easy to spot interference and dead spots."
     },
@@ -53,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "The security team wants a copy of all traffic passing over one network link, without interrupting the connection. What device should be installed?",
-      "choices": ["Network tap", "Loopback plug", "Hub", "Toner probe"],
+      "choices": [
+        "Network tap",
+        "Loopback plug",
+        "Hub",
+        "Toner probe"
+      ],
       "answer": 0,
       "explanation": "A network tap copies all traffic on a link to a monitoring device while the connection keeps working normally."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A cable tester shows that pin 4 doesn't connect from one end of a cable to the other, while all other pins pass. What kind of fault is this?",
+      "choices": [
+        "An open",
+        "A short",
+        "A split pair",
+        "Crosstalk from a microwave"
+      ],
+      "answer": 0,
+      "explanation": "An open means a wire doesn't make a complete connection end to end, often because it's broken or not fully inserted in the connector."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A Wi-Fi analyzer shows a signal of -45 dBm in the lobby and -82 dBm in a back office. What does this tell the technician?",
+      "choices": [
+        "The signal is strong in the lobby and weak in the back office",
+        "The signal is weak in the lobby and strong in the back office",
+        "Both readings are equally strong",
+        "dBm measures the channel number, not signal strength"
+      ],
+      "answer": 0,
+      "explanation": "Signal strength in dBm is a negative number, and closer to zero is stronger. -82 dBm is weak enough to cause unreliable connections."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A technician made a new patch cable, but it fails the cable tester. Looking closely, the jacket stops well outside the RJ45 connector and the wires are untwisted for several centimeters. What should they do?",
+      "choices": [
+        "Cut off the connector, re-strip and trim the wires shorter, and crimp a new connector",
+        "Use a punchdown tool on the RJ45 plug",
+        "Install a network tap",
+        "Use a toner probe to fix the wiring"
+      ],
+      "answer": 0,
+      "explanation": "Too much untwisted wire and a jacket outside the connector cause failures and interference. Redo the end with the wires trimmed so the jacket sits inside the plug."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "When using a punchdown tool on a keystone jack, which way should the blade side face?",
+      "choices": [
+        "Toward the outside, where the excess wire is cut off",
+        "Toward the inside of the jack",
+        "It doesn't matter; the tool doesn't cut",
+        "Toward the RJ45 crimper"
+      ],
+      "answer": 0,
+      "explanation": "The punchdown tool's blade trims excess wire, so it faces the outside. Facing it the other way would cut the wire that should stay connected."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A security team needs a complete copy of every packet on an internet link, even under heavy load, using hardware that is invisible to the network. Which should they use instead of switch port mirroring?",
+      "choices": [
+        "A network tap",
+        "A loopback plug",
+        "A toner probe",
+        "A cable stripper"
+      ],
+      "answer": 0,
+      "explanation": "A network tap is a hardware device that copies all traffic on a link without interrupting it or being visible on the network. Port mirroring is a switch feature that may drop packets under heavy load."
     }
   ]
 }

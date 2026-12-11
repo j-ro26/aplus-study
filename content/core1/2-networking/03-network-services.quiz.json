@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "Users can reach websites by typing an IP address, but not by typing a name like example.com. Which service is most likely failing?",
-      "choices": ["DHCP", "DNS", "NTP", "Syslog"],
+      "choices": [
+        "DHCP",
+        "DNS",
+        "NTP",
+        "Syslog"
+      ],
       "answer": 1,
       "explanation": "DNS translates names into IP addresses. If IP addresses work but names don't, the connection is fine and DNS is the problem."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A company wants log messages from all its routers, switches, and servers collected in one place for troubleshooting. Which kind of server is needed?",
-      "choices": ["Syslog server", "Proxy server", "File server", "Database server"],
+      "choices": [
+        "Syslog server",
+        "Proxy server",
+        "File server",
+        "Database server"
+      ],
       "answer": 0,
       "explanation": "A syslog server gathers log messages from many devices into one central location."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "Several users suddenly can't log in, and the logs show their computers' clocks are 15 minutes off from the server. Which service should be checked?",
-      "choices": ["DNS", "DHCP", "NTP", "SMTP"],
+      "choices": [
+        "DNS",
+        "DHCP",
+        "NTP",
+        "SMTP"
+      ],
       "answer": 2,
       "explanation": "NTP keeps clocks in sync. Some authentication systems reject logins when clocks differ by more than a few minutes."
     },
@@ -29,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A small business wants one device that provides a firewall, intrusion prevention, anti-malware, and web filtering. What should it buy?",
-      "choices": ["Load balancer", "Spam gateway", "UTM appliance", "Print server"],
+      "choices": [
+        "Load balancer",
+        "Spam gateway",
+        "UTM appliance",
+        "Print server"
+      ],
       "answer": 2,
       "explanation": "A UTM (unified threat management) appliance combines several security features in one box. That makes it popular with small businesses."
     },
@@ -37,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A popular website runs on four identical web servers. Which device spreads incoming visitors across them?",
-      "choices": ["Proxy server", "Load balancer", "Switch", "DHCP server"],
+      "choices": [
+        "Proxy server",
+        "Load balancer",
+        "Switch",
+        "DHCP server"
+      ],
       "answer": 1,
       "explanation": "A load balancer spreads requests across several servers so none is overloaded. It also keeps the site up if one server fails."
     },
@@ -45,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "In AAA, which 'A' records what a user did after logging in?",
-      "choices": ["Authentication", "Authorization", "Accounting", "Availability"],
+      "choices": [
+        "Authentication",
+        "Authorization",
+        "Accounting",
+        "Availability"
+      ],
       "answer": 2,
       "explanation": "Accounting tracks activity. Authentication checks who you are, and authorization decides what you're allowed to do."
     },
@@ -61,6 +91,71 @@
       ],
       "answer": 1,
       "explanation": "IoT devices often have weak security. Keeping them on a separate network limits what an attacker can reach if one of them is compromised."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Many users' print jobs are piling up and nothing is printing on the shared office printer, which is managed by a print server. What should the technician check first?",
+      "choices": [
+        "The print queue for a stuck job and the print server's spooler service",
+        "The DNS server's MX record",
+        "The NTP server's time source",
+        "The load balancer's health checks"
+      ],
+      "answer": 0,
+      "explanation": "Print servers queue jobs from many users. A stuck job or a stopped spooler service blocks everything behind it."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A company wants network administrators' logins to routers and switches checked centrally, with every command they run recorded and the whole session encrypted. Which AAA protocol fits best?",
+      "choices": [
+        "TACACS+",
+        "RADIUS",
+        "Syslog",
+        "NTP"
+      ],
+      "answer": 0,
+      "explanation": "TACACS+ uses TCP, encrypts the entire session, and is designed for device administration, including command authorization and accounting."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "An attacker broke into a firewall and deleted its local logs, but investigators can still see what happened. Which server made this possible?",
+      "choices": [
+        "A syslog server that had already collected copies of the logs",
+        "A DHCP server",
+        "A proxy server",
+        "A database server"
+      ],
+      "answer": 0,
+      "explanation": "A syslog server stores logs from many devices centrally, so deleting the logs on one device doesn't erase the copy."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A water treatment plant's control system runs old software that the vendor no longer updates. What is the best way to protect it?",
+      "choices": [
+        "Isolate it on a separate network with tightly controlled access",
+        "Connect it directly to the internet so it can get updates",
+        "Put it on the guest Wi-Fi",
+        "Replace its DNS server"
+      ],
+      "answer": 0,
+      "explanation": "SCADA and legacy systems often can't be patched, so they're protected by isolating them, sometimes air-gapped from the internet."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A company wants employees' web traffic filtered to block certain websites, with popular content cached to save internet bandwidth. Which appliance does this?",
+      "choices": [
+        "Proxy server",
+        "Load balancer",
+        "Spam gateway",
+        "Syslog server"
+      ],
+      "answer": 0,
+      "explanation": "A proxy server makes web requests on users' behalf, so it can filter sites and cache content."
     }
   ]
 }

@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A user opens a secure banking website. Which port is their browser most likely connecting to?",
-      "choices": ["80", "443", "22", "3389"],
+      "choices": [
+        "80",
+        "443",
+        "22",
+        "3389"
+      ],
       "answer": 1,
       "explanation": "HTTPS (secure web traffic) uses TCP port 443. Port 80 is plain, unencrypted HTTP."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A user wants their email to stay in sync between their phone and laptop, with messages kept on the server. Which protocol should be configured?",
-      "choices": ["POP3", "SMTP", "IMAP", "SNMP"],
+      "choices": [
+        "POP3",
+        "SMTP",
+        "IMAP",
+        "SNMP"
+      ],
       "answer": 2,
       "explanation": "IMAP (port 143) keeps mail on the server so every device sees the same inbox. POP3 usually downloads mail to one device, and SMTP is for sending."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "Which transport protocol is best for a live video call, where speed matters more than resending lost data?",
-      "choices": ["TCP", "UDP", "SMTP", "FTP"],
+      "choices": [
+        "TCP",
+        "UDP",
+        "SMTP",
+        "FTP"
+      ],
       "answer": 1,
       "explanation": "UDP is connectionless and doesn't resend lost packets, so it has less delay. A late video frame is useless anyway, so speed wins."
     },
@@ -29,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A technician needs to manage a remote Linux server from the command line over an encrypted connection. Which port is used?",
-      "choices": ["21", "22", "23", "25"],
+      "choices": [
+        "21",
+        "22",
+        "23",
+        "25"
+      ],
       "answer": 1,
       "explanation": "SSH uses TCP port 22 and encrypts the session. Telnet (23) does the same job but sends everything, including passwords, in plain text."
     },
@@ -37,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A help desk technician wants to see and control a user's Windows desktop remotely using Remote Desktop. Which port must be open?",
-      "choices": ["3389", "445", "389", "143"],
+      "choices": [
+        "3389",
+        "445",
+        "389",
+        "143"
+      ],
       "answer": 0,
       "explanation": "Remote Desktop Protocol (RDP) uses TCP port 3389. Port 445 is SMB file sharing and 389 is LDAP."
     },
@@ -45,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "What is the correct order of the TCP three-way handshake?",
-      "choices": ["SYN, SYN-ACK, ACK", "ACK, SYN, SYN-ACK", "SYN, ACK, FIN", "SYN-ACK, SYN, ACK"],
+      "choices": [
+        "SYN, SYN-ACK, ACK",
+        "ACK, SYN, SYN-ACK",
+        "SYN, ACK, FIN",
+        "SYN-ACK, SYN, ACK"
+      ],
       "answer": 0,
       "explanation": "The client sends SYN, the server answers SYN-ACK, and the client confirms with ACK. Then data can flow."
     },
@@ -53,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "Computers on a network are getting their IP addresses automatically. Which protocol and ports make this happen?",
-      "choices": ["DHCP on UDP 67/68", "DHCP on TCP 67/68", "DNS on UDP 53", "LDAP on TCP 389"],
+      "choices": [
+        "DHCP on UDP 67/68",
+        "DHCP on TCP 67/68",
+        "DNS on UDP 53",
+        "LDAP on TCP 389"
+      ],
       "answer": 0,
       "explanation": "DHCP hands out IP addresses using UDP port 67 (server) and 68 (client). DNS (53) turns names into addresses but doesn't assign them."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user's browser shows a 'Not secure' warning when they visit a company's login page. The page is being sent unencrypted. Which port and protocol is the page using?",
+      "choices": [
+        "80, HTTP",
+        "443, HTTPS",
+        "22, SSH",
+        "445, SMB"
+      ],
+      "answer": 0,
+      "explanation": "HTTP on port 80 is unencrypted, so browsers mark it 'Not secure.' Login pages should use HTTPS on port 443."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A company still uses Telnet to manage its network switches. Why should a technician recommend replacing it with SSH?",
+      "choices": [
+        "Telnet sends everything, including passwords, unencrypted",
+        "Telnet only works over UDP",
+        "Telnet can't run a command line",
+        "SSH is required for email"
+      ],
+      "answer": 0,
+      "explanation": "Telnet (port 23) has no encryption, so anyone capturing traffic can read the password. SSH (port 22) encrypts the session."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A user's email app can receive messages, but every message they try to send stays stuck in the Outbox. Which protocol is most likely failing?",
+      "choices": [
+        "SMTP",
+        "IMAP",
+        "POP3",
+        "DHCP"
+      ],
+      "answer": 0,
+      "explanation": "SMTP (port 25) sends email. IMAP and POP3 only receive, and they're working because new mail arrives."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Why does a large file download use TCP instead of UDP?",
+      "choices": [
+        "TCP confirms delivery and resends lost packets, so the file arrives complete",
+        "TCP has less overhead than UDP",
+        "UDP can't send data larger than one packet",
+        "TCP doesn't need a connection"
+      ],
+      "answer": 0,
+      "explanation": "One missing packet would corrupt a file. TCP's acknowledgments, resending, and ordering make sure everything arrives correctly."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A network still has some very old Windows computers that share files using NetBIOS. Which ports does this older method use?",
+      "choices": [
+        "137-139",
+        "445",
+        "3389",
+        "20-21"
+      ],
+      "answer": 0,
+      "explanation": "NetBIOS/NetBT uses ports 137-139. Modern Windows file sharing uses SMB directly on port 445."
     }
   ]
 }

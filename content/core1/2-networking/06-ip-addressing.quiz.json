@@ -18,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "Which of these is a private IPv4 address?",
-      "choices": ["8.8.8.8", "172.20.5.4", "172.40.5.4", "203.0.113.7"],
+      "choices": [
+        "8.8.8.8",
+        "172.20.5.4",
+        "172.40.5.4",
+        "203.0.113.7"
+      ],
       "answer": 1,
       "explanation": "172.16.0.0 through 172.31.255.255 is a private range, so 172.20.5.4 is private. 172.40.5.4 falls outside that range."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A computer can reach other computers on its own network but can't reach any website, even by IP address. Which setting is most likely wrong?",
-      "choices": ["Subnet mask", "Default gateway", "DNS server", "MAC address"],
+      "choices": [
+        "Subnet mask",
+        "Default gateway",
+        "DNS server",
+        "MAC address"
+      ],
       "answer": 1,
       "explanation": "The default gateway is the router that leads off the local network. If it's wrong, local traffic still works but nothing outside the network does."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "Which is the correctly shortened form of 2001:0db8:0000:0000:0000:0000:0000:0005?",
-      "choices": ["2001:db8::5", "2001:db8:5", "2001::db8::5", "21:db8::5"],
+      "choices": [
+        "2001:db8::5",
+        "2001:db8:5",
+        "2001::db8::5",
+        "21:db8::5"
+      ],
       "answer": 0,
       "explanation": "Drop the leading zeros (0db8 becomes db8) and replace the one run of all-zero groups with ::. The :: can only be used once per address."
     },
@@ -42,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "How many bits long is an IPv6 address?",
-      "choices": ["32", "48", "64", "128"],
+      "choices": [
+        "32",
+        "48",
+        "64",
+        "128"
+      ],
       "answer": 3,
       "explanation": "IPv6 addresses are 128 bits. IPv4 addresses are 32 bits, and MAC addresses are 48 bits."
     },
@@ -50,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "Which kind of device should usually have a static IP address?",
-      "choices": ["A visitor's phone", "An employee's laptop", "A network printer", "A tablet on guest Wi-Fi"],
+      "choices": [
+        "A visitor's phone",
+        "An employee's laptop",
+        "A network printer",
+        "A tablet on guest Wi-Fi"
+      ],
       "answer": 2,
       "explanation": "Printers and servers need an address that never changes so other devices can always find them. Laptops and phones normally use DHCP."
     },
@@ -58,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "A technician wants to test the computer's own network software without using the network. Which address should they ping?",
-      "choices": ["127.0.0.1", "169.254.0.1", "192.168.1.1", "255.255.255.0"],
+      "choices": [
+        "127.0.0.1",
+        "169.254.0.1",
+        "192.168.1.1",
+        "255.255.255.0"
+      ],
       "answer": 0,
       "explanation": "127.0.0.1 is the IPv4 loopback address, which always means this computer. The IPv6 equivalent is ::1."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Which of these IPv4 addresses is public?",
+      "choices": [
+        "172.32.10.5",
+        "172.20.10.5",
+        "10.200.1.1",
+        "192.168.50.7"
+      ],
+      "answer": 0,
+      "explanation": "The 172 private range is only 172.16.0.0 to 172.31.255.255. 172.32.10.5 falls outside it, so it's public. The others are private."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A PC has the address 192.168.1.40 with subnet mask 255.255.255.0. Which destination will it send directly on the local network, without using the default gateway?",
+      "choices": [
+        "192.168.1.200",
+        "192.168.2.40",
+        "10.0.0.40",
+        "8.8.8.8"
+      ],
+      "answer": 0,
+      "explanation": "With a /24 mask, the first three octets are the network. Only 192.168.1.200 shares 192.168.1, so it's local. The others are sent to the gateway."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "How does a home router let a dozen devices with private addresses share one public IP address on the internet?",
+      "choices": [
+        "NAT (network address translation)",
+        "APIPA",
+        "DNS caching",
+        "A PoE injector"
+      ],
+      "answer": 0,
+      "explanation": "NAT replaces each device's private source address with the router's public address and tracks the connections so replies reach the right device."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A technician sees an IPv6 address starting with fe80:: on a laptop that is working normally. What does this address mean?",
+      "choices": [
+        "It's an automatically created link-local address used only on the local network",
+        "The laptop failed to reach a DHCP server",
+        "It's the laptop's public internet address",
+        "It's the loopback address"
+      ],
+      "answer": 0,
+      "explanation": "Every IPv6 device automatically creates an fe80:: link-local address. It's normal and works only on the local segment."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A user can browse websites by IP address but not by name, and their IP address, subnet mask, and default gateway are correct. Which setting should be checked?",
+      "choices": [
+        "The DNS server address",
+        "The subnet mask",
+        "The MAC address",
+        "The loopback address"
+      ],
+      "answer": 0,
+      "explanation": "If connections work by IP address but names don't resolve, the DNS server setting is wrong or the DNS server isn't responding."
     }
   ]
 }

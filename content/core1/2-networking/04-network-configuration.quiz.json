@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "Which DNS record type maps a name to an IPv6 address?",
-      "choices": ["A", "AAAA", "CNAME", "MX"],
+      "choices": [
+        "A",
+        "AAAA",
+        "CNAME",
+        "MX"
+      ],
       "answer": 1,
       "explanation": "AAAA records hold IPv6 addresses. A records hold IPv4 addresses."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A company moves its email to a new provider. Which DNS record must be updated so incoming email goes to the new mail servers?",
-      "choices": ["A", "CNAME", "MX", "AAAA"],
+      "choices": [
+        "A",
+        "CNAME",
+        "MX",
+        "AAAA"
+      ],
       "answer": 2,
       "explanation": "The MX (mail exchanger) record tells other mail servers where to deliver email for the domain."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "Which email security record lists the mail servers that are allowed to send email for a domain?",
-      "choices": ["DKIM", "SPF", "DMARC", "CNAME"],
+      "choices": [
+        "DKIM",
+        "SPF",
+        "DMARC",
+        "CNAME"
+      ],
       "answer": 1,
       "explanation": "SPF lists the authorized sending servers. DKIM adds a digital signature, and DMARC tells receivers what to do when checks fail."
     },
@@ -29,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A network printer must always get the same IP address from DHCP. What should be configured?",
-      "choices": ["A DHCP exclusion", "A DHCP reservation", "A shorter lease", "A larger scope"],
+      "choices": [
+        "A DHCP exclusion",
+        "A DHCP reservation",
+        "A shorter lease",
+        "A larger scope"
+      ],
       "answer": 1,
       "explanation": "A reservation ties a specific IP address to the printer's MAC address, so DHCP always gives it the same address."
     },
@@ -37,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "Two servers use static IP addresses that fall inside the DHCP scope. How do you stop DHCP from handing those addresses to other devices?",
-      "choices": ["Create an exclusion", "Create a reservation", "Shorten the lease time", "Add an MX record"],
+      "choices": [
+        "Create an exclusion",
+        "Create a reservation",
+        "Shorten the lease time",
+        "Add an MX record"
+      ],
       "answer": 0,
       "explanation": "An exclusion tells DHCP never to hand out those addresses, which prevents IP conflicts with the static servers."
     },
@@ -58,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "A remote employee needs secure access to files on the office network from home. What should be set up?",
-      "choices": ["A VLAN", "A client-to-site VPN", "A CNAME record", "A load balancer"],
+      "choices": [
+        "A VLAN",
+        "A client-to-site VPN",
+        "A CNAME record",
+        "A load balancer"
+      ],
       "answer": 1,
       "explanation": "A client-to-site (remote access) VPN creates an encrypted tunnel from the employee's computer to the office network. VLANs only divide networks within a site."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Customers report that emails appearing to come from a company's domain are phishing scams. The company wants receiving mail servers to reject messages that fail its SPF and DKIM checks. What should it publish?",
+      "choices": [
+        "A DMARC record with a reject policy",
+        "A new AAAA record",
+        "A CNAME record for the mail server",
+        "A DHCP reservation for the mail server"
+      ],
+      "answer": 0,
+      "explanation": "DMARC tells receiving servers what to do when SPF or DKIM fails (none, quarantine, or reject) and where to send reports."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A company has www.example.com, shop.example.com, and help.example.com all pointing to the same web server's name. Which record type makes each name an alias of example.com?",
+      "choices": [
+        "CNAME",
+        "MX",
+        "TXT",
+        "AAAA"
+      ],
+      "answer": 0,
+      "explanation": "A CNAME record makes one name an alias for another, so changing the main name's A record updates all the aliases."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "On a busy guest Wi-Fi network, new visitors can't get IP addresses, but devices that connected earlier work fine. What is the most likely cause?",
+      "choices": [
+        "The DHCP scope has run out of addresses because leases are too long",
+        "The DNS server has the wrong MX record",
+        "The VPN is using split tunneling",
+        "The access point is on channel 6"
+      ],
+      "answer": 0,
+      "explanation": "When every address in the scope is leased, new clients can't get one. Shorter leases return unused addresses to the pool faster, or the scope can be enlarged."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A company adds a second subnet in another part of the building. Devices there get 169.254.x.x addresses, even though the DHCP server has a scope for that subnet. What is most likely missing?",
+      "choices": [
+        "A DHCP relay (IP helper) to forward DHCP broadcasts across the router",
+        "An MX record for the new subnet",
+        "A site-to-site VPN",
+        "A DMARC policy"
+      ],
+      "answer": 0,
+      "explanation": "DHCP Discover messages are broadcasts, which routers don't forward. A DHCP relay passes them to the server on the other subnet."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A remote worker wants only traffic for the company's network to go through the VPN, while normal web browsing goes directly to the internet. Which VPN setting is this?",
+      "choices": [
+        "Split tunnel",
+        "Full tunnel",
+        "Site-to-site",
+        "VLAN trunking"
+      ],
+      "answer": 0,
+      "explanation": "A split tunnel sends only company traffic through the VPN. A full tunnel sends all traffic through it."
     }
   ]
 }

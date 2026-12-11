@@ -34,7 +34,9 @@ test('lists finished quizzes with their scores', async () => {
 
   const link = await screen.findByRole('link', { name: /TCP, UDP, and Common Ports quiz/ })
   expect(link).toHaveAttribute('href', '/history/1')
-  expect(link).toHaveTextContent('86% passed')
+  // One wrong answer, so the score depends on how many questions the quiz has (e.g. 11 of 12 = 92%)
+  const percent = Math.round(((refs.length - 1) / refs.length) * 100)
+  expect(link).toHaveTextContent(`${percent}% passed`)
 })
 
 test('a saved quiz shows each question, the answers, and explanations', async () => {

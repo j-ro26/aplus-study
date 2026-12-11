@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "Which device learns the MAC addresses of connected devices and forwards traffic only to the port where the destination is?",
-      "choices": ["Hub", "Switch", "Router", "Patch panel"],
+      "choices": [
+        "Hub",
+        "Switch",
+        "Router",
+        "Patch panel"
+      ],
       "answer": 1,
       "explanation": "A switch builds a table of MAC addresses and sends each frame only where it needs to go. A hub repeats everything to every port."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "Which device moves traffic between different networks, such as an office LAN and the internet, using IP addresses?",
-      "choices": ["Switch", "Access point", "Router", "Hub"],
+      "choices": [
+        "Switch",
+        "Access point",
+        "Router",
+        "Hub"
+      ],
       "answer": 2,
       "explanation": "Routers connect separate networks and decide where traffic goes using IP addresses. Switches work within a single network."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A small business wants to put its guest Wi-Fi traffic on a separate VLAN from its staff computers. What kind of switch is needed?",
-      "choices": ["Unmanaged switch", "Managed switch", "Hub", "Cable modem"],
+      "choices": [
+        "Unmanaged switch",
+        "Managed switch",
+        "Hub",
+        "Cable modem"
+      ],
       "answer": 1,
       "explanation": "VLANs have to be configured, and only a managed switch has settings. Unmanaged switches are plug-and-play with no configuration."
     },
@@ -29,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "What is the maximum power per port provided by PoE+ (802.3at)?",
-      "choices": ["15.4 W", "30 W", "60 W", "90 W"],
+      "choices": [
+        "15.4 W",
+        "30 W",
+        "60 W",
+        "90 W"
+      ],
       "answer": 1,
       "explanation": "PoE+ (802.3at) provides up to 30 W. Original PoE (802.3af) provides 15.4 W, and PoE++ (802.3bt) provides 60 W or 90 W."
     },
@@ -37,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A home has fiber-optic internet service. Which device converts the light signal on the fiber into Ethernet?",
-      "choices": ["DSL modem", "Cable modem", "ONT", "Patch panel"],
+      "choices": [
+        "DSL modem",
+        "Cable modem",
+        "ONT",
+        "Patch panel"
+      ],
       "answer": 2,
       "explanation": "An ONT (optical network terminal) is where the fiber line ends. DSL modems use phone lines and cable modems use coaxial cable."
     },
@@ -45,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A technician needs to power one new security camera over its Ethernet cable, but the switch doesn't support PoE. What's the simplest fix?",
-      "choices": ["Replace the cable with a crossover cable", "Install a PoE injector", "Add a patch panel", "Use a hub instead"],
+      "choices": [
+        "Replace the cable with a crossover cable",
+        "Install a PoE injector",
+        "Add a patch panel",
+        "Use a hub instead"
+      ],
       "answer": 1,
       "explanation": "A PoE injector sits between the switch and the device and adds power to a single cable, so you don't need to replace the whole switch."
     },
@@ -53,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "Which of these is a MAC address?",
-      "choices": ["192.168.1.25", "00:1A:2B:3C:4D:5E", "fe80::1", "255.255.255.0"],
+      "choices": [
+        "192.168.1.25",
+        "00:1A:2B:3C:4D:5E",
+        "fe80::1",
+        "255.255.255.0"
+      ],
       "answer": 1,
       "explanation": "A MAC address is 48 bits written as six pairs of hexadecimal digits. 192.168.1.25 is an IPv4 address, fe80::1 is an IPv6 address, and 255.255.255.0 is a subnet mask."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A PoE switch supports 30 W per port, but after connecting its 20th access point, new devices won't power on even though ports are free. What is the most likely cause?",
+      "choices": [
+        "The switch has used up its total PoE power budget",
+        "The access points need a DHCP reservation",
+        "The switch is unmanaged",
+        "The patch panel is full"
+      ],
+      "answer": 0,
+      "explanation": "PoE switches have a total power budget shared by all ports. Once it's used up, additional devices can't be powered even if ports are free."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A home user's internet is down. The modem's 'online' light is off, while the router and Wi-Fi seem fine. What does this most likely mean?",
+      "choices": [
+        "The problem is with the ISP's line or service, not the home network",
+        "The user's laptop NIC has failed",
+        "The router needs new VLANs",
+        "The DHCP lease on the laptop expired"
+      ],
+      "answer": 0,
+      "explanation": "If the modem can't get online, the issue is between the modem and the ISP. Restart the modem, and if it doesn't come online, contact the ISP."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A company wants each employee's computer protected by its own firewall, even from other devices inside the office network. What should be used?",
+      "choices": [
+        "A host-based firewall such as Windows Defender Firewall",
+        "A PoE injector",
+        "An unmanaged switch",
+        "A patch panel"
+      ],
+      "answer": 0,
+      "explanation": "Host-based firewalls run on each computer and protect it individually, in addition to the network firewall at the edge."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "An admin set up a DHCP reservation for a user's phone by its MAC address, but the phone keeps getting a different IP address on the office Wi-Fi. What is the likely reason?",
+      "choices": [
+        "The phone is using a random (private) MAC address for that Wi-Fi network",
+        "MAC addresses change every time DHCP renews",
+        "DHCP reservations only work for printers",
+        "The phone is connected to a hub"
+      ],
+      "answer": 0,
+      "explanation": "Many phones use a private, randomized MAC per network. The reservation matches the real MAC, so it doesn't apply unless private addressing is turned off for that network."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "In a wiring closet, an office needs to move from switch port 5 to switch port 12. Using a patch panel, what does the technician do?",
+      "choices": [
+        "Move the short patch cable from the patch panel port to the new switch port",
+        "Re-run the cable through the walls",
+        "Replace the access point",
+        "Change the office's MAC address"
+      ],
+      "answer": 0,
+      "explanation": "The building's cables stay punched down on the back of the patch panel. Changes are made by moving short patch cables on the front."
     }
   ]
 }
