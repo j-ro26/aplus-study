@@ -1,0 +1,68 @@
+{
+  "lessonId": "core2-2-03",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A technician is setting up a new wireless router, and all the office's devices support the newest standard. Which security setting should be chosen?",
+      "choices": ["WPA3", "WPA2 with TKIP", "WEP", "Open with no password"],
+      "answer": 0,
+      "explanation": "WPA3 is the newest and most secure Wi-Fi security protocol. TKIP and WEP are old and weak."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A router offers WPA2 with either TKIP or AES encryption. Which should be selected, and why?",
+      "choices": [
+        "AES, because TKIP is old and weak",
+        "TKIP, because it's newer",
+        "TKIP, because it's faster",
+        "Either; they're equally secure"
+      ],
+      "answer": 0,
+      "explanation": "AES is strong, modern encryption. TKIP came from the original WPA and is deprecated."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A company of 300 employees wants each person to connect to Wi-Fi with their own username and password, so a departing employee can be cut off without changing a shared password. What should be used?",
+      "choices": [
+        "WPA2/WPA3 Enterprise with a RADIUS server",
+        "WPA2 Personal with a long password",
+        "TKIP encryption",
+        "Disabling SSID broadcast"
+      ],
+      "answer": 0,
+      "explanation": "Enterprise mode uses 802.1X so each user signs in with their own account, checked by a RADIUS server."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Network administrators sign in to routers and switches, and the company wants the entire sign-in conversation encrypted. Which authentication protocol fits best?",
+      "choices": ["TACACS+", "RADIUS", "TKIP", "WPA2 Personal"],
+      "answer": 0,
+      "explanation": "TACACS+ is designed for device administration, uses TCP, and encrypts the whole message. RADIUS encrypts only the password."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which protocol does Active Directory use to sign users in and give them tickets for accessing network services?",
+      "choices": ["Kerberos", "TACACS+", "TKIP", "SAE"],
+      "answer": 0,
+      "explanation": "Kerberos issues tickets after sign-in, so users can reach services without sending their password again."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What makes WPA3 Personal stronger than WPA2 Personal against attackers trying to guess the Wi-Fi password?",
+      "choices": [
+        "It uses SAE, which resists password-guessing attacks",
+        "It uses TKIP encryption",
+        "It doesn't need a password",
+        "It hides the network name"
+      ],
+      "answer": 0,
+      "explanation": "WPA3 Personal replaces the WPA2 pre-shared key handshake with SAE, which resists offline password-guessing."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "lessonId": "core2-2-08",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "An employee's company phone was stolen and can't be recovered. What should IT do to protect the company data on it?",
+      "choices": ["Perform a remote wipe", "Change the screen lock to a pattern", "Install a content filter", "Update the apps"],
+      "answer": 0,
+      "explanation": "A remote wipe erases the device's data so the thief can't access it. Remote backups let the data be restored to a replacement."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Employees use their personal phones for work email. The company wants to be able to erase work data without touching personal photos. What should be used?",
+      "choices": [
+        "MDM with a separate work profile that can be wiped on its own",
+        "A full remote wipe of the whole phone",
+        "A swipe screen lock",
+        "Disabling OS updates"
+      ],
+      "answer": 0,
+      "explanation": "For BYOD, MDM can keep work data in a separate managed profile or container and wipe only that part."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which screen lock gives a mobile device no real security?",
+      "choices": ["Swipe", "Six-digit PIN", "Fingerprint", "Facial recognition"],
+      "answer": 0,
+      "explanation": "A swipe lock opens for anyone. PINs and biometrics require something only the owner knows or is."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Before a phone can access company email, IT requires it to have a passcode, encryption, an up-to-date OS, and not be jailbroken. What is this an example of?",
+      "choices": ["Profile security requirements", "A locator application", "Content filtering", "A remote backup application"],
+      "answer": 0,
+      "explanation": "Profile security requirements set the conditions a device must meet before it's given company access."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A user left their tablet somewhere in their house and can't find it. Which feature helps most?",
+      "choices": ["A locator application that can play a sound", "A remote wipe", "Content filtering", "A configuration profile"],
+      "answer": 0,
+      "explanation": "Locator apps like Find My show the device's location and can play a sound to help find it nearby."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A company wants phones to erase themselves if someone enters the wrong passcode too many times. Which setting is this?",
+      "choices": [
+        "Failed login attempt restrictions",
+        "A pattern lock",
+        "Application updates",
+        "A locator application"
+      ],
+      "answer": 0,
+      "explanation": "Failed login attempt restrictions add delays or lock the device, and they can be set to wipe it after too many wrong attempts."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "IT needs to push the same Wi-Fi, email, and VPN settings to 200 company iPhones. What should it use?",
+      "choices": [
+        "Configuration profiles deployed through MDM",
+        "Typing the settings on each phone",
+        "A remote wipe",
+        "A swipe lock"
+      ],
+      "answer": 0,
+      "explanation": "Configuration profiles package settings, and MDM can install them on many devices at once."
+    }
+  ]
+}

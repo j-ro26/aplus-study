@@ -212,7 +212,7 @@ aplus-study/
 - Never commit `node_modules/`, `.venv/`, `dist/`, database files, or `.env` files (see `.gitignore`).
 
 ## Roadmap
-**Status (Dec 2026):** Phases 0–3 done and merged. Content: **all of Core 1 complete** (Domains 1–5, 28 lessons), each domain with a 20-question review. Core 2: Domain 1 Operating Systems done (11 lessons + review); Domains 2–4 empty. Quiz history with print/PDF done.
+**Status (Dec 2026):** Phases 0–3 done and merged. Content: **all of Core 1 complete** (Domains 1–5, 28 lessons), each domain with a 20-question review. Core 2: Domains 1 Operating Systems and 2 Security done (11 lessons + review each); Domains 3–4 empty. Quiz history with print/PDF done.
 - **Phase 0 — Setup:** scaffold `frontend/` (Vite + React + TS + Tailwind + Router + Vitest) and `backend/` (FastAPI + pytest).
   Frontend shows "Hello A+"; backend `/health` returns `{"status": "ok"}`.
 - **Phase 1 — Lessons (frontend):** load content, home page listing Core 1/Core 2 domains, lesson page rendering Markdown,

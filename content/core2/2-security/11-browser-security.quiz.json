@@ -1,0 +1,86 @@
+{
+  "lessonId": "core2-2-11",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A technician downloaded a browser installer and wants to confirm it wasn't tampered with. The vendor publishes a SHA-256 value. What should the technician do?",
+      "choices": [
+        "Calculate the file's hash and compare it with the vendor's",
+        "Run the installer in private-browsing mode",
+        "Clear the browser cache",
+        "Install an ad blocker"
+      ],
+      "answer": 0,
+      "explanation": "If the calculated hash matches the published one, the file is genuine and unchanged."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "When a user tries to sign in to their bank, the browser shows a warning that the site's certificate isn't valid. What should the user do?",
+      "choices": [
+        "Not continue, and report it, since it could be a fake site or an on-path attack",
+        "Click through the warning and sign in",
+        "Turn off the pop-up blocker",
+        "Enable private-browsing mode and continue"
+      ],
+      "answer": 0,
+      "explanation": "Certificate warnings can mean the site isn't who it claims, or the traffic is being intercepted. Don't enter credentials."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A company website was updated, but one user still sees the old version with broken images. Other users see it fine. What should be tried first?",
+      "choices": ["Clear the browser cache", "Disable secure DNS", "Install a new extension", "Turn off HTTPS"],
+      "answer": 0,
+      "explanation": "The cache stores copies of pages and images. Clearing it makes the browser download the current version."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user believes private-browsing mode hides their activity from their employer's network. What is true?",
+      "choices": [
+        "Private browsing only stops the browser saving history and cookies; the network can still see traffic",
+        "Private browsing makes the user completely anonymous",
+        "Private browsing encrypts all traffic like a VPN",
+        "Private browsing blocks all websites"
+      ],
+      "answer": 0,
+      "explanation": "Private mode doesn't keep history, cookies, or form data after closing, but employers and internet providers can still see traffic."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "After installing a 'free coupon' extension from a random website, a user's browser shows ads on every page. What is the best fix?",
+      "choices": [
+        "Remove the extension and install extensions only from the official store",
+        "Turn on sync",
+        "Disable the pop-up blocker",
+        "Clear the cache only"
+      ],
+      "answer": 0,
+      "explanation": "Extensions from untrusted sources often inject ads or steal data. Remove it, and use only trusted extensions."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A user wants to stop others on a public Wi-Fi network from seeing which website names their browser looks up. Which setting helps?",
+      "choices": ["Secure DNS (DNS over HTTPS)", "Pop-up blocker", "Browser sync", "Clearing the cache"],
+      "answer": 0,
+      "explanation": "Secure DNS encrypts DNS lookups, so others on the network can't see or tamper with them."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A user wants to download a popular browser. Where should they get it?",
+      "choices": [
+        "From the browser vendor's official website or the OS app store",
+        "From the first download site in a search result",
+        "From an email attachment",
+        "From a pop-up ad offering a faster browser"
+      ],
+      "answer": 0,
+      "explanation": "Official sources are trusted. Third-party sites and pop-ups may bundle adware or malware with the installer."
+    }
+  ]
+}

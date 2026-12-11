@@ -1,0 +1,81 @@
+{
+  "lessonId": "core2-2-10",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A technician is installing a new SOHO router. What is the first security step after connecting it?",
+      "choices": [
+        "Change the default administrator password",
+        "Enable UPnP",
+        "Disable the firewall",
+        "Turn on remote management"
+      ],
+      "answer": 0,
+      "explanation": "Default router passwords are published online. Changing it first stops anyone from logging in with the default."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A small business wants visitors to have internet access without being able to reach the company's computers and printers. What should be set up?",
+      "choices": [
+        "A separate, isolated guest network",
+        "Port forwarding for every visitor",
+        "Disabling SSID broadcast",
+        "A shared admin password"
+      ],
+      "answer": 0,
+      "explanation": "A guest network gives visitors internet access while keeping them isolated from the private network."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Malware on a home computer opened ports on the router without the owner's knowledge. Which router feature allowed this?",
+      "choices": ["UPnP", "Content filtering", "WPA3", "IP filtering"],
+      "answer": 0,
+      "explanation": "UPnP lets devices and software open router ports automatically. Disable it unless it's needed."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A small office hosts a web server that must be reachable from the internet. Where should it be placed to protect the rest of the network?",
+      "choices": ["In a screened subnet", "On the guest Wi-Fi", "Behind a hidden SSID", "On the same network as the office PCs"],
+      "answer": 0,
+      "explanation": "A screened subnet (formerly DMZ) holds internet-facing servers, keeping them separate from the private network."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "An owner hid their Wi-Fi network by disabling SSID broadcast and believes it's now secure. Why is this not enough?",
+      "choices": [
+        "Hidden network names can still be found with simple tools; strong encryption is what protects it",
+        "Hiding the SSID turns off encryption",
+        "Hidden networks can't be used by anyone",
+        "It makes the router's firmware out of date"
+      ],
+      "answer": 0,
+      "explanation": "Disabling SSID broadcast only hides the name from casual users. Use WPA3 or WPA2-AES with a strong password."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A security camera recorder inside the network must be reachable from the internet on one specific port. Which router setting does this?",
+      "choices": ["Port forwarding", "Content filtering", "Guest access", "Disabling SSID broadcast"],
+      "answer": 0,
+      "explanation": "Port forwarding sends incoming traffic on a specific port to one inside device. Forward only what's needed."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "The router sits on an open shelf in the lobby where visitors could press its reset button. What should be done?",
+      "choices": [
+        "Move it to a secure, locked location",
+        "Enable UPnP",
+        "Change the SSID",
+        "Turn on guest access"
+      ],
+      "answer": 0,
+      "explanation": "Physical placement matters: a reset button restores default settings and passwords, so keep the router in a secure place."
+    }
+  ]
+}
