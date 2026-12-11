@@ -50,6 +50,9 @@ The owner writes some of the code themselves so they actually learn it. **They h
 | Testing | **Vitest** (frontend), **pytest** (backend) | Automated tests. |
 | Linting | **Oxlint** (frontend), **Ruff** (backend) | Catches style problems and common bugs. |
 
+On Windows, Vite's file watcher can miss changes made by `git switch`; if the browser shows old code, touch the
+file or restart `npm run dev`.
+
 Requires Node.js LTS and Python 3.12+. On this machine use `py` to call Python (the `python` command is a Windows Store stub)
 until a virtual environment is activated.
 
@@ -166,7 +169,7 @@ aplus-study/
   ---
   ```
 - Quiz format: one quiz per lesson, next to it, named after the lesson file (`01-tcp-udp-ports.md` → `01-tcp-udp-ports.quiz.json`).
-  `answer` is the 0-based index of the correct choice. Aim for 5–8 scenario-style questions, each with an explanation.
+  `answer` is the 0-based index of the correct choice. Aim for 10–12 scenario-style questions, each with an explanation. Lessons include "How it works" explanations, "On the job" examples, and an "Exam tips and traps" section.
   `src/lib/content.test.ts` validates every lesson and quiz file — run `npm test` after editing content.
 - **New content files need both dev servers restarted.** Vite doesn't watch `content/` for new files (it's outside
   `frontend/`), and the backend caches quizzes at startup (`load_quiz_specs`). Edits to existing files show up; new

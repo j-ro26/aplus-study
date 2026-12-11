@@ -18,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A company wants every phone that accesses company email to have a passcode and encrypted storage. What should it use to enforce this?",
-      "choices": ["Mobile device management (MDM)", "A port replicator", "NFC", "A mobile hotspot"],
+      "choices": [
+        "Mobile device management (MDM)",
+        "A port replicator",
+        "NFC",
+        "A mobile hotspot"
+      ],
       "answer": 0,
       "explanation": "MDM pushes policies such as passcode and encryption requirements to devices and checks they're followed."
     },
@@ -52,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A company phone is stolen. Which MDM feature protects the company data on it?",
-      "choices": ["Remote wipe", "Tethering", "Calendar sync", "Location sharing with friends"],
+      "choices": [
+        "Remote wipe",
+        "Tethering",
+        "Calendar sync",
+        "Location sharing with friends"
+      ],
       "answer": 0,
       "explanation": "Remote wipe erases the device over the network, so a thief can't get to the company data."
     },
@@ -60,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "In which setup does the IT department have full control over a device's apps, settings, and updates?",
-      "choices": ["Corporate-owned", "BYOD", "Personal hotspot", "Guest Wi-Fi"],
+      "choices": [
+        "Corporate-owned",
+        "BYOD",
+        "Personal hotspot",
+        "Guest Wi-Fi"
+      ],
       "answer": 0,
       "explanation": "When the company owns the device, IT can manage all of it. With BYOD, IT manages only the work part of the employee's own device."
     },
@@ -76,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "Cloud storage services such as OneDrive, Google Drive, or iCloud sync files, so the latest version is on every device."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user's phone suddenly can't open company email, and a message says the device doesn't meet the organization's requirements. The user recently removed their screen lock. What is happening?",
+      "choices": [
+        "MDM marked the device non-compliant and blocked access until a screen lock is set",
+        "The phone's SIM card needs a PUK",
+        "The email server is down for everyone",
+        "The phone has reached its data cap"
+      ],
+      "answer": 0,
+      "explanation": "MDM checks devices against policy. Removing the required screen lock made the phone non-compliant, so company email is blocked until the user sets one again."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "IT wants every new company phone to join the office Wi-Fi, connect to the VPN, and have the work email account set up without the user typing any settings. What should they use?",
+      "choices": [
+        "MDM to push configuration settings to enrolled devices",
+        "Bluetooth pairing with each phone",
+        "A data cap on each phone's plan",
+        "POP3 email accounts"
+      ],
+      "answer": 0,
+      "explanation": "MDM can push Wi-Fi, VPN, email, and certificate settings to enrolled devices, so users don't have to configure them by hand."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A user reads work email on both their phone and laptop. Messages they read on the phone disappear from the laptop entirely. Which account setting is the most likely cause?",
+      "choices": [
+        "The phone's account is set up with POP3",
+        "The phone's account is set up with IMAP",
+        "Cloud storage is set to Wi-Fi only",
+        "Bluetooth is turned off"
+      ],
+      "answer": 0,
+      "explanation": "POP3 typically downloads mail to one device and can remove it from the server. IMAP or Exchange keep the mailbox in sync across devices."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Which statement best describes what IT can manage on an employee's personal phone enrolled as BYOD?",
+      "choices": [
+        "Only the work apps and data, kept separate from personal data",
+        "Every app, photo, and message on the device",
+        "Nothing; BYOD devices can't be managed",
+        "Only the phone's battery health"
+      ],
+      "answer": 0,
+      "explanation": "BYOD enrollment (such as an Android work profile or Apple User Enrollment) separates work data so IT manages only the work side."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A user wants to know which apps are using most of their cellular data so they can stay under their plan's cap. Where should they look?",
+      "choices": [
+        "The phone's data usage (cellular) settings",
+        "The MDM compliance report",
+        "The Bluetooth device list",
+        "The SIM card tray"
+      ],
+      "answer": 0,
+      "explanation": "Phones show cellular data use per app. From there the user can turn off cellular data for heavy apps or set them to Wi-Fi only."
     }
   ]
 }

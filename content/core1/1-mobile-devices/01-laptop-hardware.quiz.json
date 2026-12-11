@@ -44,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "On a Windows laptop, which command creates a report showing how the battery's current capacity compares to its original capacity?",
-      "choices": ["ipconfig /all", "powercfg /batteryreport", "chkdsk /f", "sfc /scannow"],
+      "choices": [
+        "ipconfig /all",
+        "powercfg /batteryreport",
+        "chkdsk /f",
+        "sfc /scannow"
+      ],
       "answer": 1,
       "explanation": "powercfg /batteryreport creates an HTML report that includes the battery's design capacity and its current full charge capacity."
     },
@@ -52,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A company wants employees to sign in to their laptops with a fingerprint instead of typing a password. Which feature is this?",
-      "choices": ["Biometrics", "Tethering", "Port replication", "A privacy shutter"],
+      "choices": [
+        "Biometrics",
+        "Tethering",
+        "Port replication",
+        "A privacy shutter"
+      ],
       "answer": 0,
       "explanation": "Biometrics uses a physical trait, such as a fingerprint or face, to authenticate the user."
     },
@@ -73,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "A user wants a physical way to be sure their laptop camera can't see them during meetings when it's not in use. What should the technician point them to?",
-      "choices": ["A webcam privacy shutter", "A port replicator", "A biometric reader", "An eSIM"],
+      "choices": [
+        "A webcam privacy shutter",
+        "A port replicator",
+        "A biometric reader",
+        "An eSIM"
+      ],
       "answer": 0,
       "explanation": "A privacy shutter physically covers the lens, so the camera can't capture anything even if software turns it on."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user says their laptop's trackpad no longer clicks and the laptop rocks slightly on a flat desk. What is the most likely cause, and what should be done?",
+      "choices": [
+        "A swollen battery; stop using and charging the laptop and replace the battery",
+        "A worn-out trackpad; replace the trackpad",
+        "A loose keyboard ribbon cable; reseat it",
+        "A driver problem; reinstall the trackpad driver"
+      ],
+      "answer": 0,
+      "explanation": "A swelling battery pushes up on the trackpad and bulges the case. It's a fire hazard, so stop using and charging it, and replace it."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A user wants to add more RAM to a thin laptop, but the service manual shows there are no memory slots. Why?",
+      "choices": [
+        "The RAM is soldered to the motherboard and can't be upgraded",
+        "Laptops never use RAM",
+        "The RAM is installed in the M.2 slot",
+        "The laptop uses desktop DIMMs hidden under the keyboard"
+      ],
+      "answer": 0,
+      "explanation": "Many thin laptops have soldered RAM. The amount bought with the laptop is all it will ever have."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A laptop's built-in keyboard types the wrong characters. What is a quick way to tell whether the keyboard itself is at fault?",
+      "choices": [
+        "Connect a USB keyboard and see if it types correctly",
+        "Replace the motherboard",
+        "Run powercfg /batteryreport",
+        "Remove the wireless card"
+      ],
+      "answer": 0,
+      "explanation": "If a USB keyboard works, the laptop is fine and the built-in keyboard or its ribbon cable is the problem."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A technician is replacing a laptop's slow 2.5-inch hard drive to make it start faster. Which replacement gives the biggest improvement?",
+      "choices": [
+        "A solid-state drive (SSD)",
+        "A larger hard drive at the same speed",
+        "A new wireless card",
+        "A new battery"
+      ],
+      "answer": 0,
+      "explanation": "SSDs have no moving parts and are far faster than hard drives, so startup and app loading improve dramatically."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A laptop's camera shows only a black image in every app, but Device Manager shows the camera working with no errors. What should be checked first?",
+      "choices": [
+        "Whether a physical privacy shutter is closed or a camera kill switch is off",
+        "Whether the battery is swollen",
+        "Whether the M.2 drive is NVMe",
+        "Whether the RAM is soldered"
+      ],
+      "answer": 0,
+      "explanation": "A black image with a working driver often means the lens is physically covered or the camera is switched off. Check the simple things before replacing parts."
     }
   ]
 }

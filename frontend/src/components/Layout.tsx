@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router'
+import { Link, Outlet, ScrollRestoration } from 'react-router'
 import { ProgressProvider } from '../lib/progress'
 import { useProgress } from '../lib/useProgress'
 
@@ -6,6 +6,8 @@ import { useProgress } from '../lib/useProgress'
 export default function Layout() {
   return (
     <ProgressProvider>
+      {/* Starts each new page at the top (and puts you back where you were when you press Back) */}
+      <ScrollRestoration />
       <div className="min-h-screen bg-slate-950 text-slate-50">
         {/* print:hidden — leave the site header off printed pages and PDFs */}
         <header className="border-b border-slate-800 bg-slate-900 print:hidden">

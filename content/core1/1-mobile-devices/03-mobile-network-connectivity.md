@@ -5,62 +5,123 @@ objective: "1.3"
 order: 3
 ---
 
-Phones and tablets switch between cellular, Wi-Fi, and Bluetooth all day. Users often call for help when one of them won't connect, so you need to know where these settings are and what they do.
+Phones and tablets switch between cellular, Wi-Fi, and Bluetooth all day, mostly without the user noticing — until something stops working. "My phone has no internet," "my headset won't connect," and "the map can't find me" are some of the most common help desk calls. This lesson explains how each connection works, where its settings are, and how to fix it when it fails.
 
 ## Cellular data
 
-**Cellular** networks connect phones through the mobile carrier's towers.
+### How it works
 
-| Generation | Notes |
+A **cellular** network is a grid of carrier **towers**, each covering an area called a **cell**. Your phone talks to the nearest tower and is **handed off** to the next tower as you move, without dropping the call or download. The carrier connects those towers to the internet.
+
+Each new **generation** ("G") brought faster speeds and new uses:
+
+| Generation | What to know |
 |---|---|
-| **3G** | Old and slow. In the US, carriers **shut down their 3G networks by the end of 2022**, so 3G-only devices no longer work there. |
-| **4G (LTE)** | The widespread standard for years — fast enough for video and most apps. |
-| **5G** | The newest: much faster speeds and lower latency, where coverage is available. |
+| **3G** | Old and slow. In the US, carriers **shut down their 3G networks by the end of 2022**. 3G-only phones (and devices like old alarm systems or car modems) no longer connect there. |
+| **4G (LTE)** | The widespread standard for years — fast enough for video and most apps. Still the backup when 5G isn't available. |
+| **5G** | The newest generation: faster speeds and **lower latency** (less delay). Speed depends a lot on which kind of 5G signal the phone gets (see below). |
 
-**Enable/disable:** Cellular data can be turned off in settings (to save data or battery, or when roaming abroad). **Airplane mode** turns off **all** radios — cellular, Wi-Fi, and Bluetooth — although Wi-Fi and Bluetooth can usually be turned back on while airplane mode stays on.
+### Not all 5G is the same
 
-If a phone has no internet away from Wi-Fi, check that **cellular data is on**, **airplane mode is off**, and the app is allowed to use cellular data.
+5G uses different radio **frequency bands**, which trade speed for range:
+
+| Band | Range | Speed |
+|---|---|---|
+| **Low-band** | Very long — covers large rural areas and goes through walls well | Only a bit faster than 4G |
+| **Mid-band** (including **C-band**) | Medium — a balance | Much faster; the "sweet spot" most carriers rely on |
+| **mmWave** (millimeter wave, high-band) | **Very short** — about a city block — and blocked by walls, windows, even trees | **Fastest** |
+
+That's why a phone might show "5G" but feel no faster than 4G: it's probably on low-band 5G. mmWave mostly appears in dense places like stadiums and downtown areas.
+
+### Enabling and disabling cellular data
+
+- **Cellular (mobile) data** can be turned off in settings — to save data or battery, or to avoid charges when **roaming** (using another carrier's network, often abroad).
+- Phones can also **block cellular data for individual apps** (e.g. a video app that should only download on Wi-Fi).
+- **Airplane mode** turns off **all** radios: cellular, Wi-Fi, and Bluetooth. Wi-Fi and Bluetooth can usually be turned back on while airplane mode stays on (handy on flights with Wi-Fi).
+
+> **On the job:** A user's phone loads everything on the office Wi-Fi but nothing on the drive home. Airplane mode is off. Check in order: is **cellular data** turned on? Is the specific app allowed to use cellular data? Is the user over their plan's **data cap** (the carrier may have slowed or cut off data)? Does the status bar show signal bars and 4G/5G?
 
 ## Wi-Fi and hotspot
 
-- **Wi-Fi** is used whenever it's available — usually faster, and it doesn't use the cellular data plan.
-- A **hotspot** turns the phone into a Wi-Fi access point to share its cellular connection. Set a **strong password** on it.
+- Phones **prefer Wi-Fi** when a known network is available: it's often faster and doesn't use the cellular data plan.
+- Many phones support **Wi-Fi calling**, which sends calls over Wi-Fi in buildings with poor cell signal.
+- A **hotspot** turns the phone into a Wi-Fi access point that shares its cellular connection with other devices. Set a **strong password** (WPA2 or WPA3), and remember that it uses cellular data and drains the battery.
+- If a phone won't join a Wi-Fi network: check the password, **forget the network and rejoin**, turn Wi-Fi off and on, and make sure the network isn't a 5 GHz/6 GHz network an older phone doesn't support.
 
 ## SIM and eSIM
 
-A **SIM** (subscriber identity module) identifies the subscriber to the carrier, linking the phone to a phone number and plan.
+A **SIM** (subscriber identity module) holds the information that identifies the subscriber to the carrier: it links the phone to a **phone number and plan**.
 
-| Type | Notes |
+| Type | How it works |
 |---|---|
-| **SIM card** | A small **physical card** in a tray. Moving it to another phone moves the service. |
-| **eSIM** (embedded SIM) | A **chip built into the phone**. The carrier profile is **downloaded** (often by scanning a QR code), so there's no card to insert. Makes switching carriers or adding a second line easy. |
+| **SIM card** | A small **physical card** in a tray (opened with a pin tool). Moving the card to another unlocked phone moves the service with it. Modern phones use the tiny **nano-SIM** size. |
+| **eSIM** (embedded SIM) | A **chip built into the phone**. The carrier's profile is **downloaded**, often by scanning a **QR code** or through the carrier's app. A phone can store several eSIM profiles, which makes switching carriers or adding a second line (e.g. a work number) easy. Some newer phones, such as US iPhones since the iPhone 14, have **no physical SIM tray at all**. |
 
-"No SIM" or "SIM not provisioned" errors: reseat the SIM card, or contact the carrier to activate the line or reinstall the eSIM profile.
+### SIM problems
 
-## Bluetooth pairing
+| Symptom | What to try |
+|---|---|
+| **"No SIM" / "Invalid SIM"** | Restart; **reseat the SIM card** (check it's the right way up and the tray is fully closed); try the SIM in another phone to see whether the card or the phone is at fault |
+| **"SIM not provisioned"** | The carrier hasn't **activated** the line — contact the carrier |
+| **eSIM missing after a reset** | Erasing a phone can remove its eSIM; the carrier must **reissue or transfer** the profile |
+| **"SIM locked" / asks for a PUK** | A SIM can have its own **PIN**. After **three wrong PINs**, the SIM locks and needs a **PUK** (PIN unlock key) from the carrier. Too many wrong PUK attempts **permanently disables** the SIM, and the carrier must replace it. Never guess a PUK. |
 
-**Pairing** creates a trusted connection between two Bluetooth devices. The steps:
+**Carrier lock** is different: a phone sold by a carrier may be **locked** to that carrier's network until it's paid off. A SIM from another carrier won't work until the original carrier **unlocks** the phone.
+
+## Bluetooth
+
+### Pairing step by step
+
+**Pairing** creates a trusted connection between two Bluetooth devices. After it, they reconnect automatically.
 
 1. **Enable Bluetooth** on the phone or computer.
-2. **Enable pairing** on the accessory — put it in **pairing mode** (often by holding a button until a light flashes) so it can be discovered.
+2. **Enable pairing** on the accessory: put it in **pairing mode** (often by holding a button until a light flashes) so it can be discovered.
 3. **Find the device for pairing** in the phone's Bluetooth list and select it.
-4. **Enter the PIN code** if asked — or confirm that the code matches on both screens. Simple devices without a screen often use a default PIN such as 0000 or 1234 (check the device's manual).
-5. **Test connectivity** — play audio, type a few keys, or make a test call.
+4. **Enter or confirm the PIN code.** Devices with screens (phones, cars, computers) usually show **the same 6-digit number on both screens** — confirm only if they match, which proves you're pairing with the right device. Simple accessories without a screen may use a default PIN such as **0000** or **1234** (check the manual).
+5. **Test connectivity**: play audio, type a few keys, or make a test call.
 
-Bluetooth not connecting? Check that it's turned on and in range, the accessory is charged and in pairing mode, and it isn't already connected to a different phone. If that fails, **remove (forget) the device and pair it again**.
+### When Bluetooth won't connect
+
+1. Is Bluetooth **on**, and is the accessory **charged** and **in range** (about 10 m, less through walls)?
+2. Is the accessory still **connected to another device** (e.g. the user's laptop)? Disconnect it there.
+3. Is the accessory in **pairing mode** (for a new pairing)?
+4. **Forget (remove) the device** on the phone, then pair again from scratch. This fixes most stubborn problems.
+5. Restart the phone; check for OS and accessory **firmware updates**.
 
 ## Location services
 
+Phones work out where they are in several ways and combine them:
+
 | Method | How it works | Accuracy |
 |---|---|---|
-| **GPS** (global positioning system) | Receives signals from **satellites**. Works anywhere with a view of the sky — even with no cell service — but poorly indoors. Uses more battery. | **High** (within a few meters outdoors) |
-| **Cellular location services** | Estimates position from **nearby cell towers** | Lower — works indoors, less precise |
+| **GPS** (global positioning system) | Receives timing signals from **satellites** and calculates position. Works anywhere with a view of the sky — even with **no cell service** — but poorly **indoors**. | **High**: within a few meters outdoors |
+| **Cellular location services** | Estimates position from which **cell towers** are nearby and how strong their signals are | **Lower**: works indoors, but less precise |
+| **Wi-Fi positioning** | Compares nearby Wi-Fi networks to a database of known locations | Good in cities and indoors |
 
-Phones also use nearby Wi-Fi networks to help. Users control which **apps** may use location — a privacy setting worth checking. Map apps that can't find the user's location usually need **location services turned on** or **permission** granted to the app.
+Phones also use the cellular network to help GPS start faster (**assisted GPS**): it downloads satellite information over the data connection instead of waiting to receive it from the satellites.
+
+### Privacy and permissions
+
+Location is **sensitive personal data**. Users control:
+- Whether **location services** are on at all.
+- **Which apps** can use location, and **when** (always, only while using the app, or never).
+- Whether an app gets the **precise** location or only an **approximate** one.
+
+> **On the job:** A delivery driver's map app can't find their location, but other apps can. Location services are on, so check the **map app's location permission** — it was probably set to "Never" or "Approximate."
+
+## Exam tips and traps
+
+- **Airplane mode** turns off **all** radios. Turning off **cellular data** affects only the mobile data connection.
+- **GPS works without cell service** (it uses satellites). Cellular location needs towers. Indoors, GPS is weak.
+- **SIM = physical card. eSIM = built-in chip with a downloaded profile.** "Add a second line without a card" → eSIM.
+- **"No SIM"** → reseat the card. **"Not provisioned"** → call the carrier to activate. **PUK request** → get the PUK from the carrier; don't guess.
+- **Bluetooth pairing order:** enable Bluetooth → pairing mode → find device → PIN → test. Matching numbers on both screens → **confirm**.
+- **3G no longer works in the US.** A question about old 3G-only devices → they need replacing.
+- **"5G" that isn't fast** → probably low-band 5G. mmWave is fastest but has very short range.
 
 ## Key takeaways
-- 3G is shut down in the US; 4G LTE and 5G are current. Airplane mode turns off all radios.
-- No mobile data? Check cellular data, airplane mode, and per-app data permissions.
-- SIM = physical card; eSIM = built-in chip with a downloaded profile.
-- Bluetooth pairing: enable Bluetooth → put the accessory in pairing mode → find it → enter or confirm the PIN → test.
-- GPS uses satellites (precise, outdoors); cellular location uses towers (less precise, works indoors).
+- Phones hand off between cell towers. 3G is shut down in the US; 4G LTE and 5G are current. 5G bands trade range (low-band) for speed (mmWave).
+- No mobile data? Check cellular data, airplane mode, per-app data permissions, and data caps.
+- SIM cards move service between phones; eSIMs are downloaded profiles. Three wrong SIM PINs → PUK from the carrier.
+- Bluetooth pairing: enable → pairing mode → find → PIN/confirm → test. If stuck, forget the device and pair again.
+- GPS (satellites) is precise outdoors; cellular and Wi-Fi location work indoors. Apps need location permission.

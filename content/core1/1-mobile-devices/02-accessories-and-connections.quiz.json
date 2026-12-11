@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A traveling employee needs internet on their laptop, a tablet, and a second phone at the same time, using their phone's cellular data. What should they turn on?",
-      "choices": ["A mobile hotspot", "NFC", "Airplane mode", "A port replicator"],
+      "choices": [
+        "A mobile hotspot",
+        "NFC",
+        "Airplane mode",
+        "A port replicator"
+      ],
       "answer": 0,
       "explanation": "A hotspot turns the phone into a Wi-Fi access point, so several devices can share its cellular data connection at once."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "Which wireless technology works only when devices are a few centimeters apart, and is used for contactless payments?",
-      "choices": ["Bluetooth", "Wi-Fi", "NFC", "Cellular"],
+      "choices": [
+        "Bluetooth",
+        "Wi-Fi",
+        "NFC",
+        "Cellular"
+      ],
       "answer": 2,
       "explanation": "NFC (near-field communication) works at a few centimeters, which suits tap-to-pay and tap-to-pair."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "An office wants each laptop to connect to two monitors, a wired network, a keyboard, and a mouse with a single cable, and also charge. What should it buy?",
-      "choices": ["A docking station", "A Bluetooth headset", "A drawing pad", "An NFC reader"],
+      "choices": [
+        "A docking station",
+        "A Bluetooth headset",
+        "A drawing pad",
+        "An NFC reader"
+      ],
       "answer": 0,
       "explanation": "A docking station connects the laptop to monitors, network, and peripherals through one connection, and many also charge it."
     },
@@ -55,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A user with an older iPhone 12 needs a replacement charging cable. Which connector does that phone use?",
-      "choices": ["Lightning", "microUSB", "miniUSB", "DB9"],
+      "choices": [
+        "Lightning",
+        "microUSB",
+        "miniUSB",
+        "DB9"
+      ],
       "answer": 0,
       "explanation": "iPhones before the iPhone 15 use Apple's Lightning connector. iPhone 15 and newer use USB-C."
     },
@@ -63,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "A laptop has a small rubber pointing stick in the middle of its keyboard. What is it called?",
-      "choices": ["Track point", "Trackpad", "Drawing pad", "Digitizer"],
+      "choices": [
+        "Track point",
+        "Trackpad",
+        "Drawing pad",
+        "Digitizer"
+      ],
       "answer": 0,
       "explanation": "A track point is a pointing stick between the G, H, and B keys. A trackpad is the flat touch surface below the keyboard."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user connects a new monitor to their laptop's USB-C port with the short cable that came with their phone. The laptop charges, but the monitor shows 'No signal.' What is the most likely cause?",
+      "choices": [
+        "The cable or the laptop port doesn't support video over USB-C",
+        "The monitor needs a Bluetooth pairing code",
+        "NFC is turned off on the laptop",
+        "The laptop needs a microUSB adapter"
+      ],
+      "answer": 0,
+      "explanation": "USB-C is just a connector shape. Video needs a port that supports DisplayPort Alt Mode or Thunderbolt and a cable rated for it. Many phone cables only support charging and slow data."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A user's laptop needs about 100 W to charge, but their new USB-C dock supplies only 60 W. The battery slowly drains during heavy work while docked. What is the cause?",
+      "choices": [
+        "The dock doesn't supply enough power through USB Power Delivery for that laptop",
+        "The dock is a port replicator, so it can't charge",
+        "NFC is interfering with charging",
+        "The laptop needs a Lightning cable"
+      ],
+      "answer": 0,
+      "explanation": "A dock charges a laptop through USB Power Delivery. If it supplies less power than the laptop needs, the battery can drain under heavy load. Match the dock's wattage to the laptop."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "Why is NFC's very short range considered a security benefit for contactless payments?",
+      "choices": [
+        "Someone farther away can't easily read it, and payment only happens on a deliberate tap",
+        "It makes payments use less cellular data",
+        "It lets one card pay for many people at once",
+        "It removes the need for a phone battery"
+      ],
+      "answer": 0,
+      "explanation": "NFC works only within a few centimeters, so the user has to intentionally hold the device to the reader."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A company wants laptops of several different brands to share the same desk docks, connecting with one cable that also charges them. Which dock type fits best?",
+      "choices": [
+        "A USB-C/Thunderbolt docking station",
+        "A proprietary dock made for one laptop model",
+        "An NFC reader",
+        "A microUSB hub"
+      ],
+      "answer": 0,
+      "explanation": "Modern USB-C or Thunderbolt docks work across many brands if the laptops support video and USB Power Delivery through their port. Proprietary docks fit only specific models."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "An artist's drawing pad works as a mouse, but it ignores how hard they press with the pen. What should the technician check?",
+      "choices": [
+        "That the manufacturer's drawing pad driver is installed",
+        "That the laptop's battery is healthy",
+        "That NFC is enabled",
+        "That the hotspot password is set"
+      ],
+      "answer": 0,
+      "explanation": "Drawing pads usually need the maker's driver for features like pen pressure. Without it, they may only act like a basic pointing device."
     }
   ]
 }
