@@ -62,8 +62,10 @@ test('passing the review saves it and points to the next domain', async () => {
   expect(getFakeAttempts()).toEqual([{ quizId: review.id, percent: 100, passed: true }])
 })
 
-test('a domain without a review shows "not found" at /review', () => {
-  open('/core2/3-software-troubleshooting/review')
+// Every real domain has a review now, so this uses a domain that doesn't exist.
+// (The page shows "not found" both for unknown domains and for domains without a review.)
+test('an unknown domain shows "not found" at /review', () => {
+  open('/core2/9-not-a-domain/review')
 
   expect(screen.getByText(/not found/i)).toBeInTheDocument()
 })

@@ -1,0 +1,137 @@
+{
+  "id": "core2-3-review",
+  "title": "Software Troubleshooting Domain Review",
+  "fromLessons": 10,
+  "questions": [
+    {
+      "id": "q1",
+      "lessonId": "core2-3-01",
+      "type": "single",
+      "prompt": "A PC crashes with a stop error showing the code MEMORY_MANAGEMENT at random times, even when idle. No drivers or updates were recently installed. What should the technician test?",
+      "choices": ["The RAM, using a memory diagnostic", "The printer", "The browser extensions", "The Wi-Fi password"],
+      "answer": 0,
+      "explanation": "A memory-related stop code with random crashes and no recent changes points to failing RAM. Run Windows Memory Diagnostic or a similar test."
+    },
+    {
+      "id": "q2",
+      "lessonId": "core2-3-01",
+      "type": "single",
+      "prompt": "Users on domain computers suddenly can't sign in, with errors about authentication. One PC's clock is 20 minutes off from the domain controller. What should be fixed?",
+      "choices": [
+        "Sync the PC's time with the domain controller",
+        "Replace the keyboard",
+        "Disable the firewall",
+        "Increase the page file size"
+      ],
+      "answer": 0,
+      "explanation": "Kerberos sign-ins fail when clocks differ too much. Resync the time, for example with w32tm /resync."
+    },
+    {
+      "id": "q3",
+      "lessonId": "core2-3-01",
+      "type": "single",
+      "prompt": "Windows won't finish starting after an update, and Safe Mode doesn't help either. Which built-in option is designed to fix startup problems automatically?",
+      "choices": [
+        "Startup Repair in the Windows Recovery Environment",
+        "Disk Cleanup",
+        "Task Scheduler",
+        "Indexing Options"
+      ],
+      "answer": 0,
+      "explanation": "Startup Repair in the Windows Recovery Environment diagnoses and fixes common boot problems. System Restore or uninstalling the update are other options there."
+    },
+    {
+      "id": "q4",
+      "lessonId": "core2-3-02",
+      "type": "single",
+      "prompt": "A user's wireless earbuds won't connect to their new phone, though they still work with their old phone nearby. What is the most likely fix?",
+      "choices": [
+        "Disconnect the earbuds from the old phone and put them in pairing mode",
+        "Turn on rotation lock",
+        "Factory reset the new phone",
+        "Turn on NFC"
+      ],
+      "answer": 0,
+      "explanation": "Bluetooth devices often connect to only one phone at a time. Disconnecting from the old phone and entering pairing mode lets the new phone pair."
+    },
+    {
+      "id": "q5",
+      "lessonId": "core2-3-02",
+      "type": "single",
+      "prompt": "An older tablet can't install a new app; the store says it's incompatible. The tablet no longer receives OS updates. What is the most likely reason?",
+      "choices": [
+        "The app requires a newer OS version than the tablet supports",
+        "Rotation lock is enabled",
+        "The battery is fully charged",
+        "Bluetooth is turned off"
+      ],
+      "answer": 0,
+      "explanation": "Apps set a minimum OS version. A device that no longer gets OS updates can't install apps that need newer versions."
+    },
+    {
+      "id": "q6",
+      "lessonId": "core2-3-02",
+      "type": "single",
+      "prompt": "A phone has had Wi-Fi problems on every network since a recent settings change, and forgetting and rejoining networks didn't help. What is the next step before a factory reset?",
+      "choices": ["Reset network settings", "Turn on developer mode", "Install an app from an unofficial store", "Turn off the screen lock"],
+      "answer": 0,
+      "explanation": "Resetting network settings clears all Wi-Fi, Bluetooth, and cellular settings without erasing the user's data. It's less disruptive than a factory reset."
+    },
+    {
+      "id": "q7",
+      "lessonId": "core2-3-03",
+      "type": "single",
+      "prompt": "An employee wants to install a game that isn't in the official app store by downloading the installer file from a website. What is the main security concern?",
+      "choices": [
+        "Sideloaded apps skip the official store's security checks and may contain malware",
+        "The game will use too much screen brightness",
+        "It will turn on rotation lock",
+        "It will make the phone's NFC stop working"
+      ],
+      "answer": 0,
+      "explanation": "Apps from unofficial sources aren't reviewed by the store, and they're a common way malware spreads."
+    },
+    {
+      "id": "q8",
+      "lessonId": "core2-3-03",
+      "type": "single",
+      "prompt": "A user's friends report receiving strange messages and photos from the user's account that the user never sent. Apps on the phone also open by themselves. What do these symptoms suggest?",
+      "choices": [
+        "The phone is compromised and personal data may be leaking",
+        "The phone needs a brighter screen",
+        "The phone's rotation sensor is broken",
+        "The phone has too much free storage"
+      ],
+      "answer": 0,
+      "explanation": "Unexpected app behavior and leaked messages or data point to malware or account compromise. Remove suspicious apps, scan, and change passwords."
+    },
+    {
+      "id": "q9",
+      "lessonId": "core2-3-04",
+      "type": "single",
+      "prompt": "A PC can reach websites by IP address, but typing a bank's name opens a look-alike site. The browser has no unusual extensions. What should the technician check?",
+      "choices": [
+        "The hosts file and DNS settings",
+        "The screen resolution",
+        "The power plan",
+        "The printer queue"
+      ],
+      "answer": 0,
+      "explanation": "Malware can edit the hosts file or change DNS settings so a real name leads to a fake site."
+    },
+    {
+      "id": "q10",
+      "lessonId": "core2-3-04",
+      "type": "single",
+      "prompt": "A user's browser has become very slow and the laptop's fans run loudly whenever one particular website is open. What could be the cause?",
+      "choices": [
+        "A cryptomining script or malicious extension using the CPU",
+        "A failing CMOS battery",
+        "An incorrect time zone",
+        "A disabled guest account"
+      ],
+      "answer": 0,
+      "explanation": "Degraded browser performance with high CPU use can come from cryptomining scripts or malicious extensions."
+    }
+  ]
+}

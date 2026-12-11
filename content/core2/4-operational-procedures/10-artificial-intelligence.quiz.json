@@ -1,0 +1,68 @@
+{
+  "lessonId": "core2-4-10",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "An employee wants to paste a spreadsheet of customer names, addresses, and account numbers into a free public AI chatbot to summarize it. What is the main concern?",
+      "choices": [
+        "Confidential data could be stored by the provider or used to train its models",
+        "The AI will refuse to read spreadsheets",
+        "The summary will be too short",
+        "The chatbot will make the computer slower"
+      ],
+      "answer": 0,
+      "explanation": "Data entered into public AI tools leaves the company and may be stored or used for training. Customer PII shouldn't be entered."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "An AI assistant gives a technician a Windows command with a switch that doesn't actually exist. What is this called?",
+      "choices": ["A hallucination", "Bias", "A change freeze", "Plagiarism"],
+      "answer": 0,
+      "explanation": "A hallucination is when AI produces confident-sounding but made-up information. Always verify commands before running them."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "An AI tool used to screen job applications consistently ranks one group of applicants lower because of patterns in its training data. What limitation is this?",
+      "choices": ["Bias", "Hallucination", "Latency", "Encryption"],
+      "answer": 0,
+      "explanation": "AI can inherit biases from its training data and produce unfair results."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A company wants employees to use AI with internal documents while keeping the data under its control and out of model training. Which option fits best?",
+      "choices": [
+        "A private AI solution run by or contracted for the company",
+        "Any free public chatbot",
+        "Emailing documents to a personal account",
+        "Posting documents on a public forum"
+      ],
+      "answer": 0,
+      "explanation": "Private AI keeps data under the organization's security and can be set up so company data isn't used for training."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A student submits an essay written entirely by an AI tool as their own original work, against school rules. What concern does this raise?",
+      "choices": ["Plagiarism", "Hallucination", "Data retention", "Chain of custody"],
+      "answer": 0,
+      "explanation": "Presenting AI-generated work as your own, where rules forbid it, is a plagiarism concern. Follow policy and disclose AI use."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What is the best way for a technician to use an AI assistant's troubleshooting suggestions?",
+      "choices": [
+        "Treat them as a draft and verify them before acting",
+        "Run every suggested command immediately",
+        "Assume they are always correct",
+        "Never use AI under any circumstances"
+      ],
+      "answer": 0,
+      "explanation": "AI output can be inaccurate, so a person should verify it. AI is a helpful assistant, not a final authority."
+    }
+  ]
+}

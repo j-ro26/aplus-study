@@ -1,0 +1,104 @@
+{
+  "lessonId": "core2-4-07",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A technician is stuck in traffic and will be 30 minutes late for an on-site appointment. What should they do?",
+      "choices": [
+        "Contact the customer as soon as possible to let them know",
+        "Arrive late without saying anything",
+        "Skip the appointment",
+        "Text a coworker to go instead without telling the customer"
+      ],
+      "answer": 0,
+      "explanation": "Be on time, and if you'll be late, contact the customer as early as possible."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "An upset customer is explaining that their computer has crashed three times today. What should the technician do?",
+      "choices": [
+        "Listen without interrupting, then restate the problem to confirm understanding",
+        "Interrupt to explain that it's probably the customer's fault",
+        "Tell them crashes are normal and not important",
+        "Check their phone while they talk"
+      ],
+      "answer": 0,
+      "explanation": "Active listening and restating the issue show respect and make sure the technician understands the problem."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which question is an open-ended question that helps narrow down a problem?",
+      "choices": [
+        "What happens on the screen when you try to sign in?",
+        "Is the computer on?",
+        "Did you restart it?",
+        "Is it plugged in?"
+      ],
+      "answer": 0,
+      "explanation": "Open-ended questions invite detailed answers. The others can be answered with only yes or no."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "While fixing a customer's PC, a technician's personal phone rings with a call from a friend. What should they do?",
+      "choices": [
+        "Let it go to voicemail and continue helping the customer",
+        "Answer and chat briefly",
+        "Text the friend back right away",
+        "Post about the job on social media"
+      ],
+      "answer": 0,
+      "explanation": "Avoid personal calls, texting, and social media while working with a customer."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A technician tells a non-technical user, 'Your DHCP lease expired so you got an APIPA address.' What should they do instead?",
+      "choices": [
+        "Explain in plain language that the computer couldn't get a network address and needed to reconnect",
+        "Add more acronyms to sound knowledgeable",
+        "Tell the user to look it up",
+        "Say nothing at all"
+      ],
+      "answer": 0,
+      "explanation": "Avoid jargon and acronyms with non-technical users. Explain clearly at their level."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "While repairing a printer, a technician sees a printed document with employees' salaries in the output tray. What should they do?",
+      "choices": [
+        "Leave it alone and not read or share it",
+        "Read it to understand the problem",
+        "Take a photo of it",
+        "Tell the other employees what it says"
+      ],
+      "answer": 0,
+      "explanation": "Customers' confidential materials, including printouts, must be respected. Don't read, copy, or share them."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A repair is finished. A week later, the technician calls the customer to make sure everything is still working. What is this?",
+      "choices": ["Following up to verify satisfaction", "Escalation", "A change freeze", "Chain of custody"],
+      "answer": 0,
+      "explanation": "Following up confirms the fix worked and the customer is satisfied."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A laptop's repair would cost almost as much as a new one. What should the technician do?",
+      "choices": [
+        "Explain both repair and replacement options and let the customer decide",
+        "Repair it without asking",
+        "Throw the laptop away",
+        "Refuse to help"
+      ],
+      "answer": 0,
+      "explanation": "Offer repair or replacement options when appropriate, with clear costs, so the customer can choose."
+    }
+  ]
+}

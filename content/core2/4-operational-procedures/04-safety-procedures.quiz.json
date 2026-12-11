@@ -1,0 +1,86 @@
+{
+  "lessonId": "core2-4-04",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A technician is about to install new RAM. What should they do to protect it from electrostatic discharge?",
+      "choices": [
+        "Wear an ESD strap clipped to a ground, and hold the RAM by its edges",
+        "Wear wool gloves",
+        "Hold the RAM by its gold contacts",
+        "Work on a carpeted floor"
+      ],
+      "answer": 0,
+      "explanation": "An ESD strap drains static to ground, and holding parts by the edges avoids touching sensitive chips and contacts."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A PC's power supply has failed. What is the correct action?",
+      "choices": [
+        "Replace the whole power supply without opening it",
+        "Open it and replace the capacitors",
+        "Open it while wearing an ESD strap",
+        "Bypass the ground pin"
+      ],
+      "answer": 0,
+      "explanation": "Power supplies hold dangerous charges in their capacitors even when unplugged. Replace them as a unit instead of opening them."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why should a technician NOT wear an ESD wrist strap when working on high-voltage equipment?",
+      "choices": [
+        "The strap could give electricity a path through the technician's body to ground",
+        "The strap will melt",
+        "It makes static electricity worse",
+        "ESD straps only work on laptops"
+      ],
+      "answer": 0,
+      "explanation": "An ESD strap connects you to ground. With high voltage, that connection could send current through your body."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A small fire starts in a server's power supply. Which extinguisher should be used?",
+      "choices": [
+        "A Class C or CO₂ extinguisher",
+        "A bucket of water",
+        "A Class A water extinguisher",
+        "A wet towel"
+      ],
+      "answer": 0,
+      "explanation": "Electrical fires need an extinguisher rated for them, such as Class C (US) or CO₂. Water conducts electricity and is dangerous."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A technician needs to move a heavy laser printer. What is the correct lifting technique?",
+      "choices": [
+        "Bend the knees, keep the back straight, and lift with the legs, or get help",
+        "Bend at the waist and lift with the back",
+        "Lift quickly with a twisting motion",
+        "Hold the printer as far from the body as possible"
+      ],
+      "answer": 0,
+      "explanation": "Lifting with your legs and keeping the load close protects your back. Use a cart or a second person for heavy items."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A technician is cleaning a very dusty PC with compressed air. What personal protection should they use?",
+      "choices": ["Safety goggles and an air filter mask", "An ESD strap only", "Rubber boots", "Nothing is needed"],
+      "answer": 0,
+      "explanation": "Goggles protect the eyes from flying dust, and an air filter mask keeps dust out of the lungs."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Network cables run loose across an office walkway. What is the main safety concern?",
+      "choices": ["They are a trip hazard", "They make the network faster", "They cause ESD", "They overheat the switch"],
+      "answer": 0,
+      "explanation": "Loose cables in walkways are trip hazards. Use cable management such as covers, raceways, and ties."
+    }
+  ]
+}

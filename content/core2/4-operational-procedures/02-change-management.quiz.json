@@ -1,0 +1,61 @@
+{
+  "lessonId": "core2-4-02",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A planned email server upgrade fails halfway through, and email is down. Which part of the change documentation tells the team how to return to the previous working state?",
+      "choices": ["The rollback plan", "The purpose of the change", "End-user acceptance", "The asset tag"],
+      "answer": 0,
+      "explanation": "A rollback plan describes how to undo the change and restore the way things were."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Before rolling out a new Group Policy to 2,000 computers, IT applies it to a few isolated test machines that copy the real setup. What is this?",
+      "choices": ["Sandbox testing", "A change freeze", "Peer review", "A maintenance window"],
+      "answer": 0,
+      "explanation": "Sandbox testing tries a change in a safe, isolated environment before it reaches real systems."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Attackers are actively exploiting a flaw in the company's firewall, and the vendor just released a patch. What type of change is installing it immediately?",
+      "choices": ["Emergency change", "Standard change", "Normal change", "Change freeze"],
+      "answer": 0,
+      "explanation": "An emergency change must happen right away and uses a faster approval process, with documentation and review afterward."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Installing an approved browser on a user's PC follows the same low-risk steps every time and doesn't need board review. What type of change is this?",
+      "choices": ["Standard change", "Emergency change", "Normal change", "Rollback"],
+      "answer": 0,
+      "explanation": "Standard changes are routine, low-risk, and pre-approved, so they don't need a change board review each time."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A retailer allows no system changes from late November to early January except emergencies. What is this called?",
+      "choices": ["A change freeze", "A maintenance window", "A sandbox", "Scope of the change"],
+      "answer": 0,
+      "explanation": "A change freeze is a period when no non-emergency changes are allowed, protecting critical business times."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which group reviews and approves normal changes before they're carried out?",
+      "choices": ["The change advisory board", "The end users", "The help desk tier 1 team", "The software vendor"],
+      "answer": 0,
+      "explanation": "The change board (change advisory board) reviews risk and impact, then approves or rejects normal changes."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "After a new payroll system is installed and peer reviewed, the payroll team confirms it works correctly for their daily tasks. Which step is this?",
+      "choices": ["End-user acceptance", "Risk analysis", "Request form", "Sandbox testing"],
+      "answer": 0,
+      "explanation": "End-user acceptance is when users confirm the change works for them, which is the final sign-off."
+    }
+  ]
+}

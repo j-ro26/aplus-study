@@ -1,0 +1,73 @@
+{
+  "lessonId": "core2-3-04",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "When a user searches the web, they keep ending up on an unfamiliar search site full of ads. What is the most likely cause?",
+      "choices": [
+        "A browser hijacker or malicious extension",
+        "A failing CMOS battery",
+        "A full hard drive",
+        "A USB controller resource limit"
+      ],
+      "answer": 0,
+      "explanation": "Redirection to unexpected sites is a sign of a browser hijacker, a malicious extension, or changed DNS or hosts settings."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A pop-up claiming to be 'Windows Defender Pro' says the PC is infected and asks for a $49.99 payment to clean it. What is this?",
+      "choices": [
+        "A false antivirus alert from rogue antivirus (scareware)",
+        "A real Windows Defender alert",
+        "A normal Windows update",
+        "A certificate warning"
+      ],
+      "answer": 0,
+      "explanation": "Rogue antivirus shows fake infection alerts to get payment or an install. Microsoft Defender is free and doesn't ask for payment."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A user's documents now have an unfamiliar extension and won't open, and there's a text file on the desktop with payment instructions. What should the technician suspect?",
+      "choices": ["Ransomware", "A slow user profile", "Time drift", "A browser cache problem"],
+      "answer": 0,
+      "explanation": "Renamed files that can't be opened, plus a ransom note, are classic signs of ransomware."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Every website shows a certificate warning on one laptop, but not on other computers. The laptop's clock shows a date from three years ago. What should be fixed first?",
+      "choices": ["The system date and time", "The browser extensions", "The screen resolution", "The printer driver"],
+      "answer": 0,
+      "explanation": "Certificates are valid only for certain dates, so a wrong clock makes valid certificates look invalid. Correct the time first."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Windows Update keeps failing on a PC that also shows random pop-ups and can't reach antivirus vendors' websites. What is most likely?",
+      "choices": [
+        "Malware is blocking updates and security sites",
+        "The monitor is failing",
+        "The keyboard is unplugged",
+        "The PC needs a new power plan"
+      ],
+      "answer": 0,
+      "explanation": "Malware often blocks updates and security websites to protect itself. Together with pop-ups, this strongly suggests infection."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A user keeps getting notifications in the corner of their screen advertising prizes, even when the browser is closed. They recently clicked 'Allow' on a pop-up from a website. What is the best fix?",
+      "choices": [
+        "Remove that site's notification permission in the browser settings",
+        "Replace the hard drive",
+        "Turn off Windows Update",
+        "Change the time zone"
+      ],
+      "answer": 0,
+      "explanation": "Allowing a site to send notifications lets it push messages to the desktop. Removing the permission stops them."
+    }
+  ]
+}

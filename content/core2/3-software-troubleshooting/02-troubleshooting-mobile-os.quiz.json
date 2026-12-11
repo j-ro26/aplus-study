@@ -1,0 +1,86 @@
+{
+  "lessonId": "core2-3-02",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user's phone won't install the latest OS update and shows an error. They have 300 MB of free space. What is the most likely cause?",
+      "choices": ["Not enough free storage space", "Rotation lock is on", "NFC is turned off", "The screen brightness is too high"],
+      "answer": 0,
+      "explanation": "OS updates need several gigabytes of free space. Freeing up storage usually lets the update install."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A user's phone screen stays in portrait mode when they turn it sideways in every app, including video apps that normally rotate. What should be checked first?",
+      "choices": ["Whether rotation lock is turned on", "Whether NFC is turned on", "The battery health", "Whether the app store is signed in"],
+      "answer": 0,
+      "explanation": "Rotation (orientation) lock keeps the screen in portrait. It's the most common and simplest cause."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A banking app closes immediately every time it's opened. Restarting the phone didn't help. What is a good next step?",
+      "choices": [
+        "Update the app, or clear its cache and reinstall it",
+        "Perform a factory reset immediately",
+        "Turn on airplane mode",
+        "Replace the battery"
+      ],
+      "answer": 0,
+      "explanation": "Work from least to most disruptive. After restarting, update the app, then clear its cache or reinstall it. A factory reset is the last resort."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user's battery now lasts half a day instead of a full day, starting after they installed a new game. What should the technician check first?",
+      "choices": [
+        "The battery usage screen, to see which app is using the most power",
+        "The rotation lock setting",
+        "The NFC setting",
+        "The phone's date and time"
+      ],
+      "answer": 0,
+      "explanation": "Battery usage in Settings shows which apps use the most power. The new game may be running in the background."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A user can't pay by tapping their phone at a store terminal, though the card is set up in the wallet app. Which is the most likely cause?",
+      "choices": [
+        "NFC is turned off, or a thick case is blocking it",
+        "Rotation lock is on",
+        "The phone needs more storage",
+        "Bluetooth is turned on"
+      ],
+      "answer": 0,
+      "explanation": "Tap-to-pay uses NFC, which must be on and works only at very short range. Thick or metal cases can block it."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "An Android phone keeps rebooting randomly. The technician wants to find out whether a downloaded app is causing it. What should be tried?",
+      "choices": [
+        "Boot into safe mode, which disables downloaded apps",
+        "Turn on rotation lock",
+        "Turn on NFC",
+        "Increase screen brightness"
+      ],
+      "answer": 0,
+      "explanation": "Android's safe mode runs only built-in apps. If the reboots stop, a downloaded app is likely the cause."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A phone can no longer connect to the office Wi-Fi after the network password was changed. What should the user do?",
+      "choices": [
+        "Forget the network and reconnect with the new password",
+        "Factory reset the phone",
+        "Turn on rotation lock",
+        "Clear the browser cache"
+      ],
+      "answer": 0,
+      "explanation": "The phone is still using the old saved password. Forgetting the network and reconnecting saves the new one."
+    }
+  ]
+}

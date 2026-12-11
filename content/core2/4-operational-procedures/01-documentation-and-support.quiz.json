@@ -1,0 +1,86 @@
+{
+  "lessonId": "core2-4-01",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A first-tier help desk technician can't solve a complex server problem. What should they do with the ticket?",
+      "choices": [
+        "Escalate it to a higher support tier with detailed progress notes",
+        "Close the ticket",
+        "Delete the progress notes",
+        "Tell the user to try again tomorrow"
+      ],
+      "answer": 0,
+      "explanation": "Escalation sends problems beyond a tier's expertise to a higher level. Progress notes show what was already tried."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "An employee is leaving the company on Friday. Which document makes sure their accounts are disabled and their laptop is returned?",
+      "choices": ["The user off-boarding checklist", "The onboarding checklist", "An SLA", "An incident report"],
+      "answer": 0,
+      "explanation": "The off-boarding checklist lists everything to do when someone leaves, including disabling accounts and collecting equipment."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A contract says the IT vendor must respond to critical outages within 30 minutes. What type of document is this?",
+      "choices": ["A service-level agreement (SLA)", "A standard operating procedure", "An asset tag", "A knowledge base article"],
+      "answer": 0,
+      "explanation": "An SLA defines promised service levels, such as response times. This one is external, with a third-party vendor."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Technicians install the company's accounting software in slightly different ways, causing problems. What should be created?",
+      "choices": [
+        "A standard operating procedure for the installation",
+        "An incident report",
+        "A new asset tag",
+        "An off-boarding checklist"
+      ],
+      "answer": 0,
+      "explanation": "An SOP gives step-by-step instructions, such as a custom software installation procedure, so it's done the same way every time."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A technician closes a ticket with the note 'fixed it.' Why is this poor documentation?",
+      "choices": [
+        "It doesn't say what the problem was or what actually fixed it",
+        "Notes should never be added to tickets",
+        "It's too long",
+        "Tickets must be closed by users"
+      ],
+      "answer": 0,
+      "explanation": "Resolution notes should say what fixed the issue, so the same problem can be solved quickly next time."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "IT wants a record of every device, its configuration, and how it's connected to other systems. What should it use?",
+      "choices": [
+        "A configuration management database (CMDB)",
+        "A ticket category",
+        "A knowledge base article",
+        "A splash screen"
+      ],
+      "answer": 0,
+      "explanation": "A CMDB stores assets along with their configurations and the relationships between them."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Many users ask the help desk how to connect to the new Wi-Fi network. What would reduce these tickets?",
+      "choices": [
+        "Publish a knowledge base article users can follow themselves",
+        "Raise every ticket's severity",
+        "Remove asset tags",
+        "Write an incident report for each one"
+      ],
+      "answer": 0,
+      "explanation": "Knowledge base articles let users solve common problems themselves and help technicians answer faster."
+    }
+  ]
+}
