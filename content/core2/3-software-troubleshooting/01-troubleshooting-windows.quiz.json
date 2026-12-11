@@ -1,0 +1,94 @@
+{
+  "lessonId": "core2-3-01",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A PC started showing stop errors right after the user installed a new graphics driver. What should the technician try first?",
+      "choices": [
+        "Roll back the graphics driver in Device Manager",
+        "Replace the motherboard",
+        "Reformat the drive",
+        "Disable the firewall"
+      ],
+      "answer": 0,
+      "explanation": "A new driver is the likely cause, since the crashes started right after it. Rolling it back, from Safe Mode if needed, is the quickest fix."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A desktop shows 'No operating system found' after the weekend. A USB flash drive is plugged into the front. What should the technician check first?",
+      "choices": [
+        "Remove the USB drive and check the boot order in BIOS/UEFI",
+        "Reinstall Windows",
+        "Replace the CMOS battery",
+        "Run Disk Cleanup"
+      ],
+      "answer": 0,
+      "explanation": "The PC may be trying to boot from the USB drive. Removing it and checking the boot order is the simple first step."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A user connected a webcam, headset, and external drive to a USB hub and now gets a warning that the USB controller doesn't have enough resources. What should the technician do?",
+      "choices": [
+        "Move some devices to ports that use a different USB controller",
+        "Turn off System Restore",
+        "Add more RAM",
+        "Change the time zone"
+      ],
+      "answer": 0,
+      "explanation": "Each USB controller has limited resources. Spreading devices across ports on different controllers fixes the warning."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "An office PC's clock is wrong every morning after it's been unplugged overnight, even though it was correct the evening before. What is the most likely cause?",
+      "choices": ["A failing CMOS battery", "A memory leak", "A corrupt user profile", "A stopped print spooler"],
+      "answer": 0,
+      "explanation": "The CMOS battery keeps the clock running while the PC has no power. When it dies, the time resets."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A workstation keeps shutting off by itself after 20–30 minutes of heavy use, and the case feels very hot. What is the most likely cause?",
+      "choices": ["Overheating from dusty fans or vents", "Time drift", "A slow user profile", "An expired license"],
+      "answer": 0,
+      "explanation": "Frequent shutdowns under load, with a hot case, point to overheating. Clean the fans and vents and check that they spin."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Printing fails on a PC, and the Print Spooler service is stopped. Its startup type is set to Disabled. What should the technician do?",
+      "choices": [
+        "Open services.msc, set the startup type to Automatic, and start the service",
+        "Reinstall Windows",
+        "Clear the browser cache",
+        "Replace the printer"
+      ],
+      "answer": 0,
+      "explanation": "A disabled service won't start. Changing the startup type in Services and starting it fixes the problem."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Users in a branch office complain that signing in takes several minutes. They use roaming profiles stored on a server at the main office over a slow link. What is the most likely cause?",
+      "choices": [
+        "Large roaming profiles being copied over the slow network connection",
+        "A failing CMOS battery",
+        "Too little VRAM",
+        "A USB controller resource limit"
+      ],
+      "answer": 0,
+      "explanation": "Roaming profiles are copied from the server at sign-in. Large profiles over a slow link cause long sign-in times."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Over several hours, one application uses more and more memory until Windows shows low memory warnings. What is this behavior called?",
+      "choices": ["A memory leak", "Time drift", "A boot sector virus", "A stop code"],
+      "answer": 0,
+      "explanation": "A memory leak makes an app keep using more memory without releasing it. Update or restart the app."
+    }
+  ]
+}

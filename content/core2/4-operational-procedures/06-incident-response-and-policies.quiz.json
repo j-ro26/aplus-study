@@ -1,0 +1,84 @@
+{
+  "lessonId": "core2-4-06",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "While repairing an employee's laptop, a technician finds files that appear to be illegal content. What should the technician do?",
+      "choices": [
+        "Stop, avoid changing anything, and report it to management according to policy",
+        "Delete the files and finish the repair",
+        "Copy the files to a USB drive as evidence",
+        "Show the files to coworkers to confirm"
+      ],
+      "answer": 0,
+      "explanation": "Report prohibited content to management (and law enforcement as policy requires), and preserve the evidence without changing it."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Evidence from a security incident is passed from a technician to a manager to a forensic investigator. What document records each person who handled it?",
+      "choices": ["Chain of custody", "An EULA", "An acceptable use policy", "A service-level agreement"],
+      "answer": 0,
+      "explanation": "The chain of custody documents everyone who handled the evidence, when, and why, so it stays trustworthy."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "An investigator needs to collect evidence from a running computer. Following the order of volatility, which should be collected first?",
+      "choices": ["The contents of RAM", "Files on the hard drive", "Backup tapes", "Printed documents"],
+      "answer": 0,
+      "explanation": "RAM is volatile: it's lost when power is removed. Data that disappears fastest is collected first."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A small business installed a 'Home & Student' version of office software on its work computers. What is the problem?",
+      "choices": [
+        "Personal-use licenses usually don't allow commercial business use",
+        "Home versions can't be installed on desktops",
+        "It's an open-source license",
+        "Nothing; any license works for any use"
+      ],
+      "answer": 0,
+      "explanation": "Personal or home licenses often prohibit business use. The company needs commercial (corporate) licenses."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A hospital's IT team must protect patients' medical records. In the US, which law mainly regulates this healthcare data?",
+      "choices": ["HIPAA", "PCI DSS", "An EULA", "An NDA"],
+      "answer": 0,
+      "explanation": "HIPAA protects healthcare data in the US. PCI DSS applies to payment card data."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Before signing in, every company computer shows a message that the system is for authorized use only and may be monitored. What is this?",
+      "choices": ["A splash screen (logon banner)", "A chain of custody", "A perpetual license", "An incident report"],
+      "answer": 0,
+      "explanation": "A splash screen shows a policy notice at sign-in that users must acknowledge, supporting compliance requirements."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A company paid once for a software version and can use it indefinitely without renewal fees. What type of license is this?",
+      "choices": ["Perpetual", "Subscription", "Trial", "Open-source"],
+      "answer": 0,
+      "explanation": "A perpetual license is paid once and can be used for that version forever. Subscriptions must be renewed."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Why do forensic investigators make an exact copy of a drive and compare hash values before examining it?",
+      "choices": [
+        "To preserve the original evidence and prove the copy is identical",
+        "To make the drive faster",
+        "To remove malware",
+        "To change the license"
+      ],
+      "answer": 0,
+      "explanation": "Working on a verified copy keeps the original unchanged. Matching hashes prove the copy is identical to the original."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "core2-4-review",
+  "title": "Operational Procedures Domain Review",
+  "fromLessons": 10,
+  "questions": [
+    {
+      "id": "q1",
+      "lessonId": "core2-4-01",
+      "type": "single",
+      "prompt": "A new employee starts Monday. Which document helps IT make sure their account, email, licenses, laptop, and building access are all ready?",
+      "choices": ["A new user onboarding checklist", "An incident report", "A change freeze", "A chain of custody form"],
+      "answer": 0,
+      "explanation": "An onboarding checklist lists everything to set up for a new user, so nothing is forgotten."
+    },
+    {
+      "id": "q2",
+      "lessonId": "core2-4-02",
+      "type": "single",
+      "prompt": "A change request says a firewall upgrade will affect the VPN and the website, and rates the chance of problems as medium. Which part of the request does the 'medium' rating belong to?",
+      "choices": ["Risk analysis", "End-user acceptance", "Peer review", "Rollback plan"],
+      "answer": 0,
+      "explanation": "Risk analysis looks at what could go wrong and how likely it is, giving a risk level such as low, medium, or high."
+    },
+    {
+      "id": "q3",
+      "lessonId": "core2-4-03",
+      "type": "single",
+      "prompt": "Ransomware encrypted a company's server and also the backup drive that was always connected to it. Which practice would most likely have saved the backups?",
+      "choices": [
+        "Keeping at least one backup copy offline or offsite",
+        "Running more incremental backups to the same drive",
+        "Restoring in place",
+        "Using a change freeze"
+      ],
+      "answer": 0,
+      "explanation": "Ransomware encrypts backups it can reach. An offline or offsite copy, as in the 3-2-1 rule, stays safe."
+    },
+    {
+      "id": "q4",
+      "lessonId": "core2-4-04",
+      "type": "single",
+      "prompt": "A technician has no ESD strap but must quickly reseat a graphics card in an unplugged PC. What can they do to reduce the ESD risk?",
+      "choices": [
+        "Touch bare metal on the computer case before handling the card",
+        "Rub the card on the carpet",
+        "Hold the card by its gold contacts",
+        "Leave the PC plugged in and running"
+      ],
+      "answer": 0,
+      "explanation": "Touching the case's bare metal equalizes static charge. Handle the card by its edges."
+    },
+    {
+      "id": "q5",
+      "lessonId": "core2-4-05",
+      "type": "single",
+      "prompt": "Office lights dim briefly several times a day, and computers sometimes restart. What is this power problem, and what protects against it?",
+      "choices": [
+        "Brownouts; a UPS",
+        "Surges; an ESD mat",
+        "Blackouts; a surge suppressor alone",
+        "Spikes; antistatic bags"
+      ],
+      "answer": 0,
+      "explanation": "Voltage sags are brownouts. A UPS keeps equipment running through them; a surge suppressor only handles spikes."
+    },
+    {
+      "id": "q6",
+      "lessonId": "core2-4-06",
+      "type": "single",
+      "prompt": "A company's software inventory shows 60 installations of a design program but only 40 purchased licenses. What is the problem?",
+      "choices": [
+        "20 installations aren't validly licensed, which violates the license agreement",
+        "Nothing; licenses don't need to match installations",
+        "The program is open source",
+        "The licenses are perpetual, so any number is allowed"
+      ],
+      "answer": 0,
+      "explanation": "Every installation needs a valid license. Unlicensed copies break the EULA and expose the company to legal risk."
+    },
+    {
+      "id": "q7",
+      "lessonId": "core2-4-07",
+      "type": "single",
+      "prompt": "A customer angrily says the last technician 'ruined' their computer. How should the current technician respond?",
+      "choices": [
+        "Stay calm, don't argue or blame, and focus on understanding and fixing the problem",
+        "Agree that the last technician was incompetent",
+        "Argue that it must be the customer's fault",
+        "Leave until the customer calms down"
+      ],
+      "answer": 0,
+      "explanation": "With difficult customers, don't argue, get defensive, or judge others. Listen and focus on solving the issue."
+    },
+    {
+      "id": "q8",
+      "lessonId": "core2-4-08",
+      "type": "single",
+      "prompt": "A technician wants to collect the computer name, free disk space, and installed RAM from 200 Windows PCs for a report. What is the most efficient approach?",
+      "choices": [
+        "Write a script to gather the information automatically",
+        "Visit each PC and write the details down",
+        "Ask each user to email the details",
+        "Reimage all 200 PCs"
+      ],
+      "answer": 0,
+      "explanation": "Gathering information from many computers is a classic scripting use case, saving time and avoiding errors."
+    },
+    {
+      "id": "q9",
+      "lessonId": "core2-4-09",
+      "type": "single",
+      "prompt": "An administrator needs to view and control the desktop of a virtual machine running on a Linux KVM host, including passing through a USB device. Which protocol is designed for this?",
+      "choices": ["SPICE", "SSH", "WinRM", "Telnet"],
+      "answer": 0,
+      "explanation": "SPICE is a remote display protocol for virtual machines, and it supports features like USB redirection."
+    },
+    {
+      "id": "q10",
+      "lessonId": "core2-4-10",
+      "type": "single",
+      "prompt": "A company is adding an AI assistant to its email and document apps. Which decision should IT make before turning it on?",
+      "choices": [
+        "Which company data the assistant is allowed to access, and which uses are approved",
+        "Which monitor brand to buy",
+        "Whether to disable all backups",
+        "Which users get the largest desks"
+      ],
+      "answer": 0,
+      "explanation": "When AI is integrated into apps, IT must control what data it can reach and set policy for appropriate use."
+    }
+  ]
+}

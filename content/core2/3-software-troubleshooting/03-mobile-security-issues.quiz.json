@@ -1,0 +1,78 @@
+{
+  "lessonId": "core2-3-03",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A user's carrier sends a warning that they've used almost all of their monthly data, though they've mostly been on Wi-Fi. They recently installed an app from a third-party website. What is the most likely cause?",
+      "choices": [
+        "A malicious app sending data in the background",
+        "Rotation lock is enabled",
+        "The battery is old",
+        "NFC is turned on"
+      ],
+      "answer": 0,
+      "explanation": "Unexpectedly high data use is a common sign of malware, and sideloaded apps skip the store's security checks."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A pop-up on a user's phone says 'Your phone has 13 viruses! Install CleanerPro now.' What is the best response?",
+      "choices": [
+        "Don't install it; it's a fake security warning, and the device should be checked for adware",
+        "Install the app immediately",
+        "Factory reset without backing up",
+        "Turn off the screen lock"
+      ],
+      "answer": 0,
+      "explanation": "Fake security warnings try to scare users into installing more malware. Close it, remove suspicious apps, and scan with trusted anti-malware."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A user installed what looked like a popular banking app, with the same name and logo, but it stole their sign-in details. What is this called?",
+      "choices": ["Application spoofing", "Developer mode", "Rotation lock", "A remote wipe"],
+      "answer": 0,
+      "explanation": "Application spoofing is a fake app made to look like a real one, to trick users into trusting it."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why does a company's MDM usually block jailbroken or rooted phones from accessing company email?",
+      "choices": [
+        "Jailbreaking or rooting removes OS security restrictions, making the phone easier to compromise",
+        "Jailbroken phones have shorter battery life",
+        "Rooted phones can't connect to Wi-Fi",
+        "Jailbreaking turns off the screen"
+      ],
+      "answer": 0,
+      "explanation": "Rooting or jailbreaking bypasses built-in protections and can stop security updates, so the device can't be trusted."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A technician finds that Android's developer options and USB debugging are turned on for a regular employee's phone. What should be done?",
+      "choices": [
+        "Turn them off, since they give deeper access the user doesn't need",
+        "Leave them on to improve performance",
+        "Turn on rotation lock",
+        "Install apps from unknown sources"
+      ],
+      "answer": 0,
+      "explanation": "Developer mode and USB debugging allow deeper access to the device. They should stay off on everyday devices."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A phone shows ads even on the home screen, outside any app, and runs slowly. Uninstalling the most recent app didn't help. What should the technician do next?",
+      "choices": [
+        "Run a trusted mobile anti-malware scan, and back up then factory reset if problems remain",
+        "Enable developer mode",
+        "Install apps from an unofficial store",
+        "Turn off OS updates"
+      ],
+      "answer": 0,
+      "explanation": "Ads outside apps point to adware. Scan with trusted anti-malware; if it persists, back up and factory reset."
+    }
+  ]
+}

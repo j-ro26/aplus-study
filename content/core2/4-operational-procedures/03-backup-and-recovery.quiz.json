@@ -1,0 +1,84 @@
+{
+  "lessonId": "core2-4-03",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A company runs a full backup every Sunday and differential backups Monday through Saturday. The server fails on Friday morning. Which backups are needed to restore it?",
+      "choices": [
+        "Sunday's full backup and Thursday's differential",
+        "Only Thursday's differential",
+        "Sunday's full backup and every differential from Monday to Thursday",
+        "Only Sunday's full backup"
+      ],
+      "answer": 0,
+      "explanation": "A differential contains all changes since the last full backup, so you need the full backup plus only the latest differential."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which backup type takes the least time and space each day, but needs the most backup sets to do a full restore?",
+      "choices": ["Incremental", "Differential", "Full", "Synthetic full"],
+      "answer": 0,
+      "explanation": "Incrementals copy only what changed since the last backup, so they're small. Restoring needs the full backup plus every incremental since."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A company keeps 3 copies of its data, on 2 types of media, with 1 copy stored offsite. Which practice is this?",
+      "choices": ["The 3-2-1 backup rule", "Grandfather-father-son", "A synthetic full backup", "A change freeze"],
+      "answer": 0,
+      "explanation": "The 3-2-1 rule is 3 copies, 2 different types of media, and 1 offsite copy."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user wants a file restored from last week's backup, but also wants to keep the current version to compare them. How should it be restored?",
+      "choices": ["To an alternative location", "In place, overwriting the current file", "As a differential", "To the Recycle Bin"],
+      "answer": 0,
+      "explanation": "Restoring to an alternative location keeps the current file, so both versions can be compared."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A company discovered during a real emergency that its backups had been failing silently for months. What practice would have caught this?",
+      "choices": [
+        "Testing restores on a regular schedule",
+        "Running only full backups",
+        "Keeping all backups onsite",
+        "Using a change freeze"
+      ],
+      "answer": 0,
+      "explanation": "Regular test restores prove that backups actually work, before they're needed."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A backup scheme keeps daily, weekly, and monthly backups, reusing the oldest of each on a schedule. What is it called?",
+      "choices": ["Grandfather-father-son", "3-2-1", "Incremental", "In-place recovery"],
+      "answer": 0,
+      "explanation": "Grandfather-father-son keeps daily (son), weekly (father), and monthly (grandfather) backups."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A small office keeps its only backup on an external drive next to the server. Why is this risky?",
+      "choices": [
+        "A fire, flood, or theft could destroy both the server and the backup",
+        "External drives can't store backups",
+        "Onsite backups are slower to restore",
+        "It breaks the grandfather-father-son scheme"
+      ],
+      "answer": 0,
+      "explanation": "An offsite copy survives disasters at the main location. Keeping an onsite copy for fast restores is good, but not on its own."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A backup server combines last Sunday's full backup with the week's incrementals to create a new full backup, without reading all the data from the original computer again. What is this?",
+      "choices": ["A synthetic full backup", "A differential backup", "An in-place recovery", "A rollback plan"],
+      "answer": 0,
+      "explanation": "A synthetic full is built from existing backups on the backup system, saving time and load on the original computer."
+    }
+  ]
+}

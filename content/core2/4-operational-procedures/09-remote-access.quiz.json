@@ -1,0 +1,71 @@
+{
+  "lessonId": "core2-4-09",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A technician needs secure, encrypted command-line access to a Linux server in a data center. Which tool should be used?",
+      "choices": ["SSH", "Telnet", "RDP", "SPICE"],
+      "answer": 0,
+      "explanation": "SSH provides encrypted command-line access, especially to Linux and network devices. Telnet is unencrypted."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A help desk needs to take control of users' screens on Windows, macOS, and Linux computers with a single type of tool. Which is designed to work across operating systems?",
+      "choices": ["VNC", "RDP", "WinRM", "A VPN"],
+      "answer": 0,
+      "explanation": "VNC is cross-platform screen sharing and remote control. RDP is mainly for Windows hosts."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A managed service provider wants to monitor 500 clients' computers, receive alerts, deploy patches, and run scripts from one console. What should it use?",
+      "choices": ["RMM software", "A single RDP connection", "Telnet", "A screen-sharing link"],
+      "answer": 0,
+      "explanation": "Remote monitoring and management (RMM) tools monitor and manage many computers from one console."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A company's RDP server is reachable directly from the internet, and logs show thousands of failed sign-in attempts. What is the best fix?",
+      "choices": [
+        "Put RDP behind a VPN and require MFA",
+        "Change RDP to use Telnet",
+        "Disable all passwords",
+        "Post the RDP address publicly"
+      ],
+      "answer": 0,
+      "explanation": "Remote access shouldn't be exposed directly to the internet. A VPN plus MFA greatly reduces the risk."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "An administrator wants to run PowerShell commands on 50 remote Windows servers without opening their desktops. Which technology fits?",
+      "choices": ["WinRM", "VNC", "SPICE", "A videoconference"],
+      "answer": 0,
+      "explanation": "Windows Remote Management (WinRM) runs commands and PowerShell remotely, using ports 5985 (HTTP) and 5986 (HTTPS)."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "An elderly user receives a call from 'Microsoft Support' asking them to install a remote access tool so their virus can be removed. What is this most likely?",
+      "choices": [
+        "A tech support scam",
+        "A normal Microsoft procedure",
+        "An RMM update",
+        "A change freeze"
+      ],
+      "answer": 0,
+      "explanation": "Scammers pretend to be tech support and trick people into installing remote access tools. Microsoft doesn't make these calls."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Remote employees need to reach internal file shares and apps securely, as if they were in the office. What should be provided?",
+      "choices": ["A VPN", "Telnet", "An unencrypted VNC session", "A splash screen"],
+      "answer": 0,
+      "explanation": "A VPN creates an encrypted tunnel into the private network, giving secure access to internal resources."
+    }
+  ]
+}

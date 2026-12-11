@@ -1,0 +1,76 @@
+{
+  "lessonId": "core2-4-08",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A Windows administrator writes a script using PowerShell commands. Which file extension should it have?",
+      "choices": [".ps1", ".sh", ".bat", ".py"],
+      "answer": 0,
+      "explanation": ".ps1 is the extension for PowerShell scripts. .bat is for Command Prompt batch files."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A technician needs to automate a task on a Linux server using shell commands. Which file type is most appropriate?",
+      "choices": [".sh", ".vbs", ".bat", ".ps1"],
+      "answer": 0,
+      "explanation": ".sh shell scripts run on Linux and macOS. .vbs and .bat are Windows script types."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A technician found a script on a forum that promises to 'speed up Windows.' What should they do before running it on company computers?",
+      "choices": [
+        "Read and understand it, and test it in a safe environment first",
+        "Run it on all computers at once",
+        "Run it as administrator without reading it",
+        "Email it to all users to run themselves"
+      ],
+      "answer": 0,
+      "explanation": "Scripts from untrusted sources can contain malware or harmful changes. Understand and test them before use."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Every morning, users need drive Z: connected to the department share. What is a good use of a script here?",
+      "choices": [
+        "A sign-in script that remaps the network drive",
+        "A script that deletes the share",
+        "A script that disables the firewall",
+        "A script that restarts the printer"
+      ],
+      "answer": 0,
+      "explanation": "Remapping network drives at sign-in is a common scripting use case."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "After a new script runs, a computer becomes unresponsive, and Task Manager shows the script process using more and more memory. What is a likely cause?",
+      "choices": [
+        "A bug, such as an endless loop, mishandling resources",
+        "The script had the wrong file icon",
+        "The monitor resolution is too low",
+        "The network cable is too long"
+      ],
+      "answer": 0,
+      "explanation": "Scripts that mishandle resources, such as running an endless loop or never releasing memory, can freeze or crash a system."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which scripting language is cross-platform and commonly used for automation on Windows, macOS, and Linux?",
+      "choices": ["Python (.py)", "Batch (.bat)", "VBScript (.vbs)", "Windows Command Prompt (.cmd)"],
+      "answer": 0,
+      "explanation": "Python runs on all major operating systems and is popular for automation. Batch, .cmd, and VBScript files are Windows-only."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Which file extension is used for JavaScript, which commonly runs in web browsers?",
+      "choices": [".js", ".py", ".sh", ".vbs"],
+      "answer": 0,
+      "explanation": ".js files contain JavaScript, used in web pages and also on servers through tools like Node.js."
+    }
+  ]
+}

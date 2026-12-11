@@ -1,0 +1,86 @@
+{
+  "lessonId": "core2-4-05",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A technician isn't sure how to safely dispose of a new type of cleaning chemical. Where should they look?",
+      "choices": ["The product's safety data sheet (SDS/MSDS)", "The Windows Event Viewer", "The SLA", "The ticketing system"],
+      "answer": 0,
+      "explanation": "The SDS (MSDS) explains a product's hazards, safe handling, first aid, and proper disposal."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A small office loses power for a few minutes several times a month, and users lose unsaved work. What should be installed?",
+      "choices": ["A UPS", "A surge suppressor", "An ESD mat", "A larger monitor"],
+      "answer": 0,
+      "explanation": "A UPS has a battery that keeps computers running through short outages and lets them shut down safely. A surge suppressor doesn't help in a blackout."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "During winter, the air in an office is very dry and technicians notice more static shocks. What risk does this create?",
+      "choices": [
+        "Higher risk of electrostatic discharge damaging components",
+        "Higher risk of condensation",
+        "Brownouts",
+        "Faster performance"
+      ],
+      "answer": 0,
+      "explanation": "Low humidity increases static electricity. Use ESD precautions, and consider humidity control."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is the correct way to dispose of used laptop batteries?",
+      "choices": [
+        "Recycle them through a battery recycling program",
+        "Throw them in the regular trash",
+        "Burn them",
+        "Store them in a drawer indefinitely"
+      ],
+      "answer": 0,
+      "explanation": "Batteries contain hazardous materials and lithium-ion batteries can cause fires, so they must be recycled properly."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What does a surge suppressor protect against?",
+      "choices": [
+        "Short spikes in voltage",
+        "Complete power outages",
+        "Long brownouts",
+        "Static electricity from people"
+      ],
+      "answer": 0,
+      "explanation": "A surge suppressor absorbs voltage spikes. It can't keep equipment running in a blackout or a brownout; a UPS does that."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A PC placed on the floor under a desk next to a heater keeps overheating. What is the best fix?",
+      "choices": [
+        "Move it away from the heater to a spot with good airflow, and clean out dust",
+        "Plug it into a surge suppressor",
+        "Install a larger monitor",
+        "Turn up the heater"
+      ],
+      "answer": 0,
+      "explanation": "Equipment placement matters. Keep PCs away from heat sources and dust, with good ventilation."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Why shouldn't a laser printer be plugged into a typical office UPS?",
+      "choices": [
+        "It draws a lot of power when heating up and can overload the UPS",
+        "Laser printers don't use electricity",
+        "UPS units only work with laptops",
+        "It would cause time drift"
+      ],
+      "answer": 0,
+      "explanation": "A laser printer's fuser draws a large amount of power, which can overload a UPS meant for computers."
+    }
+  ]
+}
