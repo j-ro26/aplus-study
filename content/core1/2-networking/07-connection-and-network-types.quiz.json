@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A customer in a remote mountain cabin has no cable, DSL, fiber, or cell service. Which internet connection is most likely to be available?",
-      "choices": ["Fiber", "Satellite", "DSL", "Cable"],
+      "choices": [
+        "Fiber",
+        "Satellite",
+        "DSL",
+        "Cable"
+      ],
       "answer": 1,
       "explanation": "Satellite internet works almost anywhere with a clear view of the sky, so it's often the only option in very remote areas."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A gamer complains of long delays between pressing a button and seeing the result, even though downloads are reasonably fast. They use traditional satellite internet. What is the issue?",
-      "choices": ["Low bandwidth", "High latency", "A bad DNS server", "An IP conflict"],
+      "choices": [
+        "Low bandwidth",
+        "High latency",
+        "A bad DNS server",
+        "An IP conflict"
+      ],
       "answer": 1,
       "explanation": "Traditional satellite signals travel a very long distance, which adds delay (latency). Bandwidth, the amount of data, can still be fine."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A customer's internet speed drops every evening when the neighborhood is online. Which connection type is most likely?",
-      "choices": ["Cable", "Fiber", "Satellite", "Dedicated leased line"],
+      "choices": [
+        "Cable",
+        "Fiber",
+        "Satellite",
+        "Dedicated leased line"
+      ],
       "answer": 0,
       "explanation": "Cable internet bandwidth is shared among neighbors on the same line, so speeds can drop at busy times."
     },
@@ -29,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "Which internet connection type is delivered over telephone lines and gets slower the farther the customer is from the provider?",
-      "choices": ["Cable", "DSL", "WISP", "Fiber"],
+      "choices": [
+        "Cable",
+        "DSL",
+        "WISP",
+        "Fiber"
+      ],
       "answer": 1,
       "explanation": "DSL uses phone lines, and its signal weakens with distance from the provider's equipment."
     },
@@ -37,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A phone, a smartwatch, and wireless earbuds connected over Bluetooth form which type of network?",
-      "choices": ["LAN", "PAN", "MAN", "SAN"],
+      "choices": [
+        "LAN",
+        "PAN",
+        "MAN",
+        "SAN"
+      ],
       "answer": 1,
       "explanation": "A PAN (personal area network) covers just a few meters around one person, which usually means Bluetooth devices."
     },
@@ -45,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A company connects its offices in Chicago, Dallas, and Seattle into one network. What type of network is this?",
-      "choices": ["LAN", "MAN", "WAN", "WLAN"],
+      "choices": [
+        "LAN",
+        "MAN",
+        "WAN",
+        "WLAN"
+      ],
       "answer": 2,
       "explanation": "A WAN (wide area network) spans large distances like states or countries. A MAN covers a single city or campus."
     },
@@ -53,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "Which network type provides fast, dedicated connections between servers and shared storage in a data center?",
-      "choices": ["PAN", "SAN", "WLAN", "MAN"],
+      "choices": [
+        "PAN",
+        "SAN",
+        "WLAN",
+        "MAN"
+      ],
       "answer": 1,
       "explanation": "A SAN (storage area network) is built specifically to connect servers to storage. It's defined by its purpose, not its size."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A video editor uploads huge files to cloud storage every day. Their cable plan downloads at 500 Mbps but uploads at only 20 Mbps. Which kind of connection would help most?",
+      "choices": [
+        "A symmetrical connection, such as fiber, with fast upload speeds",
+        "A DSL connection",
+        "Traditional satellite internet",
+        "A PAN"
+      ],
+      "answer": 0,
+      "explanation": "Their problem is upload speed. Fiber often offers symmetrical speeds, with upload as fast as download."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A rural home can see a provider's tower on a nearby hill. The provider mounts a small antenna on the roof pointed at the tower. Which connection type is this?",
+      "choices": [
+        "WISP (wireless internet service provider)",
+        "DSL",
+        "Cable",
+        "SAN"
+      ],
+      "answer": 0,
+      "explanation": "A WISP delivers internet over a fixed radio link from a tower to an antenna on the building, which usually needs line of sight."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A store wants its internet to keep working automatically when its main fiber connection fails. What is the most practical backup?",
+      "choices": [
+        "A cellular (4G/5G) connection on a router that fails over automatically",
+        "A second Wi-Fi access point",
+        "A PoE injector",
+        "A SAN"
+      ],
+      "answer": 0,
+      "explanation": "Cellular connections need no new cabling and make an easy automatic backup when the main line goes down."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A small office shares files from a device on its regular network, reached as \\\\storage\\projects. What is this device?",
+      "choices": [
+        "A NAS (network-attached storage)",
+        "A SAN (storage area network)",
+        "A MAN",
+        "A WISP"
+      ],
+      "answer": 0,
+      "explanation": "A NAS is a file-sharing device on the ordinary LAN. A SAN is a separate high-speed network giving servers block-level access to storage."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "What is the difference between bandwidth and latency?",
+      "choices": [
+        "Bandwidth is how much data can flow per second; latency is how long data takes to arrive",
+        "Bandwidth is measured in milliseconds; latency in Mbps",
+        "They mean the same thing",
+        "Latency only applies to wired connections"
+      ],
+      "answer": 0,
+      "explanation": "Bandwidth (Mbps) is capacity, like the width of a pipe. Latency (ms) is delay, like the length of the pipe."
     }
   ]
 }
