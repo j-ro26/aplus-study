@@ -18,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "Which backup type takes the least time and space each day, but needs the most backup sets to do a full restore?",
-      "choices": ["Incremental", "Differential", "Full", "Synthetic full"],
+      "choices": [
+        "Incremental",
+        "Differential",
+        "Full",
+        "Synthetic full"
+      ],
       "answer": 0,
       "explanation": "Incrementals copy only what changed since the last backup, so they're small. Restoring needs the full backup plus every incremental since."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A company keeps 3 copies of its data, on 2 types of media, with 1 copy stored offsite. Which practice is this?",
-      "choices": ["The 3-2-1 backup rule", "Grandfather-father-son", "A synthetic full backup", "A change freeze"],
+      "choices": [
+        "The 3-2-1 backup rule",
+        "Grandfather-father-son",
+        "A synthetic full backup",
+        "A change freeze"
+      ],
       "answer": 0,
       "explanation": "The 3-2-1 rule is 3 copies, 2 different types of media, and 1 offsite copy."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A user wants a file restored from last week's backup, but also wants to keep the current version to compare them. How should it be restored?",
-      "choices": ["To an alternative location", "In place, overwriting the current file", "As a differential", "To the Recycle Bin"],
+      "choices": [
+        "To an alternative location",
+        "In place, overwriting the current file",
+        "As a differential",
+        "To the Recycle Bin"
+      ],
       "answer": 0,
       "explanation": "Restoring to an alternative location keeps the current file, so both versions can be compared."
     },
@@ -55,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A backup scheme keeps daily, weekly, and monthly backups, reusing the oldest of each on a schedule. What is it called?",
-      "choices": ["Grandfather-father-son", "3-2-1", "Incremental", "In-place recovery"],
+      "choices": [
+        "Grandfather-father-son",
+        "3-2-1",
+        "Incremental",
+        "In-place recovery"
+      ],
       "answer": 0,
       "explanation": "Grandfather-father-son keeps daily (son), weekly (father), and monthly (grandfather) backups."
     },
@@ -76,9 +96,66 @@
       "id": "q8",
       "type": "single",
       "prompt": "A backup server combines last Sunday's full backup with the week's incrementals to create a new full backup, without reading all the data from the original computer again. What is this?",
-      "choices": ["A synthetic full backup", "A differential backup", "An in-place recovery", "A rollback plan"],
+      "choices": [
+        "A synthetic full backup",
+        "A differential backup",
+        "An in-place recovery",
+        "A rollback plan"
+      ],
       "answer": 0,
       "explanation": "A synthetic full is built from existing backups on the backup system, saving time and load on the original computer."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A company makes a full backup on Sunday and incrementals each weekday. Tuesday's incremental is damaged. Why might this affect a restore on Friday?",
+      "choices": [
+        "Each incremental depends on the ones before it, so the chain is broken",
+        "Incrementals don't depend on each other",
+        "Friday's restore only needs Sunday's full backup",
+        "Damaged backups repair themselves"
+      ],
+      "answer": 0,
+      "explanation": "Restoring incrementals needs the full backup plus every incremental in order. One damaged link can make the later ones unusable."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A team uses OneDrive sync and RAID 1 on its server, and believes it doesn't need backups. Why is this wrong?",
+      "choices": [
+        "Sync and RAID copy deletions and encryption immediately; they aren't separate backup copies",
+        "RAID and sync are only for laptops",
+        "OneDrive deletes files every week",
+        "RAID 1 doesn't store data"
+      ],
+      "answer": 0,
+      "explanation": "RAID protects against a drive failing, and sync keeps devices the same. Neither keeps an older, separate copy."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Why does a differential backup grow larger each day until the next full backup?",
+      "choices": [
+        "It copies everything changed since the last full backup, without resetting what's marked as changed",
+        "It copies the whole drive every day",
+        "It only copies files changed today",
+        "It combines older backups on the server"
+      ],
+      "answer": 0,
+      "explanation": "Differentials don't clear the 'changed' marker, so each one includes all changes since the full backup."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "An IT team wants to know how long a full restore of its main server would actually take. What should it do?",
+      "choices": [
+        "Perform a test restore and time it",
+        "Read the backup software's success messages",
+        "Assume it takes as long as the backup",
+        "Ask users to estimate it"
+      ],
+      "answer": 0,
+      "explanation": "Only a real test restore shows whether the backup works and how long recovery takes."
     }
   ]
 }

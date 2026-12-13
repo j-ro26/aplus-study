@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A Windows administrator writes a script using PowerShell commands. Which file extension should it have?",
-      "choices": [".ps1", ".sh", ".bat", ".py"],
+      "choices": [
+        ".ps1",
+        ".sh",
+        ".bat",
+        ".py"
+      ],
       "answer": 0,
       "explanation": ".ps1 is the extension for PowerShell scripts. .bat is for Command Prompt batch files."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A technician needs to automate a task on a Linux server using shell commands. Which file type is most appropriate?",
-      "choices": [".sh", ".vbs", ".bat", ".ps1"],
+      "choices": [
+        ".sh",
+        ".vbs",
+        ".bat",
+        ".ps1"
+      ],
       "answer": 0,
       "explanation": ".sh shell scripts run on Linux and macOS. .vbs and .bat are Windows script types."
     },
@@ -60,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "Which scripting language is cross-platform and commonly used for automation on Windows, macOS, and Linux?",
-      "choices": ["Python (.py)", "Batch (.bat)", "VBScript (.vbs)", "Windows Command Prompt (.cmd)"],
+      "choices": [
+        "Python (.py)",
+        "Batch (.bat)",
+        "VBScript (.vbs)",
+        "Windows Command Prompt (.cmd)"
+      ],
       "answer": 0,
       "explanation": "Python runs on all major operating systems and is popular for automation. Batch, .cmd, and VBScript files are Windows-only."
     },
@@ -68,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "Which file extension is used for JavaScript, which commonly runs in web browsers?",
-      "choices": [".js", ".py", ".sh", ".vbs"],
+      "choices": [
+        ".js",
+        ".py",
+        ".sh",
+        ".vbs"
+      ],
       "answer": 0,
       "explanation": ".js files contain JavaScript, used in web pages and also on servers through tools like Node.js."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user tries to run a PowerShell script on a Windows 11 PC and gets an error saying scripts are disabled. What is the most likely cause?",
+      "choices": [
+        "PowerShell's execution policy, which is Restricted by default on Windows client PCs",
+        "The script has a .bat extension",
+        "Python isn't installed",
+        "The PC needs a VNC client"
+      ],
+      "answer": 0,
+      "explanation": "On Windows client PCs, PowerShell blocks scripts by default until the execution policy allows them."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A technician needs a script to run every night at 11 p.m. on a Linux server. What should they use?",
+      "choices": [
+        "cron",
+        "Task Scheduler",
+        "Group Policy",
+        "RDP"
+      ],
+      "answer": 0,
+      "explanation": "cron schedules scripts on Linux (and macOS). Task Scheduler does the same on Windows."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A company still uses a VBScript sign-in script on Windows 11. What should IT plan to do?",
+      "choices": [
+        "Rewrite it in PowerShell, because VBScript is being phased out of Windows",
+        "Rename it to .ps1 without changes",
+        "Nothing, because VBScript will be supported forever",
+        "Convert it to a .sh file"
+      ],
+      "answer": 0,
+      "explanation": "Microsoft made VBScript an optional feature and plans to disable and then remove it."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A script needs to sign in to a server. Why shouldn't the password be typed directly in the script file?",
+      "choices": [
+        "Anyone who can open the file can read the password",
+        "Scripts can't contain text",
+        "Passwords make scripts run slower",
+        "The interpreter deletes passwords"
+      ],
+      "answer": 0,
+      "explanation": "Scripts are plain text. Credentials in them can be read by anyone with access to the file."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "In a script, what is the purpose of a line starting with # (in PowerShell, Bash, or Python)?",
+      "choices": [
+        "It's a comment for people, ignored by the computer",
+        "It runs the line as administrator",
+        "It ends the script",
+        "It starts an endless loop"
+      ],
+      "answer": 0,
+      "explanation": "Comments explain what the script does to the people who read it."
     }
   ]
 }

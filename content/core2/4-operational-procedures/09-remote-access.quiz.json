@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A technician needs secure, encrypted command-line access to a Linux server in a data center. Which tool should be used?",
-      "choices": ["SSH", "Telnet", "RDP", "SPICE"],
+      "choices": [
+        "SSH",
+        "Telnet",
+        "RDP",
+        "SPICE"
+      ],
       "answer": 0,
       "explanation": "SSH provides encrypted command-line access, especially to Linux and network devices. Telnet is unencrypted."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A help desk needs to take control of users' screens on Windows, macOS, and Linux computers with a single type of tool. Which is designed to work across operating systems?",
-      "choices": ["VNC", "RDP", "WinRM", "A VPN"],
+      "choices": [
+        "VNC",
+        "RDP",
+        "WinRM",
+        "A VPN"
+      ],
       "answer": 0,
       "explanation": "VNC is cross-platform screen sharing and remote control. RDP is mainly for Windows hosts."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A managed service provider wants to monitor 500 clients' computers, receive alerts, deploy patches, and run scripts from one console. What should it use?",
-      "choices": ["RMM software", "A single RDP connection", "Telnet", "A screen-sharing link"],
+      "choices": [
+        "RMM software",
+        "A single RDP connection",
+        "Telnet",
+        "A screen-sharing link"
+      ],
       "answer": 0,
       "explanation": "Remote monitoring and management (RMM) tools monitor and manage many computers from one console."
     },
@@ -42,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "An administrator wants to run PowerShell commands on 50 remote Windows servers without opening their desktops. Which technology fits?",
-      "choices": ["WinRM", "VNC", "SPICE", "A videoconference"],
+      "choices": [
+        "WinRM",
+        "VNC",
+        "SPICE",
+        "A videoconference"
+      ],
       "answer": 0,
       "explanation": "Windows Remote Management (WinRM) runs commands and PowerShell remotely, using ports 5985 (HTTP) and 5986 (HTTPS)."
     },
@@ -63,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "Remote employees need to reach internal file shares and apps securely, as if they were in the office. What should be provided?",
-      "choices": ["A VPN", "Telnet", "An unencrypted VNC session", "A splash screen"],
+      "choices": [
+        "A VPN",
+        "Telnet",
+        "An unencrypted VNC session",
+        "A splash screen"
+      ],
       "answer": 0,
       "explanation": "A VPN creates an encrypted tunnel into the private network, giving secure access to internal resources."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user with a Windows 11 Home laptop needs help, and will watch while the technician fixes it. Which built-in Windows tool fits?",
+      "choices": [
+        "Quick Assist",
+        "Remote Desktop hosting",
+        "WinRM",
+        "SPICE"
+      ],
+      "answer": 0,
+      "explanation": "Windows Home can't host Remote Desktop, but Quick Assist works on Home and is designed for helping a user who's present."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A technician wants to stop password-guessing attacks against a Linux server's SSH. What is a strong improvement?",
+      "choices": [
+        "Use key-based sign-in and disable password sign-in",
+        "Switch to Telnet",
+        "Move SSH to port 3389",
+        "Turn off encryption"
+      ],
+      "answer": 0,
+      "explanation": "SSH key pairs are much harder to attack than passwords. Telnet is unencrypted and worse."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A user called a number from a pop-up and let a 'technician' connect to their PC. What should be done first?",
+      "choices": [
+        "Disconnect the PC from the network, then scan or reinstall it and change passwords from a clean device",
+        "Leave the remote tool installed in case they call back",
+        "Pay the 'technician' to end the session",
+        "Only restart the PC"
+      ],
+      "answer": 0,
+      "explanation": "Cut the attacker's access, clean the PC, and change credentials using a device that wasn't compromised."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "An employee is connected to the office VPN. What does the VPN let them do?",
+      "choices": [
+        "Reach internal resources over an encrypted tunnel, as if they were in the office",
+        "Control another person's screen",
+        "Run PowerShell commands without signing in",
+        "View a virtual machine's display"
+      ],
+      "answer": 0,
+      "explanation": "A VPN connects the device to the network. Tools like RDP or file shares are then used through it."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "An attacker steals the password of a managed service provider's RMM account. Why is this especially serious?",
+      "choices": [
+        "One RMM account can reach and control every managed computer",
+        "RMM only stores public information",
+        "RMM accounts can only read printer status",
+        "RMM can't run scripts"
+      ],
+      "answer": 0,
+      "explanation": "RMM tools can run scripts and remote sessions on many computers, so they need MFA, logging, and least privilege."
     }
   ]
 }

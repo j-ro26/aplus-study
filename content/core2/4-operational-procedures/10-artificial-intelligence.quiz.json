@@ -18,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "An AI assistant gives a technician a Windows command with a switch that doesn't actually exist. What is this called?",
-      "choices": ["A hallucination", "Bias", "A change freeze", "Plagiarism"],
+      "choices": [
+        "A hallucination",
+        "Bias",
+        "A change freeze",
+        "Plagiarism"
+      ],
       "answer": 0,
       "explanation": "A hallucination is when AI produces confident-sounding but made-up information. Always verify commands before running them."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "An AI tool used to screen job applications consistently ranks one group of applicants lower because of patterns in its training data. What limitation is this?",
-      "choices": ["Bias", "Hallucination", "Latency", "Encryption"],
+      "choices": [
+        "Bias",
+        "Hallucination",
+        "Latency",
+        "Encryption"
+      ],
       "answer": 0,
       "explanation": "AI can inherit biases from its training data and produce unfair results."
     },
@@ -47,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A student submits an essay written entirely by an AI tool as their own original work, against school rules. What concern does this raise?",
-      "choices": ["Plagiarism", "Hallucination", "Data retention", "Chain of custody"],
+      "choices": [
+        "Plagiarism",
+        "Hallucination",
+        "Data retention",
+        "Chain of custody"
+      ],
       "answer": 0,
       "explanation": "Presenting AI-generated work as your own, where rules forbid it, is a plagiarism concern. Follow policy and disclose AI use."
     },
@@ -63,6 +78,84 @@
       ],
       "answer": 0,
       "explanation": "AI output can be inaccurate, so a person should verify it. AI is a helpful assistant, not a final authority."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Why can a large language model give a confident answer that is completely wrong?",
+      "choices": [
+        "It generates likely-sounding text based on patterns, not by looking up verified facts",
+        "It always searches the internet first",
+        "It's designed to give wrong answers on purpose",
+        "It only fails when the computer is offline"
+      ],
+      "answer": 0,
+      "explanation": "LLMs predict probable words. A plausible but wrong answer can come out in the same confident tone."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Before turning on an AI assistant that searches company files, what should IT fix?",
+      "choices": [
+        "Overshared file permissions, so the assistant can't surface files users shouldn't see",
+        "The color theme of the app",
+        "The users' wallpaper",
+        "The printer drivers"
+      ],
+      "answer": 0,
+      "explanation": "An AI assistant can only be as careful as the permissions of the account it uses."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "Employees are using a free AI tool that the company hasn't approved to summarize internal documents. What is this called, and why is it a problem?",
+      "choices": [
+        "Shadow AI; company data goes somewhere IT can't control",
+        "Private AI; it keeps data inside the company",
+        "A hallucination; the summaries are always wrong",
+        "Plagiarism; summaries are illegal"
+      ],
+      "answer": 0,
+      "explanation": "Using unapproved AI tools sends data outside the company's control, like unapproved cloud storage."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "An AI tool's answer includes a link to an article as its source. What should a technician do before relying on it?",
+      "choices": [
+        "Open the link and check that it exists and says what the AI claims",
+        "Trust it, because AI always cites real sources",
+        "Delete the answer",
+        "Forward it to customers right away"
+      ],
+      "answer": 0,
+      "explanation": "AI can hallucinate sources. Check that the reference is real and supports the claim."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Which describes an advantage of a private AI over a public AI tool?",
+      "choices": [
+        "It can be connected to approved internal data while the company keeps control of that data",
+        "It can never make mistakes",
+        "It doesn't need permissions to be set",
+        "It's always free to use"
+      ],
+      "answer": 0,
+      "explanation": "Private AI gives control over data and can use internal sources. It still needs permissions set and output checked."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A technician wants to ask a public AI tool for help with an error, and company policy allows it with care. What is the safest approach?",
+      "choices": [
+        "Remove names and identifying details, and replace real values with made-up examples",
+        "Paste the full ticket, including the customer's account number",
+        "Include the admin password so the AI can test it",
+        "Upload the whole server configuration"
+      ],
+      "answer": 0,
+      "explanation": "Leave out personal data, secrets, and identifying details when using public AI tools."
     }
   ]
 }

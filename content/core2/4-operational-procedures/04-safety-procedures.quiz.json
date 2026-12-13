@@ -70,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A technician is cleaning a very dusty PC with compressed air. What personal protection should they use?",
-      "choices": ["Safety goggles and an air filter mask", "An ESD strap only", "Rubber boots", "Nothing is needed"],
+      "choices": [
+        "Safety goggles and an air filter mask",
+        "An ESD strap only",
+        "Rubber boots",
+        "Nothing is needed"
+      ],
       "answer": 0,
       "explanation": "Goggles protect the eyes from flying dust, and an air filter mask keeps dust out of the lungs."
     },
@@ -78,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "Network cables run loose across an office walkway. What is the main safety concern?",
-      "choices": ["They are a trip hazard", "They make the network faster", "They cause ESD", "They overheat the switch"],
+      "choices": [
+        "They are a trip hazard",
+        "They make the network faster",
+        "They cause ESD",
+        "They overheat the switch"
+      ],
       "answer": 0,
       "explanation": "Loose cables in walkways are trip hazards. Use cable management such as covers, raceways, and ties."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Why should a technician put a stick of RAM inside an antistatic bag rather than lay it on top of the bag?",
+      "choices": [
+        "The outside of the bag can carry a static charge",
+        "The bag is only waterproof on the inside",
+        "RAM must be kept in the dark",
+        "The top of the bag is too slippery"
+      ],
+      "answer": 0,
+      "explanation": "Antistatic shielding bags protect what's inside. The outside surface can collect a charge."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A technician says, 'I didn't feel any static shock, so the part is fine.' Why is this wrong?",
+      "choices": [
+        "Discharges far too small to feel can still damage components",
+        "Static only damages parts that are powered on",
+        "Static can only damage power supplies",
+        "Parts are immune to static after installation"
+      ],
+      "answer": 0,
+      "explanation": "People feel static only above roughly 3,000 volts, but some components can be damaged by much less."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "An office has ABC extinguishers, and the server room has a CO₂ extinguisher. Why is CO₂ often chosen for electronics?",
+      "choices": [
+        "It leaves no powder residue in the equipment",
+        "It's the only type that works on paper",
+        "It uses water, which cools equipment fastest",
+        "It's designed for kitchen oil fires"
+      ],
+      "answer": 0,
+      "explanation": "ABC extinguishers can be used on electrical fires but leave residue. CO₂ works on electrical fires and leaves nothing behind."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Toner has spilled inside a printer and on the floor. What should be used to clean it?",
+      "choices": [
+        "A toner vacuum, and cold water for any remaining marks",
+        "A regular household vacuum",
+        "Hot water to dissolve it",
+        "Compressed air to blow it away"
+      ],
+      "answer": 0,
+      "explanation": "Regular vacuums can't hold toner's fine powder, and heat makes toner stick. Compressed air spreads it around."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A technician is about to lift a heavy server off a shelf. What should be done before lifting?",
+      "choices": [
+        "Check the weight and clear the path, and get help if it's heavy",
+        "Twist quickly to put it down faster",
+        "Bend at the waist to keep the legs straight",
+        "Hold it at arm's length"
+      ],
+      "answer": 0,
+      "explanation": "Plan the lift first. Keep the load close, bend the knees, lift with the legs, and don't twist."
     }
   ]
 }

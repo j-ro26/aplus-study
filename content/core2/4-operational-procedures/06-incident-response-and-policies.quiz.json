@@ -18,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "Evidence from a security incident is passed from a technician to a manager to a forensic investigator. What document records each person who handled it?",
-      "choices": ["Chain of custody", "An EULA", "An acceptable use policy", "A service-level agreement"],
+      "choices": [
+        "Chain of custody",
+        "An EULA",
+        "An acceptable use policy",
+        "A service-level agreement"
+      ],
       "answer": 0,
       "explanation": "The chain of custody documents everyone who handled the evidence, when, and why, so it stays trustworthy."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "An investigator needs to collect evidence from a running computer. Following the order of volatility, which should be collected first?",
-      "choices": ["The contents of RAM", "Files on the hard drive", "Backup tapes", "Printed documents"],
+      "choices": [
+        "The contents of RAM",
+        "Files on the hard drive",
+        "Backup tapes",
+        "Printed documents"
+      ],
       "answer": 0,
       "explanation": "RAM is volatile: it's lost when power is removed. Data that disappears fastest is collected first."
     },
@@ -47,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A hospital's IT team must protect patients' medical records. In the US, which law mainly regulates this healthcare data?",
-      "choices": ["HIPAA", "PCI DSS", "An EULA", "An NDA"],
+      "choices": [
+        "HIPAA",
+        "PCI DSS",
+        "An EULA",
+        "An NDA"
+      ],
       "answer": 0,
       "explanation": "HIPAA protects healthcare data in the US. PCI DSS applies to payment card data."
     },
@@ -55,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "Before signing in, every company computer shows a message that the system is for authorized use only and may be monitored. What is this?",
-      "choices": ["A splash screen (logon banner)", "A chain of custody", "A perpetual license", "An incident report"],
+      "choices": [
+        "A splash screen (logon banner)",
+        "A chain of custody",
+        "A perpetual license",
+        "An incident report"
+      ],
       "answer": 0,
       "explanation": "A splash screen shows a policy notice at sign-in that users must acknowledge, supporting compliance requirements."
     },
@@ -63,7 +83,12 @@
       "id": "q7",
       "type": "single",
       "prompt": "A company paid once for a software version and can use it indefinitely without renewal fees. What type of license is this?",
-      "choices": ["Perpetual", "Subscription", "Trial", "Open-source"],
+      "choices": [
+        "Perpetual",
+        "Subscription",
+        "Trial",
+        "Open-source"
+      ],
       "answer": 0,
       "explanation": "A perpetual license is paid once and can be used for that version forever. Subscriptions must be renewed."
     },
@@ -79,6 +104,58 @@
       ],
       "answer": 0,
       "explanation": "Working on a verified copy keeps the original unchanged. Matching hashes prove the copy is identical to the original."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "Investigators need to copy a suspect's drive without any chance of changing the original. What device do they connect it through?",
+      "choices": [
+        "A write blocker",
+        "A KVM switch",
+        "A surge suppressor",
+        "A loopback plug"
+      ],
+      "answer": 0,
+      "explanation": "A write blocker lets a drive be read but never written to, which protects the original evidence."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A company keeps old customer records for 15 years, although its policy and the law only require 7. What is the main risk?",
+      "choices": [
+        "More data can be exposed in a breach",
+        "The records become illegal to read",
+        "Backups stop working after 10 years",
+        "There is no risk in keeping data longer"
+      ],
+      "answer": 0,
+      "explanation": "Data retention works both ways: keeping data longer than needed increases what can be stolen."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A developer wants to use code released under the GPL in a program the company will distribute. What should they check first?",
+      "choices": [
+        "Whether the license requires sharing the program's source code under the same terms",
+        "Nothing, because open-source code has no rules",
+        "Whether the code has a perpetual license key",
+        "Whether the code is signed by Microsoft"
+      ],
+      "answer": 0,
+      "explanation": "Open-source licenses have conditions. Copyleft licenses like the GPL can require sharing source code when you distribute the software."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A company and an IT contractor will both share confidential information with each other during a project. Which agreement fits best?",
+      "choices": [
+        "A mutual non-disclosure agreement (MNDA)",
+        "An acceptable use policy",
+        "A service-level agreement",
+        "An end-user license agreement"
+      ],
+      "answer": 0,
+      "explanation": "An MNDA has both parties promise to protect each other's confidential information."
     }
   ]
 }

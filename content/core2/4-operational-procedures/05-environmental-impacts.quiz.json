@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A technician isn't sure how to safely dispose of a new type of cleaning chemical. Where should they look?",
-      "choices": ["The product's safety data sheet (SDS/MSDS)", "The Windows Event Viewer", "The SLA", "The ticketing system"],
+      "choices": [
+        "The product's safety data sheet (SDS/MSDS)",
+        "The Windows Event Viewer",
+        "The SLA",
+        "The ticketing system"
+      ],
       "answer": 0,
       "explanation": "The SDS (MSDS) explains a product's hazards, safe handling, first aid, and proper disposal."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A small office loses power for a few minutes several times a month, and users lose unsaved work. What should be installed?",
-      "choices": ["A UPS", "A surge suppressor", "An ESD mat", "A larger monitor"],
+      "choices": [
+        "A UPS",
+        "A surge suppressor",
+        "An ESD mat",
+        "A larger monitor"
+      ],
       "answer": 0,
       "explanation": "A UPS has a battery that keeps computers running through short outages and lets them shut down safely. A surge suppressor doesn't help in a blackout."
     },
@@ -81,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "A laser printer's fuser draws a large amount of power, which can overload a UPS meant for computers."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A technician gets toner in their eyes while replacing a cartridge. Where should they find the correct first-aid steps?",
+      "choices": [
+        "The first-aid section of the toner's safety data sheet",
+        "The printer's warranty card",
+        "The change management request",
+        "The knowledge base article for the printer driver"
+      ],
+      "answer": 0,
+      "explanation": "An SDS includes first-aid measures for each product. It's also where to look for handling and disposal."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A laptop is brought indoors from a car in freezing weather. What should the user do before turning it on?",
+      "choices": [
+        "Let it warm up to room temperature first",
+        "Turn it on right away to warm it up",
+        "Blow hot air into the vents",
+        "Put it in a refrigerator"
+      ],
+      "answer": 0,
+      "explanation": "Condensation can form inside cold equipment in warm air. Waiting until it reaches room temperature avoids it."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "What should be done with used lithium-ion batteries while they wait to be recycled?",
+      "choices": [
+        "Tape the terminals or bag them separately so they can't short-circuit",
+        "Store them together loosely in a metal box",
+        "Put them in regular recycling",
+        "Puncture them to drain them first"
+      ],
+      "answer": 0,
+      "explanation": "Exposed terminals touching each other can cause heat or fire. Damaged batteries need extra care."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A server is connected to a UPS. What else should be set up so the server isn't harmed in a long power outage?",
+      "choices": [
+        "The UPS's USB or network connection, so the server shuts down automatically",
+        "A second surge protector between the UPS and the wall",
+        "A laser printer on the same UPS",
+        "Nothing, because a UPS runs for days"
+      ],
+      "answer": 0,
+      "explanation": "A UPS typically runs for minutes. The connection lets the server shut down cleanly before the battery runs out."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "Before using compressed air to clean dust out of a PC, what should be done with its fans?",
+      "choices": [
+        "Hold them still so they don't spin",
+        "Remove all the fans' screws",
+        "Spray them first with water",
+        "Turn the PC on so the fans help"
+      ],
+      "answer": 0,
+      "explanation": "Compressed air can spin fans much faster than normal, which can damage them. Unplug the PC first, too."
     }
   ]
 }

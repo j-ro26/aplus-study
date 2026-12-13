@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A planned email server upgrade fails halfway through, and email is down. Which part of the change documentation tells the team how to return to the previous working state?",
-      "choices": ["The rollback plan", "The purpose of the change", "End-user acceptance", "The asset tag"],
+      "choices": [
+        "The rollback plan",
+        "The purpose of the change",
+        "End-user acceptance",
+        "The asset tag"
+      ],
       "answer": 0,
       "explanation": "A rollback plan describes how to undo the change and restore the way things were."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "Before rolling out a new Group Policy to 2,000 computers, IT applies it to a few isolated test machines that copy the real setup. What is this?",
-      "choices": ["Sandbox testing", "A change freeze", "Peer review", "A maintenance window"],
+      "choices": [
+        "Sandbox testing",
+        "A change freeze",
+        "Peer review",
+        "A maintenance window"
+      ],
       "answer": 0,
       "explanation": "Sandbox testing tries a change in a safe, isolated environment before it reaches real systems."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "Attackers are actively exploiting a flaw in the company's firewall, and the vendor just released a patch. What type of change is installing it immediately?",
-      "choices": ["Emergency change", "Standard change", "Normal change", "Change freeze"],
+      "choices": [
+        "Emergency change",
+        "Standard change",
+        "Normal change",
+        "Change freeze"
+      ],
       "answer": 0,
       "explanation": "An emergency change must happen right away and uses a faster approval process, with documentation and review afterward."
     },
@@ -29,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "Installing an approved browser on a user's PC follows the same low-risk steps every time and doesn't need board review. What type of change is this?",
-      "choices": ["Standard change", "Emergency change", "Normal change", "Rollback"],
+      "choices": [
+        "Standard change",
+        "Emergency change",
+        "Normal change",
+        "Rollback"
+      ],
       "answer": 0,
       "explanation": "Standard changes are routine, low-risk, and pre-approved, so they don't need a change board review each time."
     },
@@ -37,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A retailer allows no system changes from late November to early January except emergencies. What is this called?",
-      "choices": ["A change freeze", "A maintenance window", "A sandbox", "Scope of the change"],
+      "choices": [
+        "A change freeze",
+        "A maintenance window",
+        "A sandbox",
+        "Scope of the change"
+      ],
       "answer": 0,
       "explanation": "A change freeze is a period when no non-emergency changes are allowed, protecting critical business times."
     },
@@ -45,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "Which group reviews and approves normal changes before they're carried out?",
-      "choices": ["The change advisory board", "The end users", "The help desk tier 1 team", "The software vendor"],
+      "choices": [
+        "The change advisory board",
+        "The end users",
+        "The help desk tier 1 team",
+        "The software vendor"
+      ],
       "answer": 0,
       "explanation": "The change board (change advisory board) reviews risk and impact, then approves or rejects normal changes."
     },
@@ -53,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "After a new payroll system is installed and peer reviewed, the payroll team confirms it works correctly for their daily tasks. Which step is this?",
-      "choices": ["End-user acceptance", "Risk analysis", "Request form", "Sandbox testing"],
+      "choices": [
+        "End-user acceptance",
+        "Risk analysis",
+        "Request form",
+        "Sandbox testing"
+      ],
       "answer": 0,
       "explanation": "End-user acceptance is when users confirm the change works for them, which is the final sign-off."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "During an approved upgrade, a technician decides to also update an unrelated program on the same server because 'it only takes a minute.' What is the problem?",
+      "choices": [
+        "It's outside the approved scope and wasn't tested or planned for rollback",
+        "Nothing, because it saves a second maintenance window",
+        "Only the change board can install updates",
+        "Updates can't run during maintenance windows"
+      ],
+      "answer": 0,
+      "explanation": "Changes outside the approved scope can cause problems nobody expects. They need their own request."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A change request describes how likely problems are and how serious they would be, and rates it 'high.' What does this describe?",
+      "choices": [
+        "The risk level",
+        "The scope",
+        "The end-user acceptance",
+        "The rollback plan"
+      ],
+      "answer": 0,
+      "explanation": "Risk combines likelihood and impact, and the result is a risk level such as low, medium, or high."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A planned change will take about four hours, and the maintenance window is exactly four hours long. Why is this a problem?",
+      "choices": [
+        "There's no time left to roll back if something goes wrong",
+        "Maintenance windows must be at least eight hours",
+        "The change board can't approve four-hour changes",
+        "Changes must be finished in one hour"
+      ],
+      "answer": 0,
+      "explanation": "The window should also leave time to undo the change and restore service before users return."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A company's change plan includes a backup of the server. Why does it also need a rollback plan?",
+      "choices": [
+        "The rollback plan lists the steps and the decision point for returning everything to normal",
+        "The rollback plan replaces the need for testing",
+        "A backup and a rollback plan are the same thing",
+        "Rollback plans are only for emergency changes"
+      ],
+      "answer": 0,
+      "explanation": "A backup is a copy of data. The rollback plan says how and when to undo the change, and may use that backup."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A technician installs an urgent security patch overnight because attackers are actively exploiting the flaw. What should happen to the change afterwards?",
+      "choices": [
+        "It should be documented and reviewed",
+        "Nothing, because emergency changes skip the process",
+        "It should be undone in the morning",
+        "It should be hidden from the change board"
+      ],
+      "answer": 0,
+      "explanation": "Emergency changes get fast approval, but they're still recorded and reviewed afterwards."
     }
   ]
 }

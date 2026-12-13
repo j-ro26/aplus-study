@@ -83,7 +83,12 @@
       "id": "q7",
       "type": "single",
       "prompt": "A repair is finished. A week later, the technician calls the customer to make sure everything is still working. What is this?",
-      "choices": ["Following up to verify satisfaction", "Escalation", "A change freeze", "Chain of custody"],
+      "choices": [
+        "Following up to verify satisfaction",
+        "Escalation",
+        "A change freeze",
+        "Chain of custody"
+      ],
       "answer": 0,
       "explanation": "Following up confirms the fix worked and the customer is satisfied."
     },
@@ -99,6 +104,58 @@
       ],
       "answer": 0,
       "explanation": "Offer repair or replacement options when appropriate, with clear costs, so the customer can choose."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A technician says to a customer, 'I haven't seen that error before.' What should they say next to keep the customer's confidence?",
+      "choices": [
+        "Explain how they'll find out, such as researching it and checking with a colleague",
+        "Guess at a fix and try it",
+        "Tell the customer the error is their fault",
+        "Say the computer is too old to fix"
+      ],
+      "answer": 0,
+      "explanation": "Confidence means having a plan, not pretending to know. Honest next steps keep trust."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A technician thinks a repair will probably take two days but might take three. What should they tell the customer?",
+      "choices": [
+        "Three days, and update them if it's ready sooner",
+        "One day, to keep them happy",
+        "Nothing until it's done",
+        "That it can't be estimated at all"
+      ],
+      "answer": 0,
+      "explanation": "Set realistic expectations. Finishing early builds trust; missing a deadline you set loses it."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A customer says, 'Please, call me Sam,' after the technician addressed them as Dr. Jones. What should the technician do?",
+      "choices": [
+        "Call them Sam, following the customer's lead",
+        "Keep using Dr. Jones to stay formal",
+        "Avoid using any name",
+        "Ask a colleague what to call them"
+      ],
+      "answer": 0,
+      "explanation": "Start formal, then follow the customer's preference."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "Which question would best confirm a single detail after the customer has explained the problem?",
+      "choices": [
+        "'Is the power light green?'",
+        "'What were you doing when it happened?'",
+        "'Can you describe what you see?'",
+        "'What changed recently?'"
+      ],
+      "answer": 0,
+      "explanation": "Closed questions confirm details. Open-ended questions are better for gathering information at the start."
     }
   ]
 }
