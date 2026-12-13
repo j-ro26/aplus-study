@@ -74,7 +74,7 @@ This table matches the port list in the official 220-1201 objectives.
 | **389** | LDAP (Lightweight Directory Access Protocol) | TCP and UDP | Looking up **directory** information — users, groups, computers — for example in Microsoft **Active Directory**. |
 | **443** | HTTPS (HTTP Secure) | TCP | Web pages **encrypted with TLS**. The padlock in the browser. |
 | **445** | SMB / CIFS (Server Message Block / Common Internet File System) | TCP | **Modern Windows file and printer sharing** — mapped drives and shared folders (`\\server\share`). |
-| **3389** | RDP (Remote Desktop Protocol) | TCP | **Remote Desktop**: see and control a Windows computer's screen from another computer. |
+| **3389** | RDP (Remote Desktop Protocol) | TCP (and UDP) | **Remote Desktop**: see and control a Windows computer's screen from another computer. It connects over **TCP**; newer versions can also use **UDP 3389** for smoother performance. |
 
 You may also see these in real jobs, but they **aren't on the current A+ port list**: SNMP (UDP 161/162, network monitoring), secure email ports such as IMAPS (993) and POP3S (995), and SMTP mail submission on 587.
 

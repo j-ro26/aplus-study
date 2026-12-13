@@ -9,7 +9,7 @@ order: 3
 
 ## How RAM works
 
-The CPU works on data far faster than any drive can deliver it. So when you open a program or file, it's **copied from the drive into RAM**, and the CPU works with it there. RAM is thousands of times faster to reach than even a fast SSD.
+The CPU works on data far faster than any drive can deliver it. So when you open a program or file, it's **copied from the drive into RAM**, and the CPU works with it there. Getting a piece of data from RAM is roughly **hundreds of times faster** than getting it from even a fast SSD.
 
 RAM is **volatile**: everything in it is lost when the power goes off. That's why unsaved work disappears in a power cut, and why files must be saved to a drive.
 

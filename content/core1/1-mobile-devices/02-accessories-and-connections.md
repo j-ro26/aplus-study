@@ -22,7 +22,7 @@ Phones, tablets, and laptops connect to a lot of other things — chargers, head
 
 | Ability | What it means |
 |---|---|
-| **Data** | Speed depends on the USB version: from USB 2.0 speeds up to **USB4** (40 Gbps or more). **Thunderbolt** (Intel's high-speed technology) also uses the USB-C connector. |
+| **Data** | Speed depends on the USB version: from USB 2.0 speeds up to **USB4** (up to 40 Gbps, or 80 Gbps with the newer USB4 Version 2.0). **Thunderbolt** (Intel's high-speed technology) also uses the USB-C connector. |
 | **Power** | **USB Power Delivery (USB PD)** lets a charger and device agree on how much power to send — enough to charge a phone quickly, or a whole laptop (up to **240 W** with the newest version). |
 | **Video** | Through **DisplayPort Alt Mode** (or Thunderbolt), a USB-C port can drive a monitor directly — if the device supports it. Often marked with a DisplayPort or lightning-bolt (Thunderbolt) symbol next to the port. |
 
