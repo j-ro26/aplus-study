@@ -4,7 +4,7 @@ import type { AskedQuestion, Domain, Exam } from '../types/content'
 import { getDomainReview, getExam, questionRef } from './content'
 import type { AnsweredQuestion } from './lessonBreakdown'
 import { domainLessonQuestions } from './quizQuestions'
-import { PRACTICE_LENGTHS, type PracticeLength } from './practiceExamIds'
+import { PRACTICE_LENGTHS, type PracticeLength } from './quizIds'
 import { shuffledIndexes } from './shuffle'
 
 // Shares `total` questions between domains in proportion to their weights, always adding up to `total`

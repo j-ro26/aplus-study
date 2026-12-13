@@ -138,6 +138,12 @@ export async function fetchAttempt(learnerId: string, attemptId: number): Promis
   }
 }
 
+// Questions whose latest answer was wrong, as refs like "core1-2-03:q4".
+export async function fetchMissed(learnerId: string): Promise<string[]> {
+  const data = await request<{ question_ids: string[] }>(`/learners/${learnerId}/missed`)
+  return data.question_ids
+}
+
 // --- Accounts -------------------------------------------------------------------------------
 
 type ApiUser = { email: string; learner_id: string }

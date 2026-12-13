@@ -22,6 +22,10 @@ PASS_MARK = 0.8
 # The real A+ exams have up to 90 questions in 90 minutes.
 PRACTICE_EXAM_LENGTHS = {"quick": 30, "full": 90}
 
+# "Missed questions" practice: the quiz id, and the most questions one round may ask
+MISSED_REVIEW_ID = "missed-review"
+MISSED_REVIEW_SIZE = 20
+
 
 # --- Accounts -----------------------------------------------------------------------------
 

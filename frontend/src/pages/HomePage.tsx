@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import ProgressBar from '../components/ProgressBar'
 import { getExams, getLessonsInDomain, lessonUrl } from '../lib/content'
 import { countCompleted, findNextLesson } from '../lib/curriculumProgress'
-import { practiceExamUrl } from '../lib/practiceExamIds'
+import { practiceExamUrl } from '../lib/quizIds'
 import { useProgress } from '../lib/useProgress'
 
 export default function HomePage() {

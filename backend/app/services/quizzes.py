@@ -5,7 +5,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from app.config import CONTENT_DIR, PRACTICE_EXAM_LENGTHS
+from app.config import CONTENT_DIR, MISSED_REVIEW_ID, MISSED_REVIEW_SIZE, PRACTICE_EXAM_LENGTHS
 
 # The same quiz files the frontend uses. The server reads them so it can grade answers
 # itself instead of trusting a score sent by the browser.
@@ -57,11 +57,14 @@ class QuizSpec:
     - A domain review also has one pool: the questions from its domain's lessons.
     - A practice exam has no required questions and one pool per domain, sized by the domain's
       share of the real exam.
+    - The missed-questions review sets `max_questions` instead: it may ask any 1 to max_questions
+      questions from its pool (every question there is), so pool `pick` counts are ignored.
     """
 
     quiz_id: str
     required: dict[str, Question]  # reference → question
     pools: list[Pool] = field(default_factory=list)
+    max_questions: int = 0
 
 
 class QuestionSetError(ValueError):
@@ -105,6 +108,14 @@ def load_quiz_specs(content_dir: Path = CONTENT_DIR) -> dict[str, QuizSpec]:
         domain_questions.setdefault(path.parent, {}).update(own)
 
     specs.update(_practice_exam_specs(content_dir, domain_questions))
+
+    every_question = {ref: q for qs in domain_questions.values() for ref, q in qs.items()}
+    specs[MISSED_REVIEW_ID] = QuizSpec(
+        quiz_id=MISSED_REVIEW_ID,
+        required={},
+        pools=[Pool(questions=every_question, pick=0)],
+        max_questions=MISSED_REVIEW_SIZE,
+    )
     return specs
 
 
@@ -167,10 +178,8 @@ def get_quiz_spec(quiz_id: str) -> QuizSpec | None:
 
 def find_question(ref: str) -> Question | None:
     """Look up any question by its reference. None if it has since been removed from content."""
-    for spec in load_quiz_specs().values():
-        if ref in spec.required:
-            return spec.required[ref]
-    return None
+    spec = load_quiz_specs()[MISSED_REVIEW_ID]  # its pool holds every question, by reference
+    return spec.pools[0].questions.get(ref)
 
 
 def select_questions(spec: QuizSpec, question_ids: list[str] | None) -> list[str]:
@@ -192,6 +201,10 @@ def select_questions(spec: QuizSpec, question_ids: list[str] | None) -> list[str
     missing = [ref for ref in spec.required if ref not in question_ids]
     if missing:
         raise QuestionSetError(f"Missing questions: {missing}")
+    if spec.max_questions:
+        if not 1 <= len(question_ids) <= spec.max_questions:
+            raise QuestionSetError(f"Ask between 1 and {spec.max_questions} questions")
+        return question_ids
     for pool in spec.pools:
         picked = sum(1 for ref in question_ids if ref in pool.questions)
         if picked != pool.pick:

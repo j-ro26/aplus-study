@@ -7,6 +7,7 @@ import DomainReviewPage from './pages/DomainReviewPage'
 import HistoryPage from './pages/HistoryPage'
 import HomePage from './pages/HomePage'
 import LessonPage from './pages/LessonPage'
+import MissedPage from './pages/MissedPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PracticeExamPage from './pages/PracticeExamPage'
 import PracticeStartPage from './pages/PracticeStartPage'
@@ -26,6 +27,7 @@ export const routes: RouteObject[] = [
       { path: '/signup', element: <AuthPage mode="signup" /> },
       { path: '/history', element: <HistoryPage /> },
       { path: '/history/:attemptId', element: <AttemptPage /> },
+      { path: '/missed', element: <MissedPage /> },
       { path: '/:exam/practice', element: <PracticeStartPage /> },
       { path: '/:exam/practice/:length', element: <PracticeExamPage /> },
       { path: '/:exam/:domain/review', element: <DomainReviewPage /> },

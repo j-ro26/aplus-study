@@ -18,10 +18,17 @@ type Props = {
   // What to show after grading (pass/fail message, links), below the score.
   // `answered` lists each question with the learner's answer, e.g. for a per-lesson breakdown.
   renderOutcome: (result: AttemptResult, answered: AnsweredQuestion[]) => ReactNode
+  canRetry?: boolean // show "Retry quiz" at the end (default yes)
 }
 
 // Runs any quiz: one question at a time, check answer, explanation, then the server grades it.
-export default function QuizRunner({ quizId, header, pickQuestions, renderOutcome }: Props) {
+export default function QuizRunner({
+  quizId,
+  header,
+  pickQuestions,
+  renderOutcome,
+  canRetry = true,
+}: Props) {
   const { submitQuiz } = useProgress()
 
   // useState gives a component memory: a value plus a function to change it (which re-draws the page)
@@ -98,9 +105,11 @@ export default function QuizRunner({ quizId, header, pickQuestions, renderOutcom
               questions.map((q, i) => ({ ...q, chosen: answers[i] })),
             )}
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <button type="button" onClick={restart} className={secondaryButton}>
-                Retry quiz
-              </button>
+              {canRetry && (
+                <button type="button" onClick={restart} className={secondaryButton}>
+                  Retry quiz
+                </button>
+              )}
               <Link to={`/history/${result.attemptId}`} className={secondaryButton}>
                 Review answers / save as PDF
               </Link>

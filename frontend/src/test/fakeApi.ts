@@ -127,6 +127,19 @@ export async function fetchAttempt(_learnerId: string, attemptId: number): Promi
   }
 }
 
+// Same rule as the server: go through attempts oldest first, keep whether each question's
+// latest answer was right, and return the ones that weren't.
+export async function fetchMissed(_learnerId: string): Promise<string[]> {
+  checkServer()
+  const latestRight = new Map<string, boolean>()
+  for (const attempt of attempts) {
+    attempt.questionRefs.forEach((ref, i) => {
+      latestRight.set(ref, attempt.answers[i] === findQuestion(ref)?.answer)
+    })
+  }
+  return [...latestRight].filter(([, right]) => !right).map(([ref]) => ref)
+}
+
 // --- Accounts (same rules and messages as the real server) ----------------------------------
 
 function fakeUser(email: string): User {

@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { getExam } from '../lib/content'
-import { PRACTICE_LENGTHS, type PracticeLength, practiceExamUrl } from '../lib/practiceExamIds'
+import { PRACTICE_LENGTHS, type PracticeLength, practiceExamUrl } from '../lib/quizIds'
 import { PASS_PERCENT } from '../lib/useProgress'
 import NotFoundPage from './NotFoundPage'
 

@@ -99,6 +99,12 @@ class AttemptDetail(AttemptSummary):
     questions: list[ReviewedQuestion]
 
 
+class MissedQuestions(SQLModel):
+    """Questions the learner should practice: their latest answer to each was wrong."""
+
+    question_ids: list[str]  # references like "core1-2-03:q4"
+
+
 class LessonProgress(SQLModel):
     best_percent: int
     passed: bool

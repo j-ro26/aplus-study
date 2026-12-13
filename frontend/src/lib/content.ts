@@ -1,7 +1,13 @@
 import curriculum from '../../../content/curriculum.json'
 import type { Domain, DomainReview, Exam, ExamId, Lesson, Question, Quiz } from '../types/content'
 import { parseFrontMatter } from './frontMatter'
-import { PRACTICE_LENGTHS, parsePracticeExamId, practiceExamUrl } from './practiceExamIds'
+import {
+  MISSED_REVIEW_ID,
+  MISSED_URL,
+  PRACTICE_LENGTHS,
+  parsePracticeExamId,
+  practiceExamUrl,
+} from './quizIds'
 
 // Vite finds every lesson file at build time and bundles its text into the app.
 // The result maps each file path to its raw text:
@@ -151,6 +157,7 @@ export function describeQuiz(quizId: string): { title: string; url: string | nul
   if (lesson) return { title: `${lesson.title} quiz`, url: lessonUrl(lesson) }
   const review = getAllDomainReviews().find((r) => r.id === quizId)
   if (review) return { title: review.title, url: reviewUrl(review) }
+  if (quizId === MISSED_REVIEW_ID) return { title: 'Missed questions review', url: MISSED_URL }
   const practice = parsePracticeExamId(quizId)
   const exam = practice && getExam(practice.examId)
   if (practice && exam) {

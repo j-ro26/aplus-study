@@ -24,6 +24,9 @@ export default function Layout() {
                 A+ Study
               </Link>
               <div className="flex items-center gap-4 text-sm font-medium">
+                <Link to="/missed" className="text-slate-300 hover:text-sky-300">
+                  Missed questions
+                </Link>
                 <Link to="/history" className="text-slate-300 hover:text-sky-300">
                   Quiz history
                 </Link>

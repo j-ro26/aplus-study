@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { describeQuiz, getExam } from './content'
 import { formatTime } from './formatTime'
 import { breakdownByDomain, domainPool, pickPracticeQuestions, splitByWeight } from './practiceExam'
-import { parsePracticeExamId, practiceExamId } from './practiceExamIds'
+import { parsePracticeExamId, practiceExamId } from './quizIds'
 
 const core1 = getExam('core1')!
 const core2 = getExam('core2')!

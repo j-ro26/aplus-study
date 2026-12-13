@@ -1,4 +1,5 @@
-// Names, lengths, and URLs of the practice exams. No imports, so any file can use these safely.
+// Ids and URLs of the special quizzes (practice exams and missed questions).
+// No imports, so any file can use these safely.
 
 export type PracticeLength = 'quick' | 'full'
 
@@ -28,3 +29,9 @@ export function parsePracticeExamId(quizId: string): { examId: string; length: P
 export function practiceExamUrl(examId: string, length?: PracticeLength): string {
   return length ? `/${examId}/practice/${length}` : `/${examId}/practice`
 }
+
+// "Missed questions" practice: one quiz id for every round, and the most questions per round.
+// The backend has the same values (MISSED_REVIEW_ID and MISSED_REVIEW_SIZE in app/config.py).
+export const MISSED_REVIEW_ID = 'missed-review'
+export const MISSED_REVIEW_SIZE = 20
+export const MISSED_URL = '/missed'

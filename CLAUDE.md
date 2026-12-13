@@ -132,6 +132,9 @@ aplus-study/
   minute each). Quiz id `<exam>-practice-<length>`. `components/ExamRunner.tsx` runs them: timer, flags, no feedback
   until the end, auto-submit at 0, asks before leaving. `lib/practiceExam.ts` picks questions per domain by exam
   weight with `splitByWeight` — the backend's `split_by_weight` must give the same counts (shared test cases).
+- Missed questions: `/missed` (`pages/MissedPage.tsx`) loads the list with `useMissedQuestions` and practices up to 20
+  at a time through `QuizRunner` (`canRetry={false}`; "Back to my missed questions" reloads the list).
+  Special quiz ids and URLs live in `lib/quizIds.ts` (no imports, so `content.ts` can use it).
 - Quiz URLs add `/quiz`; a domain review is at `/:exam/:domain/review`; quiz history is `/history` and
   `/history/:attemptId` (with a "Save as PDF / Print" button that uses the browser's print window).
 - Every quiz runs through `components/QuizRunner.tsx`. `lib/quizQuestions.ts` decides which questions are asked.
@@ -171,7 +174,10 @@ aplus-study/
 - `services/quizzes.py` checks the question set the browser sends (`select_questions`): every required question,
   exactly `pick` from each `Pool`, no repeats or questions from other quizzes. A domain review has one pool (its
   lessons); a practice exam has one pool per domain (lessons + review questions), sized by `split_by_weight`.
-  Lengths live in `PRACTICE_EXAM_LENGTHS` (`app/config.py`) and `PRACTICE_LENGTHS` (`lib/practiceExamIds.ts`).
+  Lengths live in `PRACTICE_EXAM_LENGTHS` (`app/config.py`) and `PRACTICE_LENGTHS` (`lib/quizIds.ts`).
+- Missed questions: `GET /learners/{id}/missed` (`services/missed.py`) returns refs whose LATEST answer was wrong or
+  skipped. The `missed-review` quiz (`max_questions` = `MISSED_REVIEW_SIZE`, 20) may ask any 1–20 known questions.
+  `find_question` looks refs up in that quiz's pool, which holds every question.
 - The backend reads quiz answers from `content/` (`app/services/quizzes.py`) — never trust a score sent by the browser.
 - Tables are created at startup (`create_db_and_tables`). No migrations yet: if a model changes, either delete
   `backend/aplus.db` during development or add the column with a one-off `ALTER TABLE` to keep the owner's progress
@@ -237,7 +243,7 @@ aplus-study/
 
 ## Roadmap
 **Status (Dec 2026):** Phases 0–4 done and merged (Phase 4: accounts with guest mode). Phase 5 in progress on
-`phase-5-practice-exams`: timed practice exams done; next: review missed questions, mobile layout, dark mode, deploy. Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
+`phase-5-practice-exams`: timed practice exams and missed-question review done; next: mobile layout, dark mode, deploy. Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
 **Content depth pass (complete, Dec 2026):** the owner asked for deeper lessons. Each lesson gets "How it works"
 explanations, "On the job" examples, an "Exam tips and traps" section, and a quiz of 10–12 questions (new question ids
 continue from the old ones). Done: **all 64 lessons in Core 1 and Core 2** (Dec 2026, one branch per domain, `content-depth-<exam>-d<n>`).

@@ -5,7 +5,13 @@ import LessonBreakdown from '../components/LessonBreakdown'
 import { getExam } from '../lib/content'
 import type { AnsweredQuestion } from '../lib/lessonBreakdown'
 import { breakdownByDomain, pickPracticeQuestions } from '../lib/practiceExam'
-import { isPracticeLength, PRACTICE_LENGTHS, practiceExamId, practiceExamUrl } from '../lib/practiceExamIds'
+import {
+  isPracticeLength,
+  MISSED_URL,
+  PRACTICE_LENGTHS,
+  practiceExamId,
+  practiceExamUrl,
+} from '../lib/quizIds'
 import { PASS_PERCENT } from '../lib/useProgress'
 import type { AttemptResult } from '../types/progress'
 import NotFoundPage from './NotFoundPage'
@@ -110,8 +116,8 @@ function ExamOutcome({
       </details>
 
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link to="/" className={secondaryButton}>
-          Home
+        <Link to={MISSED_URL} className={secondaryButton}>
+          Practice missed questions
         </Link>
         <Link to={practiceExamUrl(examId)} className={primaryButton}>
           Choose another practice exam
