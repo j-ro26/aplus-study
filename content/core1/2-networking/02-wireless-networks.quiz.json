@@ -142,7 +142,7 @@
         "The laptop needs a Bluetooth adapter"
       ],
       "answer": 0,
-      "explanation": "Only Wi-Fi 6E and Wi-Fi 7 devices support 6 GHz. The laptop can join the 5 GHz network instead, or get a newer wireless card."
+      "explanation": "Using 6 GHz takes a Wi-Fi 6E device, or a Wi-Fi 7 device with a 6 GHz radio. The laptop can join the 5 GHz network instead, or get a newer wireless card."
     },
     {
       "id": "q12",

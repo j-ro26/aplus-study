@@ -78,7 +78,7 @@ Because it carries light, not electricity, fiber is:
 | Cable | Notes |
 |---|---|
 | **USB 2.0** | Up to **480 Mbps**. Maximum cable length about **5 m**. Fine for keyboards, mice, and printers. |
-| **USB 3.0** | Up to **5 Gbps**. USB-A 3.0 ports are often **blue**, and the connectors have extra pins. Later versions are faster (10 and 20 Gbps), and **USB4** reaches 40 Gbps or more. |
+| **USB 3.0** | Up to **5 Gbps**. USB-A 3.0 ports are often **blue**, and the connectors have extra pins. Later versions are faster (10 and 20 Gbps), and **USB4** reaches up to 40 Gbps (up to 80 Gbps with the newer USB4 Version 2.0). |
 | **Thunderbolt** | Very fast: Thunderbolt 3 and 4 up to **40 Gbps**, Thunderbolt 5 up to 80 Gbps. Carries data, video, and power in one cable, and can **daisy-chain** devices. Thunderbolt 3 and newer use the **USB-C** connector; ports are marked with a **lightning-bolt** symbol. |
 | **Serial** | Old, slow standard (**RS-232**) with a **DB9** connector. Still used to connect to the **console port** of network switches and routers — today usually through a **USB-to-serial adapter**. |
 
