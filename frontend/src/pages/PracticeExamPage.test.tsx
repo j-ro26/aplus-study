@@ -77,8 +77,11 @@ test('the exam shows no feedback, then grades everything at the end', async () =
 test('you can go back, change an answer, and flag questions', () => {
   open('/core1/practice/quick')
   chooseAnswer()
-  fireEvent.click(screen.getByRole('button', { name: '⚐ Flag for review' }))
-  expect(screen.getByRole('button', { name: '⚑ Flagged' })).toHaveAttribute('aria-pressed', 'true')
+  const flag = screen.getByRole('button', { name: 'Flag for review' })
+  expect(flag).toHaveAttribute('aria-pressed', 'false')
+  fireEvent.click(flag)
+  expect(flag).toHaveAttribute('aria-pressed', 'true')
+  expect(flag).toHaveTextContent('⚑ Flagged')
 
   fireEvent.click(screen.getByRole('button', { name: 'Question 5' }))
   expect(screen.getByText('Question 5 of 30')).toBeInTheDocument()

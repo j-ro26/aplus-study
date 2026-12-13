@@ -132,6 +132,9 @@ aplus-study/
   minute each). Quiz id `<exam>-practice-<length>`. `components/ExamRunner.tsx` runs them: timer, flags, no feedback
   until the end, auto-submit at 0, asks before leaving. `lib/practiceExam.ts` picks questions per domain by exam
   weight with `splitByWeight` — the backend's `split_by_weight` must give the same counts (shared test cases).
+- Mobile: pages must fit a 390px-wide phone screen (checked Dec 2026 with headless Edge on every page and all 64
+  lessons). The top bar collapses into a "☰ Menu" button below `md` (`SiteNav` in `Layout.tsx`). Lesson tables and
+  code blocks scroll sideways inside themselves (`.lesson-content` in `index.css`), never widening the page.
 - Missed questions: `/missed` (`pages/MissedPage.tsx`) loads the list with `useMissedQuestions` and practices up to 20
   at a time through `QuizRunner` (`canRetry={false}`; "Back to my missed questions" reloads the list).
   Special quiz ids and URLs live in `lib/quizIds.ts` (no imports, so `content.ts` can use it).
@@ -243,7 +246,7 @@ aplus-study/
 
 ## Roadmap
 **Status (Dec 2026):** Phases 0–4 done and merged (Phase 4: accounts with guest mode). Phase 5 in progress on
-`phase-5-practice-exams`: timed practice exams and missed-question review done; next: mobile layout, dark mode, deploy. Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
+`phase-5-practice-exams`: timed practice exams, missed-question review, and mobile layout done; next: dark mode, deploy. Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
 **Content depth pass (complete, Dec 2026):** the owner asked for deeper lessons. Each lesson gets "How it works"
 explanations, "On the job" examples, an "Exam tips and traps" section, and a quiz of 10–12 questions (new question ids
 continue from the old ones). Done: **all 64 lessons in Core 1 and Core 2** (Dec 2026, one branch per domain, `content-depth-<exam>-d<n>`).

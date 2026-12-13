@@ -193,30 +193,41 @@ export default function ExamRunner({ quizId, header, pickQuestions, minutes, ren
         />
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+      {/* Three equal columns, so the buttons always fit on one row, even on a phone.
+          `compact` trims the side padding on small screens. */}
+      <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
         <button
           type="button"
           onClick={() => setIndex(index - 1)}
           disabled={index === 0}
-          className={`${secondaryButton} disabled:cursor-not-allowed disabled:opacity-40`}
+          aria-label="Previous question"
+          className={`${secondaryButton} ${compact} disabled:cursor-not-allowed disabled:opacity-40`}
         >
-          ← Previous
+          {/* "Back" on phones, "Previous" on wider screens */}
+          ← <span className="sm:hidden">Back</span>
+          <span className="hidden sm:inline">Previous</span>
         </button>
         <button
           type="button"
           onClick={toggleFlag}
           aria-pressed={flagged[index]} // tells screen readers whether it's switched on
-          className={`${secondaryButton} ${flagged[index] ? 'border-amber-500 text-amber-300' : ''}`}
+          aria-label="Flag for review" // the full name for screen readers; the screen shows a short one
+          className={`${secondaryButton} ${compact} ${flagged[index] ? 'border-amber-500 text-amber-300' : ''}`}
         >
-          {flagged[index] ? '⚑ Flagged' : '⚐ Flag for review'}
+          {flagged[index] ? '⚑ Flagged' : '⚐ Flag'}
         </button>
         {index < questions.length - 1 ? (
-          <button type="button" onClick={() => setIndex(index + 1)} className={primaryButton}>
+          <button type="button" onClick={() => setIndex(index + 1)} className={`${primaryButton} ${compact}`}>
             Next →
           </button>
         ) : (
-          <button type="button" onClick={() => setConfirming(true)} className={primaryButton}>
-            Finish exam
+          <button
+            type="button"
+            onClick={() => setConfirming(true)}
+            aria-label="Finish exam"
+            className={`${primaryButton} ${compact}`}
+          >
+            Finish
           </button>
         )}
       </div>
@@ -291,6 +302,9 @@ export default function ExamRunner({ quizId, header, pickQuestions, minutes, ren
     </>
   )
 }
+
+// Less side padding on phones, so three buttons fit side by side
+const compact = 'px-2 text-sm sm:px-5 sm:text-base'
 
 function shuffleChoices(questions: AskedQuestion[]): number[][] {
   return questions.map((q) => shuffledIndexes(q.question.choices.length))

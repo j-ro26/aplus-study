@@ -57,7 +57,8 @@ export default function HomePage() {
                       to={`/${exam.id}/${domain.slug}`}
                       className="block rounded-lg border border-slate-800 bg-slate-900 px-4 py-3 hover:border-sky-500"
                     >
-                      <span className="flex items-center justify-between gap-4">
+                      {/* Phones: the counts go under the title. sm and up: side by side. */}
+                      <span className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                         <span>
                           <span className="text-slate-400">{domain.number}</span> {domain.title}
                         </span>
