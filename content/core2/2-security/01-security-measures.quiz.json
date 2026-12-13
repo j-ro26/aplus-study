@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "Employees keep holding the secure door open for people walking in behind them. Which physical control best prevents this tailgating?",
-      "choices": ["An access control vestibule", "Bollards", "Motion sensors", "Brighter lighting"],
+      "choices": [
+        "An access control vestibule",
+        "Bollards",
+        "Motion sensors",
+        "Brighter lighting"
+      ],
       "answer": 0,
       "explanation": "An access control vestibule has two doors, and the second opens only after the first closes, so only one person enters at a time."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A company wants to stop cars from being driven into the glass front of its building. What should be installed?",
-      "choices": ["Bollards", "Badge readers", "Magnetometers", "Key fobs"],
+      "choices": [
+        "Bollards",
+        "Badge readers",
+        "Magnetometers",
+        "Key fobs"
+      ],
       "answer": 0,
       "explanation": "Bollards are sturdy posts that block vehicles while still letting people walk past."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A new accounting clerk is given access only to the accounting folders, not to HR or engineering files. Which principle is being followed?",
-      "choices": ["Least privilege", "Single sign-on", "Zero-day", "Defense by obscurity"],
+      "choices": [
+        "Least privilege",
+        "Single sign-on",
+        "Zero-day",
+        "Defense by obscurity"
+      ],
       "answer": 0,
       "explanation": "The principle of least privilege gives users only the access their job requires."
     },
@@ -42,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A company wants to automatically block emails that contain customer credit card numbers from being sent outside the organization. What should it use?",
-      "choices": ["Data loss prevention (DLP)", "Single sign-on (SSO)", "A magnetometer", "A badge reader"],
+      "choices": [
+        "Data loss prevention (DLP)",
+        "Single sign-on (SSO)",
+        "A magnetometer",
+        "A badge reader"
+      ],
       "answer": 0,
       "explanation": "DLP detects sensitive data, such as card numbers, and stops it from leaving the company."
     },
@@ -50,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "Users complain about signing in separately to email, the HR portal, and the file system. What lets them sign in once to reach all of them?",
-      "choices": ["Single sign-on (SSO)", "Least privilege", "An access control list", "Just-in-time access"],
+      "choices": [
+        "Single sign-on (SSO)",
+        "Least privilege",
+        "An access control list",
+        "Just-in-time access"
+      ],
       "answer": 0,
       "explanation": "SSO lets one sign-in grant access to many apps. Standards like SAML often make it work across websites."
     },
@@ -58,7 +83,12 @@
       "id": "q7",
       "type": "single",
       "prompt": "An organization stops automatically trusting devices just because they're on the internal network, and checks every access request instead. Which model is this?",
-      "choices": ["Zero Trust", "Least privilege", "Workgroup", "Defense by obscurity"],
+      "choices": [
+        "Zero Trust",
+        "Least privilege",
+        "Workgroup",
+        "Defense by obscurity"
+      ],
       "answer": 0,
       "explanation": "Zero Trust means never trust, always verify: every user and device is checked for every request, wherever it is."
     },
@@ -66,9 +96,66 @@
       "id": "q8",
       "type": "single",
       "prompt": "Administrators should get elevated rights only for the hour they need them for a task, after which the rights are removed automatically. What is this called?",
-      "choices": ["Just-in-time access", "Single sign-on", "Directory services", "Data loss prevention"],
+      "choices": [
+        "Just-in-time access",
+        "Single sign-on",
+        "Directory services",
+        "Data loss prevention"
+      ],
       "answer": 0,
       "explanation": "Just-in-time access grants privileges only when needed and for a limited time, usually managed with PAM tools."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A website asks for a password and then a PIN that the user memorized. Is this multifactor authentication?",
+      "choices": [
+        "No, because both are something you know",
+        "Yes, because there are two steps",
+        "Yes, because a PIN is something you have",
+        "No, because MFA always needs a fingerprint"
+      ],
+      "answer": 0,
+      "explanation": "MFA needs different kinds of proof. A password and a PIN are the same kind, so a trick that steals one can steal the other too."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A user keeps getting sign-in approval requests on their phone that they didn't start. What should they do?",
+      "choices": [
+        "Deny them, change the password, and report it",
+        "Approve one so that the requests stop",
+        "Uninstall the authenticator app",
+        "Switch the account to password-only sign-in"
+      ],
+      "answer": 0,
+      "explanation": "The requests mean someone already has the password and needs the approval to get in. Deny them and change the password."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "An employee loses an access badge. Why is this easier to deal with than a lost metal key?",
+      "choices": [
+        "The badge can be disabled in the system without changing the lock",
+        "Badges can't be used by anyone else",
+        "Badges always need a fingerprint too",
+        "The door stops working until the badge is found"
+      ],
+      "answer": 0,
+      "explanation": "One badge can be switched off while everyone else's keeps working. A lost metal key usually means changing the lock."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A clinic wants doors that open using a body feature, so staff don't have to carry anything. Which technology fits?",
+      "choices": [
+        "A palm print scanner",
+        "A key fob",
+        "A smart card",
+        "A magnetometer"
+      ],
+      "answer": 0,
+      "explanation": "A palm print is biometric: something you are. Fobs and smart cards must be carried, and a magnetometer only detects metal."
     }
   ]
 }

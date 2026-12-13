@@ -31,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A company website was updated, but one user still sees the old version with broken images. Other users see it fine. What should be tried first?",
-      "choices": ["Clear the browser cache", "Disable secure DNS", "Install a new extension", "Turn off HTTPS"],
+      "choices": [
+        "Clear the browser cache",
+        "Disable secure DNS",
+        "Install a new extension",
+        "Turn off HTTPS"
+      ],
       "answer": 0,
       "explanation": "The cache stores copies of pages and images. Clearing it makes the browser download the current version."
     },
@@ -65,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A user wants to stop others on a public Wi-Fi network from seeing which website names their browser looks up. Which setting helps?",
-      "choices": ["Secure DNS (DNS over HTTPS)", "Pop-up blocker", "Browser sync", "Clearing the cache"],
+      "choices": [
+        "Secure DNS (DNS over HTTPS)",
+        "Pop-up blocker",
+        "Browser sync",
+        "Clearing the cache"
+      ],
       "answer": 0,
       "explanation": "Secure DNS encrypts DNS lookups, so others on the network can't see or tamper with them."
     },
@@ -81,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "Official sources are trusted. Third-party sites and pop-ups may bundle adware or malware with the installer."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A laptop that was stored for two years shows certificate warnings on every HTTPS site. Other computers on the network are fine. What should be checked first?",
+      "choices": [
+        "The laptop's date and time",
+        "The router's firmware",
+        "The websites' certificates",
+        "The pop-up blocker"
+      ],
+      "answer": 0,
+      "explanation": "Certificates are valid only between two dates. With the wrong date, the laptop thinks that all of them are invalid."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A link leads to a bank sign-in page that uses HTTPS without any warning, but the address is 'mybank-login.example' instead of the bank's real one. What is true?",
+      "choices": [
+        "It may be fake; HTTPS only shows that the connection to that address is encrypted",
+        "It's safe, because it has a valid certificate",
+        "It's safe if it opens in private browsing",
+        "It's only unsafe if a pop-up appears"
+      ],
+      "answer": 0,
+      "explanation": "Criminals can get valid certificates for their own addresses. Always check the address itself."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A user's searches are redirected to a strange site in one browser, but not in a private window of that browser or in other browsers. What is the most likely cause?",
+      "choices": [
+        "A browser extension",
+        "A failing hard drive",
+        "The router's DNS setting",
+        "An expired website certificate"
+      ],
+      "answer": 0,
+      "explanation": "Extensions are normally turned off in private windows. Disable them all, and then turn them on one by one to find the bad one."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A training website opens its lessons in a new window, but nothing happens when the user clicks 'Start.' What is the best solution?",
+      "choices": [
+        "Allow pop-ups for that website only",
+        "Turn off the pop-up blocker for all websites",
+        "Delete all saved passwords",
+        "Turn off the firewall"
+      ],
+      "answer": 0,
+      "explanation": "The blocker stopped a window the user needs. An exception for the one site keeps the protection everywhere else."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "An employee signs in to the browser on their work PC with a personal account and turns on sync. What is the main risk?",
+      "choices": [
+        "Saved work passwords could be copied to their personal devices",
+        "The browser will stop receiving updates",
+        "All HTTPS connections become unencrypted",
+        "The PC will leave the company domain"
+      ],
+      "answer": 0,
+      "explanation": "Sync copies passwords, bookmarks, and history to every device that uses the account. Use a work account or profile for work."
     }
   ]
 }

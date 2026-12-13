@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A technician is setting up a new wireless router, and all the office's devices support the newest standard. Which security setting should be chosen?",
-      "choices": ["WPA3", "WPA2 with TKIP", "WEP", "Open with no password"],
+      "choices": [
+        "WPA3",
+        "WPA2 with TKIP",
+        "WEP",
+        "Open with no password"
+      ],
       "answer": 0,
       "explanation": "WPA3 is the newest and most secure Wi-Fi security protocol. TKIP and WEP are old and weak."
     },
@@ -39,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "Network administrators sign in to routers and switches, and the company wants the entire sign-in conversation encrypted. Which authentication protocol fits best?",
-      "choices": ["TACACS+", "RADIUS", "TKIP", "WPA2 Personal"],
+      "choices": [
+        "TACACS+",
+        "RADIUS",
+        "TKIP",
+        "WPA2 Personal"
+      ],
       "answer": 0,
       "explanation": "TACACS+ is designed for device administration, uses TCP, and encrypts the whole message. RADIUS encrypts only the password."
     },
@@ -47,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "Which protocol does Active Directory use to sign users in and give them tickets for accessing network services?",
-      "choices": ["Kerberos", "TACACS+", "TKIP", "SAE"],
+      "choices": [
+        "Kerberos",
+        "TACACS+",
+        "TKIP",
+        "SAE"
+      ],
       "answer": 0,
       "explanation": "Kerberos issues tickets after sign-in, so users can reach services without sending their password again."
     },
@@ -63,6 +78,84 @@
       ],
       "answer": 0,
       "explanation": "WPA3 Personal replaces the WPA2 pre-shared key handshake with SAE, which resists offline password-guessing."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "After an office switches its Wi-Fi to WPA3 only, an older printer can no longer connect, and no firmware update is available. What is the best solution?",
+      "choices": [
+        "Use WPA2/WPA3 mixed mode, or connect the printer by cable",
+        "Switch the whole network to TKIP",
+        "Remove the Wi-Fi password",
+        "Switch the whole network to WEP"
+      ],
+      "answer": 0,
+      "explanation": "The printer only supports WPA2. Mixed mode with AES, or a cable, keeps it working without going back to weak security."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user changes their company password, and then their laptop can't connect to the WPA2-Enterprise Wi-Fi. Other users are fine. What should be tried first?",
+      "choices": [
+        "Forget the network and sign in again with the new password",
+        "Replace the access point",
+        "Change the shared Wi-Fi password",
+        "Disable encryption on the access point"
+      ],
+      "answer": 0,
+      "explanation": "Enterprise Wi-Fi uses the person's own account. The laptop is still sending the old saved password."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "One PC can't sign in to its Active Directory domain, although the network works and the password is correct. The PC's clock is two hours wrong. Why does this matter?",
+      "choices": [
+        "Kerberos tickets are time-stamped and need closely matching clocks",
+        "RADIUS only works during office hours",
+        "AES encryption keys expire every hour",
+        "The domain controller only accepts one time zone"
+      ],
+      "answer": 0,
+      "explanation": "By default, Active Directory allows a difference of only 5 minutes. Correct the clock, and check the CMOS battery if it keeps happening."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "In an 802.1X enterprise network, what does the access point do when a laptop tries to join?",
+      "choices": [
+        "It passes the sign-in to the RADIUS server and blocks access until it's accepted",
+        "It compares the password with its own list of employees",
+        "It gives the laptop a Kerberos ticket",
+        "It asks the laptop for the shared Wi-Fi password"
+      ],
+      "answer": 0,
+      "explanation": "The access point is only the go-between. The RADIUS server checks the account and answers accept or reject."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A company wants junior technicians to view switch settings, while only senior technicians can change them, with every command recorded. Which is the best fit?",
+      "choices": [
+        "TACACS+",
+        "WPA3-Personal",
+        "TKIP",
+        "A pre-shared key"
+      ],
+      "answer": 0,
+      "explanation": "TACACS+ separates authentication, authorization, and accounting, so it can control and log individual commands on network devices."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A remote-access VPN only requires a username and password. Which change best protects it if an employee's password is stolen?",
+      "choices": [
+        "Require multifactor authentication",
+        "Hide the office Wi-Fi name",
+        "Switch the office Wi-Fi from TKIP to AES",
+        "Use the same password for VPN and email"
+      ],
+      "answer": 0,
+      "explanation": "With MFA, the attacker also needs the second factor. The office Wi-Fi settings don't protect a VPN reached from the internet."
     }
   ]
 }
