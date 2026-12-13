@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A conference room projector keeps shutting itself off after about 20 minutes. The air filter is clogged with dust. What is the most likely cause?",
-      "choices": ["A burnt-out bulb", "Overheating", "The wrong input source", "A bad video driver"],
+      "choices": [
+        "A burnt-out bulb",
+        "Overheating",
+        "The wrong input source",
+        "A bad video driver"
+      ],
       "answer": 1,
       "explanation": "A clogged filter blocks airflow, so the projector overheats and shuts down to protect itself. Clean or replace the filter."
     },
@@ -39,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A projector mounted at an angle shows an image that is wider at the top than at the bottom. What feature fixes this?",
-      "choices": ["Overscan", "Keystone correction", "Refresh rate", "Color profile"],
+      "choices": [
+        "Overscan",
+        "Keystone correction",
+        "Refresh rate",
+        "Color profile"
+      ],
       "answer": 1,
       "explanation": "Keystone correction straightens the trapezoid-shaped image you get when a projector is angled toward the screen."
     },
@@ -47,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "An OLED display in a lobby shows a faint company logo even when other content is playing. The logo had been displayed nonstop for months. What is this?",
-      "choices": ["Dead pixels", "Burn-in", "A burnt-out bulb", "Incorrect input source"],
+      "choices": [
+        "Dead pixels",
+        "Burn-in",
+        "A burnt-out bulb",
+        "Incorrect input source"
+      ],
       "answer": 1,
       "explanation": "Burn-in is a permanent ghost image left by content that stayed on screen too long. OLED displays are especially prone to it."
     },
@@ -76,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "VGA carries red, green, and blue on separate pins. A damaged cable or bent pin can drop a color and tint the image, and wiggling the cable changing it is a giveaway."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A monitor's picture has strange colors, but the monitor's own on-screen menu looks perfectly normal. What does this suggest?",
+      "choices": [
+        "The monitor works, and the problem is the cable or the computer",
+        "The monitor's panel has failed",
+        "The monitor's backlight has failed",
+        "The monitor has burn-in"
+      ],
+      "answer": 0,
+      "explanation": "The monitor draws its own menu without the computer. If the menu looks right, the panel is fine, so check the cable, graphics card, and settings."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A user says their monitor turns orange every evening and goes back to normal in the morning. What is the most likely cause?",
+      "choices": [
+        "Windows Night light is scheduled to turn on",
+        "A pin in the cable is bent",
+        "The graphics card is overheating",
+        "The display has dead pixels"
+      ],
+      "answer": 0,
+      "explanation": "Night light makes the screen warmer on a schedule, often at sunset. A hardware fault wouldn't follow the clock so neatly."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A desktop picture on a TV is cut off slightly on all four edges, so the taskbar is partly hidden. Which setting should be changed?",
+      "choices": [
+        "Turn off overscan in the TV's picture settings",
+        "Increase the keystone correction",
+        "Select a different playback device",
+        "Lower the brightness"
+      ],
+      "answer": 0,
+      "explanation": "Overscan enlarges the picture a little so the edges fall outside the screen. Turning it off shows the full desktop."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A laptop's screen flickers whenever the lid is moved, but an external monitor works perfectly. What is the most likely cause?",
+      "choices": [
+        "A worn internal display cable at the hinge",
+        "A faulty graphics driver",
+        "An incorrect input source",
+        "The wrong native resolution"
+      ],
+      "answer": 0,
+      "explanation": "The perfect external picture shows that the graphics hardware and driver work. Flicker that follows the lid's movement points to the cable that runs through the hinge."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A graphics-heavy game shows random colored blocks and lines after ten minutes of play, and the graphics card's fan isn't spinning. What is the most likely cause?",
+      "choices": [
+        "The graphics card is overheating",
+        "The monitor has stuck pixels",
+        "The HDMI cable doesn't carry audio",
+        "The projector lamp is worn out"
+      ],
+      "answer": 0,
+      "explanation": "Artifacts that appear after the card warms up suggest overheating, and a stopped fan explains it. Fix or replace the cooling, then test again."
     }
   ]
 }

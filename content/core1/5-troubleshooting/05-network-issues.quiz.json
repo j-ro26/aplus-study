@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "Users say internet phone calls sound choppy and robotic, even though downloads are fast. A repeated ping shows reply times jumping between 20 ms and 300 ms. What is the problem?",
-      "choices": ["Jitter", "Port flapping", "An authentication failure", "A DNS failure"],
+      "choices": [
+        "Jitter",
+        "Port flapping",
+        "An authentication failure",
+        "A DNS failure"
+      ],
       "answer": 0,
       "explanation": "Jitter is variation in latency. Voice calls need packets to arrive at a steady pace, so uneven delays make the audio choppy even when bandwidth is fine."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "Which router feature helps VoIP call quality by putting voice traffic ahead of other traffic?",
-      "choices": ["DHCP reservation", "Quality of service (QoS)", "Port forwarding", "MAC filtering"],
+      "choices": [
+        "DHCP reservation",
+        "Quality of service (QoS)",
+        "Port forwarding",
+        "MAC filtering"
+      ],
       "answer": 1,
       "explanation": "QoS prioritizes time-sensitive traffic like voice, so large downloads don't delay it."
     },
@@ -81,6 +91,71 @@
       ],
       "answer": 1,
       "explanation": "All devices drop at the same time while local traffic still works, so the shared path to the internet is failing: the router, modem, or ISP."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A PC can ping its default gateway and 8.8.8.8, but it can't open any website by name. What is the most likely problem?",
+      "choices": [
+        "DNS",
+        "The network cable",
+        "The default gateway address",
+        "The wireless signal strength"
+      ],
+      "answer": 0,
+      "explanation": "Reaching 8.8.8.8 proves the cable, gateway, and internet connection work. Only turning names into addresses fails, and that's DNS."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "One PC on a gigabit network always downloads at about 94 Mbps, while others reach 900 Mbps. Its network adapter shows a link speed of 100 Mbps. What should be tried first?",
+      "choices": [
+        "Replace its network cable",
+        "Buy a faster internet plan",
+        "Change the Wi-Fi channel",
+        "Turn on QoS"
+      ],
+      "answer": 0,
+      "explanation": "Gigabit needs all four wire pairs, but 100 Mbps needs only two. A damaged wire can make the link drop to 100 Mbps while it still seems to work."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A camera's switch port keeps going up and down. With a new cable and a different switch port, the camera still drops. What is the most likely cause?",
+      "choices": [
+        "The camera or its network card is faulty",
+        "The original switch port is faulty",
+        "The original cable is faulty",
+        "The DNS server is down"
+      ],
+      "answer": 0,
+      "explanation": "The cable and port have both been swapped, and the problem followed the camera. That leaves the camera itself."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Right after changing their company password, a user can no longer join the office Wi-Fi from their phone, though their laptop works. What should they do?",
+      "choices": [
+        "Forget the network on the phone and sign in with the new password",
+        "Move closer to the access point",
+        "Change the access point's channel",
+        "Replace the phone's battery"
+      ],
+      "answer": 0,
+      "explanation": "Company Wi-Fi often uses the same account as the computer login. The phone is still sending the old saved password, so it's refused."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A customer pays for 100 Mbps internet and complains that files download at only about 12 MB per second. What should the technician explain?",
+      "choices": [
+        "That speed is correct, because 8 bits make 1 byte",
+        "Their router needs to be replaced",
+        "Their DNS server is slow",
+        "Their connection has high jitter"
+      ],
+      "answer": 0,
+      "explanation": "Internet plans are sold in megabits (Mb), while downloads show megabytes (MB). 100 divided by 8 is 12.5, so about 12 MB per second is full speed."
     }
   ]
 }

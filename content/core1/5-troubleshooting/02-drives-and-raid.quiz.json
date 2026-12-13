@@ -91,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "RAID enclosures commonly sound an alarm and light an amber or red LED on the failed drive's bay. Check the RAID software to confirm, then replace that drive."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A laptop contains only an SSD. The user hears a grinding noise and worries the drive is failing. What is the most likely source of the noise?",
+      "choices": [
+        "A cooling fan",
+        "The SSD's read/write head",
+        "The SSD's platters",
+        "The RAM"
+      ],
+      "answer": 0,
+      "explanation": "SSDs have no moving parts, so they can't grind or click. In a laptop with only an SSD, the fan is the main moving part."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "An external drive full of family photos suddenly shows as RAW in Windows, which offers to format it. What should the technician do?",
+      "choices": [
+        "Choose Cancel and try to recover the files before anything else",
+        "Format it, because that repairs the files",
+        "Initialize it as a new drive",
+        "Assign it a different drive letter"
+      ],
+      "answer": 0,
+      "explanation": "RAW means Windows can't read the file system. Formatting would make the photos harder to recover, so try recovery first. Formatting is for new or empty drives."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "After the CMOS battery was replaced, a PC's drive is detected, but Windows stops with INACCESSIBLE_BOOT_DEVICE. What should be checked first?",
+      "choices": [
+        "Whether the storage mode (AHCI/RAID) in BIOS/UEFI went back to a different setting",
+        "Whether the monitor is at its native resolution",
+        "Whether the thermal paste is dry",
+        "Whether the network cable is connected"
+      ],
+      "answer": 0,
+      "explanation": "Replacing the battery can reset firmware settings. If the storage mode no longer matches the one Windows was installed with, Windows can't read its drive. Setting it back usually fixes it."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A technician must replace the failed drive in a degraded RAID 5 array. Why is it so important to identify the correct drive first?",
+      "choices": [
+        "Removing a working drive by mistake would take the whole array offline",
+        "RAID 5 can only use one brand of drive",
+        "The drives must be removed in alphabetical order",
+        "The array needs to be defragmented first"
+      ],
+      "answer": 0,
+      "explanation": "A degraded RAID 5 has already lost one drive and can't lose another. Confirm the failed bay in the RAID software, and make sure a backup exists."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "An accounting PC has a healthy 7,200 RPM hard drive, but starting Windows and opening many small files is very slow. Task Manager shows the disk at 100% active time. Which upgrade would help most?",
+      "choices": [
+        "Replace the hard drive with an SSD",
+        "Add a second monitor",
+        "Replace the CMOS battery",
+        "Install a larger power supply"
+      ],
+      "answer": 0,
+      "explanation": "A hard drive manages only around 100 small, scattered operations per second (IOPS), because its head has to move each time. An SSD handles many thousands."
     }
   ]
 }

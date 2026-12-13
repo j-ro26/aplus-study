@@ -44,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A tablet's bottom third no longer responds to touch, but the display looks perfect. Which component is most likely failing?",
-      "choices": ["The battery", "The digitizer", "The backlight", "The Wi-Fi antenna"],
+      "choices": [
+        "The battery",
+        "The digitizer",
+        "The backlight",
+        "The Wi-Fi antenna"
+      ],
       "answer": 1,
       "explanation": "The digitizer is the layer that senses touch. The image is fine but touch fails in one area, which points to the digitizer."
     },
@@ -78,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "A user's phone suddenly shows pop-up ads, has unfamiliar apps, and uses far more data and battery than usual. What is the most likely cause?",
-      "choices": ["A swollen battery", "Malware", "A damaged digitizer", "Poor Wi-Fi signal"],
+      "choices": [
+        "A swollen battery",
+        "Malware",
+        "A damaged digitizer",
+        "Poor Wi-Fi signal"
+      ],
       "answer": 1,
       "explanation": "Pop-ups, unknown apps, and unusually high data and battery use are classic signs of malware. Remove suspicious apps, run security software, and update the OS."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A laptop rocks on a flat table, and its trackpad has become hard to click. What should the technician suspect first?",
+      "choices": [
+        "A swollen battery pushing up from inside",
+        "A worn trackpad driver",
+        "A full hard drive",
+        "A loose Wi-Fi antenna"
+      ],
+      "answer": 0,
+      "explanation": "A swelling battery bends the case and presses against the trackpad. It's a fire hazard, so stop using and charging the laptop right away."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A phone fell in water and has been switched off. The user wants to put it in a bag of rice. What should the technician advise?",
+      "choices": [
+        "Don't use rice; let it dry in moving air and don't charge it",
+        "Use rice, then charge it after an hour",
+        "Dry it with a hair dryer on high heat",
+        "Blow the water out with compressed air"
+      ],
+      "answer": 0,
+      "explanation": "Apple warns that bits of rice can damage the phone, and also advises against heat and compressed air. Natural drying with airflow is the safer choice."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "An Android phone shows constant pop-up ads. After restarting in safe mode, the ads stop. What does this prove?",
+      "choices": [
+        "An app the user installed is causing the ads",
+        "The phone's screen is damaged",
+        "The operating system must be replaced",
+        "The battery is failing"
+      ],
+      "answer": 0,
+      "explanation": "Safe mode runs only the preinstalled apps. If the problem disappears there, a downloaded app is the cause. Uninstall recent or unknown apps."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A user's brand-new active stylus has never worked with their tablet, though it's fully charged. Touch works normally with a finger. What should be checked next?",
+      "choices": [
+        "Whether the stylus is compatible with that tablet model",
+        "Whether the tablet's digitizer needs replacing",
+        "Whether the tablet has enough storage",
+        "Whether airplane mode is off"
+      ],
+      "answer": 0,
+      "explanation": "Active styluses work only with certain devices. A charged pen that never worked, on a tablet with normal touch, is most likely the wrong type."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A technician wants to reset a phone's network settings to fix a Wi-Fi problem. What should they tell the user first?",
+      "choices": [
+        "Saved Wi-Fi passwords and Bluetooth pairings will be erased",
+        "All photos and apps will be erased",
+        "The phone number will change",
+        "The phone will need a new battery"
+      ],
+      "answer": 0,
+      "explanation": "A network settings reset removes saved networks and pairings but keeps personal data. A factory reset is the one that erases everything."
     }
   ]
 }
