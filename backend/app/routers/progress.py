@@ -10,11 +10,13 @@ from app.models import (
     AttemptDetail,
     AttemptResult,
     AttemptSummary,
+    MissedQuestions,
     Progress,
     QuizAttempt,
 )
 from app.services.grading import grade
 from app.services.history import review_attempt
+from app.services.missed import missed_questions
 from app.services.progress import summarize
 from app.services.quizzes import QuestionSetError, get_quiz_spec, questions_for, select_questions
 
@@ -68,6 +70,13 @@ def get_progress(learner_id: uuid.UUID, session: Session = Depends(get_session))
     """Return the learner's progress for every quiz they've attempted."""
     attempts = session.exec(select(QuizAttempt).where(QuizAttempt.learner_id == learner_id))
     return summarize(attempts)
+
+
+@router.get("/missed")
+def get_missed(learner_id: uuid.UUID, session: Session = Depends(get_session)) -> MissedQuestions:
+    """Questions whose latest answer was wrong, for the "Missed questions" practice."""
+    attempts = session.exec(select(QuizAttempt).where(QuizAttempt.learner_id == learner_id))
+    return MissedQuestions(question_ids=missed_questions(attempts))
 
 
 @router.get("/attempts")

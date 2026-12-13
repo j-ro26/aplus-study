@@ -9,14 +9,41 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent  # .../aplus-study/backend
 # Where the lesson and quiz files live (shared with the frontend)
 CONTENT_DIR = Path(os.environ.get("CONTENT_DIR", BACKEND_DIR.parent / "content"))
 
-# SQLite keeps the whole database in this one file. Phase 5 will point this at PostgreSQL.
-DATABASE_URL = os.environ.get("DATABASE_URL", f"sqlite:///{BACKEND_DIR / 'aplus.db'}")
+
+def _database_url() -> str:
+    """Where the database is. Development: an SQLite file (backend/aplus.db).
+    Online: set DATABASE_URL to the PostgreSQL address the database host gives you (e.g. Neon)."""
+    url = os.environ.get("DATABASE_URL", f"sqlite:///{BACKEND_DIR / 'aplus.db'}")
+    # Hosts give addresses like "postgresql://user:pass@host/db". The part before "://" tells
+    # SQLAlchemy which driver to use; we use psycopg (version 3), so make that explicit.
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url.removeprefix(prefix)
+    return url
+
+
+DATABASE_URL = _database_url()
+IS_SQLITE = DATABASE_URL.startswith("sqlite")
 
 # Websites allowed to call this API from a browser (see CORS in main.py)
-ALLOWED_ORIGINS = os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
+# (Separate several with commas. Spaces and a trailing "/" are removed, because the browser sends
+# the address without them and CORS needs an exact match.)
+ALLOWED_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
+    if origin.strip()
+]
 
 # Share of answers needed to pass a lesson's quiz
 PASS_MARK = 0.8
+
+# Practice exams: length name → number of questions (one minute per question).
+# The real A+ exams have up to 90 questions in 90 minutes.
+PRACTICE_EXAM_LENGTHS = {"quick": 30, "full": 90}
+
+# "Missed questions" practice: the quiz id, and the most questions one round may ask
+MISSED_REVIEW_ID = "missed-review"
+MISSED_REVIEW_SIZE = 20
 
 
 # --- Accounts -----------------------------------------------------------------------------
@@ -32,6 +59,12 @@ def _load_secret_key() -> str:
     from_env = os.environ.get("JWT_SECRET")
     if from_env:
         return from_env
+    if not IS_SQLITE:
+        # Online (a real database) the server's files are wiped on every restart, so a secret saved
+        # in a file would change each time and sign everyone out. Refuse to start instead.
+        raise RuntimeError(
+            "Set the JWT_SECRET environment variable when using a PostgreSQL database"
+        )
     key_file = BACKEND_DIR / ".secret_key"
     if not key_file.exists():
         key_file.write_text(secrets.token_urlsafe(48), encoding="utf-8")

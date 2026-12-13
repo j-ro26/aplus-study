@@ -1,0 +1,41 @@
+# Render "Blueprint": tells Render how to build and run both parts of the site.
+# Docs: https://render.com/docs/blueprint-spec
+# Values marked `sync: false` are secrets or addresses you type into Render's dashboard;
+# they are never stored here (this file is public).
+
+services:
+  # The backend: the FastAPI server
+  - type: web
+    name: aplus-study-api
+    runtime: python
+    plan: free # sleeps after 15 minutes without visitors; the next visit wakes it (about a minute)
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # $PORT is the port Render tells the server to listen on
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL # the Neon connection string (starts with postgresql://)
+        sync: false
+      - key: JWT_SECRET # signs sign-in tokens; Render makes a random one
+        generateValue: true
+      - key: ALLOWED_ORIGINS # the frontend's address, e.g. https://aplus-study.onrender.com
+        sync: false
+
+  # The frontend: the React app, built into plain files that Render serves
+  - type: web
+    name: aplus-study
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      # Every page address (like /core1/2-networking) is handled by the React app in index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL # the backend's address, e.g. https://aplus-study-api.onrender.com
+        sync: false
+      - key: NODE_VERSION
+        value: 26.14.0

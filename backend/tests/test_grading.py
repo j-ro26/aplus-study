@@ -57,8 +57,8 @@ def test_real_quiz_files_load() -> None:
 def test_domain_review_draws_from_its_own_domain_only() -> None:
     review = load_quiz_specs()["core1-2-review"]
 
-    assert review.pick > 0
+    assert review.pools[0].pick > 0
     assert len(review.required) > 0
     # Every pool question comes from a Networking lesson (ids core1-2-NN)
-    assert all(ref.startswith("core1-2-") for ref in review.pool)
-    assert not any(ref.startswith("core1-2-review") for ref in review.pool)
+    assert all(ref.startswith("core1-2-") for ref in review.pools[0].questions)
+    assert not any(ref.startswith("core1-2-review") for ref in review.pools[0].questions)

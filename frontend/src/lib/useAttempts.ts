@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import type { AttemptDetail, AttemptSummary } from '../types/progress'
-import { fetchAttempt, fetchAttempts } from './api'
+import { fetchAttempt, fetchAttempts, fetchMissed } from './api'
 import { useAuth } from './useAuth'
 
 export type Loadable<T> =
@@ -57,5 +57,14 @@ export function useAttemptDetail(attemptId: number): Loadable<AttemptDetail> {
   return useLoad(
     () => fetchAttempt(learnerId, attemptId),
     status === 'checking' ? null : `${learnerId}:${attemptId}`,
+  )
+}
+
+// The learner's missed questions. Change `round` to load the list again (e.g. after a practice round).
+export function useMissedQuestions(round: number): Loadable<string[]> {
+  const { status, learnerId } = useAuth()
+  return useLoad(
+    () => fetchMissed(learnerId),
+    status === 'checking' ? null : `${learnerId}:${round}`,
   )
 }

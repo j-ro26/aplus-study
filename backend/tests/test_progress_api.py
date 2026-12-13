@@ -26,7 +26,7 @@ def wrong_answers(lesson_id: str) -> list[int]:
 def review_question_ids() -> list[str]:
     """A valid set for the domain review: all its own questions + the first N lesson questions."""
     review = spec(REVIEW_ID)
-    return list(review.required) + list(review.pool)[: review.pick]
+    return list(review.required) + list(review.pools[0].questions)[: review.pools[0].pick]
 
 
 def attempts_url(learner_id: uuid.UUID) -> str:
@@ -125,7 +125,8 @@ def test_domain_review_rejects_a_hand_picked_question_set(client: TestClient) ->
     review = spec(REVIEW_ID)
     cases = {
         "missing a review question": review_question_ids()[1:],
-        "too few lesson questions": list(review.required) + list(review.pool)[: review.pick - 1],
+        "too few lesson questions": list(review.required)
+        + list(review.pools[0].questions)[: review.pools[0].pick - 1],
         "question from another domain": review_question_ids()[:-1] + ["core1-5-01:q1"],
         "duplicate question": review_question_ids()[:-1] + [review_question_ids()[0]],
     }
