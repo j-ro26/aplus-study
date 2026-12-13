@@ -218,7 +218,7 @@ aplus-study/
 **Status (Dec 2026):** Phases 0–3 done and merged. Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
 **Content depth pass (in progress, Dec 2026):** the owner asked for deeper lessons. Each lesson gets "How it works"
 explanations, "On the job" examples, an "Exam tips and traps" section, and a quiz of 10–12 questions (new question ids
-continue from the old ones). Done: Core 1 Domains 1–4. Next: Core 1 Domain 5, then Core 2 Domains 1–4, one domain
+continue from the old ones). Done: all of Core 1 (Domains 1–5). Next: Core 2 Domains 1–4, one domain
 per branch (`content-depth-<exam>-d<n>`). Phase 4 accounts are on branch `phase-4-accounts`, awaiting the owner's "merge".
 - **Phase 0 — Setup:** scaffold `frontend/` (Vite + React + TS + Tailwind + Router + Vitest) and `backend/` (FastAPI + pytest).
   Frontend shows "Hello A+"; backend `/health` returns `{"status": "ok"}`.

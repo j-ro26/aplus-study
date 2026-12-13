@@ -91,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "Economy (toner-saving) mode deliberately uses less toner, which makes prints look faded. With plenty of toner left, it's the likely cause."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user's documents print as a mess, but a test page printed from the printer's own control panel looks perfect. Where is the problem?",
+      "choices": [
+        "On the computer side, such as the driver or the print job",
+        "In the fuser",
+        "In the imaging drum",
+        "In the pickup rollers"
+      ],
+      "answer": 0,
+      "explanation": "The printer's own page doesn't use the computer. If it looks perfect, the printer's hardware works, so check the driver, the file, and the connection."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A laser printer leaves the same small black mark at exactly equal distances down every page. What does this suggest?",
+      "choices": [
+        "A damaged roller or drum that leaves a mark each time it turns",
+        "A corrupted printer driver",
+        "Low toner",
+        "The wrong page orientation"
+      ],
+      "answer": 0,
+      "explanation": "Round parts touch the page once per turn, so damage repeats at a fixed distance. Measure the gap and compare it with the service manual to find the part."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A printer says its tray is empty, but it's full of the correct paper. The tray is pushed in properly. What is the most likely cause?",
+      "choices": [
+        "Worn or dirty pickup rollers",
+        "A worn separation pad",
+        "A failing fuser",
+        "A stuck print spooler"
+      ],
+      "answer": 0,
+      "explanation": "Pickup rollers grip the top sheet. When they're worn smooth, they slip and nothing feeds. A worn separation pad causes the opposite: several sheets at once."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A large office printer staples normally but has stopped punching holes. What should be checked first?",
+      "choices": [
+        "Whether the hole-punch waste bin is full",
+        "Whether the toner is low",
+        "Whether the printer's IP address changed",
+        "Whether the print heads need cleaning"
+      ],
+      "answer": 0,
+      "explanation": "The punched paper circles collect in a small bin. Many machines stop punching when it's full, so empty it and push it fully back in."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A jammed job won't delete, even after the Print Spooler was restarted. What should the technician do next?",
+      "choices": [
+        "Stop the spooler, delete the files in its PRINTERS folder, and start it again",
+        "Replace the imaging drum",
+        "Give the printer a static IP address",
+        "Reinstall Windows"
+      ],
+      "answer": 0,
+      "explanation": "The spooler keeps waiting jobs as files in C:\\Windows\\System32\\spool\\PRINTERS. Clearing that folder while the service is stopped removes the damaged job. All waiting jobs are lost, so warn users."
     }
   ]
 }
