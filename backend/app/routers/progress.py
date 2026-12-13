@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, col, select
 
 from app.database import get_session
+from app.dependencies import check_learner_access
 from app.models import (
     AttemptCreate,
     AttemptDetail,
@@ -19,7 +20,13 @@ from app.services.quizzes import QuestionSetError, get_quiz_spec, questions_for,
 
 # All routes here start with /learners/{learner_id}. learner_id must be a UUID —
 # FastAPI rejects anything else with a 422 error before our code runs.
-router = APIRouter(prefix="/learners/{learner_id}", tags=["progress"])
+# check_learner_access runs before every route: an account's progress needs that account's
+# sign-in token; guest progress stays open (see app/dependencies.py).
+router = APIRouter(
+    prefix="/learners/{learner_id}",
+    tags=["progress"],
+    dependencies=[Depends(check_learner_access)],
+)
 
 
 @router.post("/attempts", status_code=201)

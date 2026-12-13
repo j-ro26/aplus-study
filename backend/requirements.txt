@@ -4,6 +4,11 @@ fastapi[standard]==0.165.2
 # Database: SQLModel lets us define tables as Python classes (built on SQLAlchemy + Pydantic)
 sqlmodel==0.0.50
 
+# Accounts: pwdlib scrambles (hashes) passwords with Argon2 so they're never stored as text;
+# PyJWT creates and checks the signed sign-in tokens
+pwdlib[argon2]==0.4.2
+pyjwt==2.15.1
+
 # Testing and linting
 pytest==9.2.0
 ruff==0.17.6

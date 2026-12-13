@@ -1,5 +1,6 @@
 // Every call to the backend goes through this file, so components never use fetch() directly.
 
+import type { AuthResult, User } from '../types/auth'
 import type { Question } from '../types/content'
 import type {
   AttemptDetail,
@@ -7,27 +8,52 @@ import type {
   AttemptSummary,
   ProgressByLesson,
 } from '../types/progress'
+import { getToken } from './learner'
 
 // Where the backend runs. Set VITE_API_URL in a .env file to point somewhere else.
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
 
-export class ApiError extends Error {}
+// `status` is the HTTP status code (e.g. 401 = not signed in), or 0 if the server couldn't be reached.
+export class ApiError extends Error {
+  status: number
+
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
+  }
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  // Signed-in browsers prove who they are with "Authorization: Bearer <token>"
+  const token = getToken()
+  const auth: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {}
+
   let response: Response
   try {
     response = await fetch(`${API_URL}${path}`, {
       ...init,
-      headers: { 'Content-Type': 'application/json', ...init?.headers },
+      headers: { 'Content-Type': 'application/json', ...auth, ...init?.headers },
     })
   } catch {
     // fetch only throws when the server can't be reached at all
-    throw new ApiError("Can't reach the server. Is the backend running?")
+    throw new ApiError("Can't reach the server. Is the backend running?", 0)
   }
   if (!response.ok) {
-    throw new ApiError(`The server returned an error (${response.status}).`)
+    throw new ApiError(await errorMessage(response), response.status)
   }
   return (await response.json()) as T
+}
+
+// FastAPI sends errors as {"detail": "..."}. Show that message when it's plain text;
+// otherwise (e.g. a list of form problems) fall back to a general one.
+async function errorMessage(response: Response): Promise<string> {
+  try {
+    const body = (await response.json()) as { detail?: unknown }
+    if (typeof body.detail === 'string') return body.detail
+  } catch {
+    // not JSON
+  }
+  return `The server returned an error (${response.status}).`
 }
 
 // The API uses Python-style snake_case names; the frontend uses camelCase.
@@ -110,4 +136,39 @@ export async function fetchAttempt(learnerId: string, attemptId: number): Promis
       question: q.question,
     })),
   }
+}
+
+// --- Accounts -------------------------------------------------------------------------------
+
+type ApiUser = { email: string; learner_id: string }
+type ApiAuthResult = { access_token: string; user: ApiUser }
+
+function toUser(data: ApiUser): User {
+  return { email: data.email, learnerId: data.learner_id }
+}
+
+function toAuthResult(data: ApiAuthResult): AuthResult {
+  return { token: data.access_token, user: toUser(data.user) }
+}
+
+// guestId: this browser's guest id, so its progress moves into the account.
+export async function signUp(email: string, password: string, guestId: string): Promise<AuthResult> {
+  const data = await request<ApiAuthResult>('/auth/signup', {
+    method: 'POST',
+    body: JSON.stringify({ email, password, guest_id: guestId }),
+  })
+  return toAuthResult(data)
+}
+
+export async function logIn(email: string, password: string, guestId: string): Promise<AuthResult> {
+  const data = await request<ApiAuthResult>('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password, guest_id: guestId }),
+  })
+  return toAuthResult(data)
+}
+
+// Who the saved token belongs to. Fails with status 401 if the token has expired.
+export async function fetchMe(): Promise<User> {
+  return toUser(await request<ApiUser>('/auth/me'))
 }

@@ -134,7 +134,12 @@ aplus-study/
   The server grades (pass mark 80%); `PASS_PERCENT` in the frontend is for display only.
 - Progress comes from the backend. `<ProgressProvider>` (`src/lib/progress.tsx`, inside `Layout`) loads it once;
   pages read it and submit quizzes with `useProgress()` (`src/lib/useProgress.ts`). The server grades quizzes.
-- Until Phase 4 accounts, each browser has an anonymous learner UUID (`src/lib/learner.ts`, kept in localStorage).
+- **Accounts (Phase 4):** guests can still study. `src/lib/learner.ts` keeps the browser's guest learner UUID and the
+  sign-in token in localStorage. `<AuthProvider>` (`src/lib/auth.tsx`, outside `ProgressProvider` in `Layout`) checks a
+  saved token with `GET /auth/me` at startup; read it with `useAuth()` (`src/lib/useAuth.ts`). Always load and save
+  progress with `useAuth().learnerId` (the account's id, or the guest id), never the guest id directly. `api.ts` adds
+  `Authorization: Bearer <token>` to every request; `ApiError.status` is the HTTP status (0 = server unreachable).
+  A 401 means the sign-in expired: log out and continue as a guest. Pages: `/login` and `/signup` (`AuthPage`).
 - Tests never call the real backend: `src/test/setup.ts` mocks `lib/api.ts` with the in-memory `src/test/fakeApi.ts`.
   Keep the fake in step with the real API when endpoints change.
 
@@ -144,6 +149,15 @@ aplus-study/
 - Keep routers thin: they handle HTTP in/out and call functions in `services/`, where the real logic lives and is tested.
 - Backend tests live in `backend/tests/` named `test_<module>.py`.
 - API tests use the `client` fixture from `tests/conftest.py`, which swaps in a fresh in-memory database per test.
+- Accounts: `POST /auth/signup` (201), `POST /auth/login`, `GET /auth/me`. Body: `email`, `password`, optional
+  `guest_id`, whose attempts move into the account (`services/accounts.py: move_guest_progress`; never from an id that
+  belongs to an account). Passwords are hashed with pwdlib/Argon2 and tokens are PyJWT HS256, 7 days
+  (`services/auth.py`). Rules: 12–128 characters, not the email. Login errors never say whether the email exists.
+- `check_learner_access` (`app/dependencies.py`) runs before every `/learners/{id}` route: an account's learner id
+  needs that account's token (401 without, 403 for another account); guest ids stay open. Use `require_user` /
+  `optional_user` for new endpoints that need the signed-in user.
+- Token secret: `JWT_SECRET` env var when deployed; in development it's generated once into `backend/.secret_key`
+  (gitignored). Changing it logs everyone out.
 - Endpoints: `POST /learners/{id}/attempts` (grade + save a quiz; body `lesson_id` = quiz id, `question_ids`,
   `answers`), `GET /learners/{id}/progress`, `GET /learners/{id}/attempts` (history) and
   `GET /learners/{id}/attempts/{attempt_id}` (one saved quiz with questions and answers).
@@ -215,10 +229,10 @@ aplus-study/
 - Never commit `node_modules/`, `.venv/`, `dist/`, database files, or `.env` files (see `.gitignore`).
 
 ## Roadmap
-**Status (Dec 2026):** Phases 0–3 done and merged. Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
+**Status (Dec 2026):** Phases 0–4 done and merged (Phase 4: accounts with guest mode). Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
 **Content depth pass (complete, Dec 2026):** the owner asked for deeper lessons. Each lesson gets "How it works"
 explanations, "On the job" examples, an "Exam tips and traps" section, and a quiz of 10–12 questions (new question ids
-continue from the old ones). Done: **all 64 lessons in Core 1 and Core 2** (Dec 2026, one branch per domain, `content-depth-<exam>-d<n>`). Phase 4 accounts are on branch `phase-4-accounts`, awaiting the owner's "merge".
+continue from the old ones). Done: **all 64 lessons in Core 1 and Core 2** (Dec 2026, one branch per domain, `content-depth-<exam>-d<n>`).
 - **Phase 0 — Setup:** scaffold `frontend/` (Vite + React + TS + Tailwind + Router + Vitest) and `backend/` (FastAPI + pytest).
   Frontend shows "Hello A+"; backend `/health` returns `{"status": "ok"}`.
 - **Phase 1 — Lessons (frontend):** load content, home page listing Core 1/Core 2 domains, lesson page rendering Markdown,
@@ -228,6 +242,8 @@ continue from the old ones). Done: **all 64 lessons in Core 1 and Core 2** (Dec 
 - **Phase 3 — Backend + database:** FastAPI endpoints and SQLite tables for progress and quiz attempts; frontend saves
   progress through the API. Progress bars per domain and exam, "continue where you left off".
 - **Phase 4 — Accounts:** sign up / log in in FastAPI (hashed passwords, tokens); progress tied to each user.
+  Not done yet (needs an email service or deployment): password reset, email verification, rate-limiting login
+  attempts. Do these before launch.
 - **Phase 5 — Practice exams & launch:** timed mixed-question practice exams, review missed questions, mobile layout,
   dark mode, deploy (frontend + backend + PostgreSQL).
 - **Ongoing:** write lesson + quiz content for every exam objective.

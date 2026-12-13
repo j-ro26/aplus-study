@@ -1,4 +1,5 @@
 import os
+import secrets
 from pathlib import Path
 
 # Settings in one place. Each can be overridden with an environment variable when deploying.
@@ -16,3 +17,33 @@ ALLOWED_ORIGINS = os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173").spl
 
 # Share of answers needed to pass a lesson's quiz
 PASS_MARK = 0.8
+
+
+# --- Accounts -----------------------------------------------------------------------------
+
+
+def _load_secret_key() -> str:
+    """The secret used to sign sign-in tokens. Anyone who knows it could fake a token.
+
+    When deployed, set the JWT_SECRET environment variable. During development we create a
+    random secret once and keep it in backend/.secret_key (ignored by git), so tokens keep
+    working when the server restarts.
+    """
+    from_env = os.environ.get("JWT_SECRET")
+    if from_env:
+        return from_env
+    key_file = BACKEND_DIR / ".secret_key"
+    if not key_file.exists():
+        key_file.write_text(secrets.token_urlsafe(48), encoding="utf-8")
+    return key_file.read_text(encoding="utf-8").strip()
+
+
+SECRET_KEY = _load_secret_key()
+
+# How long a sign-in lasts before the user must log in again
+TOKEN_LIFETIME_DAYS = 7
+
+# Password rules (checked in services/auth.py). The upper limit stops someone sending a
+# huge "password" that would take the server a long time to hash.
+MIN_PASSWORD_LENGTH = 12
+MAX_PASSWORD_LENGTH = 128
