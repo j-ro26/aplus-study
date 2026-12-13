@@ -121,7 +121,7 @@
     {
       "id": "q10",
       "type": "single",
-      "prompt": "A user moved their SIM card from a carrier-bought phone to a new carrier's SIM, and the phone says the SIM isn't supported. Signal works with the original carrier's SIM. What is the most likely cause?",
+      "prompt": "A user bought their phone from one carrier and then switched to a new carrier. With the new carrier's SIM inserted, the phone says the SIM isn't supported, but the old carrier's SIM still works. What is the most likely cause?",
       "choices": [
         "The phone is carrier-locked and must be unlocked by the original carrier",
         "The phone needs a new battery",

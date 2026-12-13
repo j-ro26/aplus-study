@@ -11,7 +11,7 @@ When employees read work email on phones and tablets, the company's data leaves 
 
 ### How it works
 
-**MDM** is software that lets an IT department **configure, secure, monitor, and manage** mobile devices from one central console. Microsoft Intune, Jamf (for Apple devices), and VMware Workspace ONE are common examples.
+**MDM** is software that lets an IT department **configure, secure, monitor, and manage** mobile devices from one central console. Microsoft Intune, Jamf (for Apple devices), and Omnissa Workspace ONE (formerly VMware) are common examples.
 
 1. A device is **enrolled**: the user signs in with their work account or installs a management profile, or a company device enrolls itself automatically the first time it's turned on.
 2. The MDM server then **pushes settings, apps, and policies** to the device.
