@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A user's phone won't install the latest OS update and shows an error. They have 300 MB of free space. What is the most likely cause?",
-      "choices": ["Not enough free storage space", "Rotation lock is on", "NFC is turned off", "The screen brightness is too high"],
+      "choices": [
+        "Not enough free storage space",
+        "Rotation lock is on",
+        "NFC is turned off",
+        "The screen brightness is too high"
+      ],
       "answer": 0,
       "explanation": "OS updates need several gigabytes of free space. Freeing up storage usually lets the update install."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A user's phone screen stays in portrait mode when they turn it sideways in every app, including video apps that normally rotate. What should be checked first?",
-      "choices": ["Whether rotation lock is turned on", "Whether NFC is turned on", "The battery health", "Whether the app store is signed in"],
+      "choices": [
+        "Whether rotation lock is turned on",
+        "Whether NFC is turned on",
+        "The battery health",
+        "Whether the app store is signed in"
+      ],
       "answer": 0,
       "explanation": "Rotation (orientation) lock keeps the screen in portrait. It's the most common and simplest cause."
     },
@@ -81,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "The phone is still using the old saved password. Forgetting the network and reconnecting saves the new one."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "An Android app won't open. Clearing its cache didn't help. What does the next step, clearing the app's storage (data), also do?",
+      "choices": [
+        "Removes the app's local data and settings, so the user must sign in again",
+        "Erases the whole phone",
+        "Updates the phone's operating system",
+        "Deletes the user's photos"
+      ],
+      "answer": 0,
+      "explanation": "Clearing storage resets the app to the way it was after installation. Check that important data is saved elsewhere first."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A user needs space for an iPhone update but wants to keep the documents and data of apps they rarely use. What should they do?",
+      "choices": [
+        "Offload the unused apps",
+        "Factory reset the phone",
+        "Reset network settings",
+        "Turn on rotation lock"
+      ],
+      "answer": 0,
+      "explanation": "Offloading removes the app but keeps its documents and data. Reinstalling the app brings everything back."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A phone's case is bulging and the screen has started to lift. What should the technician advise?",
+      "choices": [
+        "Stop using and charging it, and have the battery replaced",
+        "Keep charging it to fully calibrate the battery",
+        "Press the screen back into place",
+        "Install a battery-saver app"
+      ],
+      "answer": 0,
+      "explanation": "A swollen battery is a fire hazard. Power the phone off and get the battery replaced by a qualified repair shop."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A phone that is two years old now lasts only half a day, and the drain has grown slowly over months. No new apps were installed. What is the most likely cause?",
+      "choices": [
+        "Normal battery wear",
+        "A new app running in the background",
+        "Rotation lock",
+        "A wrong Wi-Fi password"
+      ],
+      "answer": 0,
+      "explanation": "A gradual decline over a long time points to battery wear. A sudden drop would point to an app or update."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A phone shows full Wi-Fi bars at a hotel, but no website loads. Other guests are browsing fine. What should the user try first?",
+      "choices": [
+        "Open a browser to look for the hotel's sign-in page",
+        "Factory reset the phone",
+        "Turn on developer mode",
+        "Replace the battery"
+      ],
+      "answer": 0,
+      "explanation": "Many hotel and café networks block traffic until you accept their terms on a sign-in page."
     }
   ]
 }
