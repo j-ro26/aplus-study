@@ -18,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A contractor will work at the company for exactly three months. What should be set on their account?",
-      "choices": ["An account expiration date", "Administrator rights", "A Guest account", "AutoRun"],
+      "choices": [
+        "An account expiration date",
+        "Administrator rights",
+        "A Guest account",
+        "AutoRun"
+      ],
       "answer": 0,
       "explanation": "An account expiration date disables the account automatically when the contract ends, even if someone forgets."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "Someone could boot an office PC from their own USB drive to bypass Windows sign-in. What prevents changes to the boot order?",
-      "choices": ["A BIOS/UEFI password", "A screensaver lock", "A password manager", "Disabling the guest account"],
+      "choices": [
+        "A BIOS/UEFI password",
+        "A screensaver lock",
+        "A password manager",
+        "Disabling the guest account"
+      ],
       "answer": 0,
       "explanation": "A BIOS/UEFI password stops unauthorized people from changing firmware settings, such as the boot order."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A user plugs in a USB drive found in the parking lot, and a program on it starts automatically. Which hardening step would have prevented the automatic start?",
-      "choices": ["Disabling AutoRun", "Changing the password length", "Restricting log-in times", "Using a password manager"],
+      "choices": [
+        "Disabling AutoRun",
+        "Changing the password length",
+        "Restricting log-in times",
+        "Using a password manager"
+      ],
       "answer": 0,
       "explanation": "Disabling AutoRun/AutoPlay stops removable media from automatically running programs."
     },
@@ -55,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A company laptop might be stolen from a car. Which measure keeps the data on its drive unreadable to a thief?",
-      "choices": ["Data-at-rest encryption, such as BitLocker", "A screensaver", "Disabling unused services", "Restricting log-in times"],
+      "choices": [
+        "Data-at-rest encryption, such as BitLocker",
+        "A screensaver",
+        "Disabling unused services",
+        "Restricting log-in times"
+      ],
       "answer": 0,
       "explanation": "Encrypting data at rest means the drive can't be read without the key, even if it's removed from the laptop."
     },
@@ -71,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "An automatic timeout locks idle screens, and Windows key + L lets users lock instantly when they leave."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user's account gets locked every hour since they changed their password yesterday, even when they aren't typing. What is the most likely cause?",
+      "choices": [
+        "Another device still has the old password saved",
+        "The new password is too long",
+        "The account has reached its expiration date",
+        "The screen lock timeout is too short"
+      ],
+      "answer": 0,
+      "explanation": "A phone, mapped drive, or second PC keeps trying the old password and triggers the lockout. Update the password on that device."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "Which change makes a password hardest to guess by trying every combination?",
+      "choices": [
+        "Making it several characters longer",
+        "Replacing the letter 'a' with '@'",
+        "Adding '1!' to the end",
+        "Capitalizing the first letter"
+      ],
+      "answer": 0,
+      "explanation": "Every extra character multiplies the number of combinations. Common swaps and endings are the first things attackers try."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A laptop has a strong Windows password but no encryption. A thief removes its drive and connects it to another computer. What can happen?",
+      "choices": [
+        "The thief can read the files, because the Windows password doesn't protect the drive itself",
+        "The drive erases itself",
+        "The drive asks for the Windows password",
+        "Nothing, because drives only work in the original laptop"
+      ],
+      "answer": 0,
+      "explanation": "A sign-in password only protects Windows while it's running. Encrypting the data at rest makes the removed drive unreadable."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A technician wants to turn off unused services to harden a PC. What should be done before disabling one?",
+      "choices": [
+        "Check what it does and which other services depend on it",
+        "Disable all services at once to save time",
+        "Turn off the firewall",
+        "Delete the service's files from the drive"
+      ],
+      "answer": 0,
+      "explanation": "Other features may need the service. Change one at a time and note the old setting, so that it's easy to undo."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "Why does a password manager also help protect users against fake websites?",
+      "choices": [
+        "It fills in the password only on the website address it was saved for",
+        "It blocks all websites that use HTTP",
+        "It changes the password every day",
+        "It hides the user's IP address"
+      ],
+      "answer": 0,
+      "explanation": "If the address doesn't match, the password isn't filled in. That's a useful warning that the site may be fake."
     }
   ]
 }

@@ -31,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "Malware on a home computer opened ports on the router without the owner's knowledge. Which router feature allowed this?",
-      "choices": ["UPnP", "Content filtering", "WPA3", "IP filtering"],
+      "choices": [
+        "UPnP",
+        "Content filtering",
+        "WPA3",
+        "IP filtering"
+      ],
       "answer": 0,
       "explanation": "UPnP lets devices and software open router ports automatically. Disable it unless it's needed."
     },
@@ -39,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A small office hosts a web server that must be reachable from the internet. Where should it be placed to protect the rest of the network?",
-      "choices": ["In a screened subnet", "On the guest Wi-Fi", "Behind a hidden SSID", "On the same network as the office PCs"],
+      "choices": [
+        "In a screened subnet",
+        "On the guest Wi-Fi",
+        "Behind a hidden SSID",
+        "On the same network as the office PCs"
+      ],
       "answer": 0,
       "explanation": "A screened subnet (formerly DMZ) holds internet-facing servers, keeping them separate from the private network."
     },
@@ -60,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A security camera recorder inside the network must be reachable from the internet on one specific port. Which router setting does this?",
-      "choices": ["Port forwarding", "Content filtering", "Guest access", "Disabling SSID broadcast"],
+      "choices": [
+        "Port forwarding",
+        "Content filtering",
+        "Guest access",
+        "Disabling SSID broadcast"
+      ],
       "answer": 0,
       "explanation": "Port forwarding sends incoming traffic on a specific port to one inside device. Forward only what's needed."
     },
@@ -76,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "Physical placement matters: a reset button restores default settings and passwords, so keep the router in a secure place."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "On every device in an office, some websites lead to strange pages. The router still uses its default admin password. What should be checked on the router?",
+      "choices": [
+        "Its DNS server settings",
+        "Its guest network name",
+        "Its physical color and model",
+        "Its Wi-Fi channel"
+      ],
+      "answer": 0,
+      "explanation": "When all devices are affected, suspect the router. An attacker who signs in can change the DNS server to send users to fake sites."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A port forward to a camera recorder worked for months and then stopped. The recorder uses DHCP and now has a different IP address. What is the best lasting fix?",
+      "choices": [
+        "Create a DHCP reservation for the recorder",
+        "Turn on UPnP for all devices",
+        "Disable the firewall",
+        "Change the SSID"
+      ],
+      "answer": 0,
+      "explanation": "The rule still points to the old address. A reservation (or a static IP) keeps the recorder's address from changing."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A router's manufacturer has announced that the model will get no more firmware updates. What is the best long-term action?",
+      "choices": [
+        "Replace the router",
+        "Hide its SSID",
+        "Change its Wi-Fi channel",
+        "Turn on remote management"
+      ],
+      "answer": 0,
+      "explanation": "New security flaws will never be fixed in an end-of-life router, and attackers look for such devices."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A company's lobby has a live network socket that nobody uses. Visitors could plug in a laptop. What should the technician do?",
+      "choices": [
+        "Disable the switch port it's connected to",
+        "Hide the Wi-Fi network name",
+        "Set up port forwarding for it",
+        "Enable WPS"
+      ],
+      "answer": 0,
+      "explanation": "An unused physical port is an open way into the wired network. Disable it at the switch until it's needed."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "An employee needs to reach their office PC with Remote Desktop from home. What is the safest way to set this up?",
+      "choices": [
+        "Connect through a VPN first, and then use Remote Desktop",
+        "Forward port 3389 on the router to the PC",
+        "Put the PC in the router's DMZ setting",
+        "Turn off the PC's firewall"
+      ],
+      "answer": 0,
+      "explanation": "Attackers constantly scan the internet for open Remote Desktop ports. With a VPN, the PC isn't exposed at all."
     }
   ]
 }

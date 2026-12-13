@@ -57,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "Which physical destruction method works on both hard drives and SSDs and grinds them into small pieces?",
-      "choices": ["Shredding", "Degaussing", "Standard formatting", "Low-level formatting"],
+      "choices": [
+        "Shredding",
+        "Degaussing",
+        "Standard formatting",
+        "Low-level formatting"
+      ],
       "answer": 0,
       "explanation": "An industrial shredder physically destroys any type of drive. Degaussing works only on magnetic media."
     },
@@ -73,6 +78,84 @@
       ],
       "answer": 0,
       "explanation": "Electronics contain hazardous materials like lead and mercury, so they must be recycled properly. Their data must also be destroyed before disposal."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A hard drive with customer data has failed and can't be wiped, because the computer no longer detects it. What should be done with it?",
+      "choices": [
+        "Physically destroy it",
+        "Put it in the regular trash, because it doesn't work",
+        "Quick format it",
+        "Give it to an employee as a spare"
+      ],
+      "answer": 0,
+      "explanation": "A failed drive can still hold readable data that a specialist could recover. Since it can't be wiped, destroy it."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Why is overwriting an SSD with ordinary wiping software less reliable than using its secure erase function?",
+      "choices": [
+        "The SSD may write to different cells and has hidden spare areas",
+        "SSDs can't be written to more than once",
+        "SSDs store data magnetically",
+        "Wiping software only works on optical discs"
+      ],
+      "answer": 0,
+      "explanation": "Wear leveling can leave old copies in places the software can't reach. Secure erase tells the drive itself to clear everything."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A company keeps old tapes with magnetic backups that won't be reused. Which method works on tapes but wouldn't work on SSDs?",
+      "choices": [
+        "Degaussing",
+        "Shredding",
+        "Incineration",
+        "Secure erase"
+      ],
+      "answer": 0,
+      "explanation": "Degaussing destroys magnetic data, so it works on tapes and hard drives. Shredding and incineration work on both tapes and SSDs."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "What should a technician do before wiping a returned laptop's drive for reuse?",
+      "choices": [
+        "Confirm that needed data is backed up and check that it's the right drive",
+        "Drill a hole through the drive",
+        "Degauss the drive",
+        "Delete the files and empty the Recycle Bin"
+      ],
+      "answer": 0,
+      "explanation": "A wipe can't be undone, so check the backup and the serial number first. Drilling or degaussing would ruin a drive meant for reuse."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A vendor's certificate of destruction says only 'one box of drives destroyed.' What important detail is missing?",
+      "choices": [
+        "The serial number of each drive",
+        "The original price of each drive",
+        "The operating system on each drive",
+        "The speed of each drive"
+      ],
+      "answer": 0,
+      "explanation": "Serial numbers let the company prove that each specific drive was destroyed. Without them, a missing drive wouldn't be noticed."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "An office is returning a leased copier that scanned confidential documents for years. What should the technician check?",
+      "choices": [
+        "Whether the copier has internal storage that must be wiped",
+        "Whether the copier's MAC address is hidden",
+        "Whether the toner is empty",
+        "Whether the copier supports WPA3"
+      ],
+      "answer": 0,
+      "explanation": "Many office copiers store copies of documents on an internal drive. Wipe or remove it according to policy before the copier leaves."
     }
   ]
 }

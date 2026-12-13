@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "An employee's company phone was stolen and can't be recovered. What should IT do to protect the company data on it?",
-      "choices": ["Perform a remote wipe", "Change the screen lock to a pattern", "Install a content filter", "Update the apps"],
+      "choices": [
+        "Perform a remote wipe",
+        "Change the screen lock to a pattern",
+        "Install a content filter",
+        "Update the apps"
+      ],
       "answer": 0,
       "explanation": "A remote wipe erases the device's data so the thief can't access it. Remote backups let the data be restored to a replacement."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "Which screen lock gives a mobile device no real security?",
-      "choices": ["Swipe", "Six-digit PIN", "Fingerprint", "Facial recognition"],
+      "choices": [
+        "Swipe",
+        "Six-digit PIN",
+        "Fingerprint",
+        "Facial recognition"
+      ],
       "answer": 0,
       "explanation": "A swipe lock opens for anyone. PINs and biometrics require something only the owner knows or is."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "Before a phone can access company email, IT requires it to have a passcode, encryption, an up-to-date OS, and not be jailbroken. What is this an example of?",
-      "choices": ["Profile security requirements", "A locator application", "Content filtering", "A remote backup application"],
+      "choices": [
+        "Profile security requirements",
+        "A locator application",
+        "Content filtering",
+        "A remote backup application"
+      ],
       "answer": 0,
       "explanation": "Profile security requirements set the conditions a device must meet before it's given company access."
     },
@@ -42,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A user left their tablet somewhere in their house and can't find it. Which feature helps most?",
-      "choices": ["A locator application that can play a sound", "A remote wipe", "Content filtering", "A configuration profile"],
+      "choices": [
+        "A locator application that can play a sound",
+        "A remote wipe",
+        "Content filtering",
+        "A configuration profile"
+      ],
       "answer": 0,
       "explanation": "Locator apps like Find My show the device's location and can play a sound to help find it nearby."
     },
@@ -71,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "Configuration profiles package settings, and MDM can install them on many devices at once."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user's phone unlocks with a fingerprint, but its backup PIN is 1234. Why is this a security problem?",
+      "choices": [
+        "Anyone can skip the fingerprint and guess the PIN",
+        "Fingerprints stop working with short PINs",
+        "The PIN turns off encryption completely",
+        "Phones with a PIN can't be located"
+      ],
+      "answer": 0,
+      "explanation": "The PIN always works as an alternative to the fingerprint, so the phone is only as secure as the PIN."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "An employee has misplaced a company phone in a public building but thinks it can be found. What should be done first?",
+      "choices": [
+        "Locate it and mark it as lost, so it's locked",
+        "Remotely wipe it immediately",
+        "Wait a few days to see if it's returned",
+        "Cancel the employee's email account permanently"
+      ],
+      "answer": 0,
+      "explanation": "Marking it as lost protects the data while you look for it. Wiping can't be undone, so it's for when the phone can't be recovered."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A remote wipe was sent to a stolen phone, but the thief has turned the phone off. What will happen?",
+      "choices": [
+        "The wipe will run when the phone is next online",
+        "The wipe runs immediately anyway",
+        "The wipe turns the phone on",
+        "The wipe erases the cloud backup instead"
+      ],
+      "answer": 0,
+      "explanation": "Remote commands need a connection. Until then, the screen lock and encryption protect the data."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A website tells an iPhone user to install a configuration profile in order to watch a video. Why should the user refuse?",
+      "choices": [
+        "A profile can change the phone's network and trust settings",
+        "Profiles only work on Android",
+        "Profiles permanently delete photos",
+        "A profile would use up the phone's storage"
+      ],
+      "answer": 0,
+      "explanation": "Configuration profiles are a powerful tool for IT departments. One from an unknown website could redirect or spy on traffic."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "Someone bought a used phone, but after a factory reset it asks for the previous owner's account. What should the seller have done?",
+      "choices": [
+        "Signed out of their account before selling it",
+        "Removed the SIM card after the sale",
+        "Turned on the swipe lock",
+        "Installed a content filter"
+      ],
+      "answer": 0,
+      "explanation": "Activation Lock and Factory Reset Protection keep stolen phones from being reused. The owner must remove their account before selling."
     }
   ]
 }
