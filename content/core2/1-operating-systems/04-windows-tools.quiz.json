@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "An application crashed overnight and the user doesn't know why. Which tool should a technician check first for error details?",
-      "choices": ["Event Viewer", "Disk Cleanup", "Task Scheduler", "Certificate Manager"],
+      "choices": [
+        "Event Viewer",
+        "Disk Cleanup",
+        "Task Scheduler",
+        "Certificate Manager"
+      ],
       "answer": 0,
       "explanation": "Event Viewer (eventvwr.msc) keeps logs of errors, warnings, and other events, so it shows what happened and when."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "After a driver update, a user's webcam stopped working. Which tool lets the technician roll back the driver?",
-      "choices": ["Device Manager", "Performance Monitor", "Disk Management", "Resource Monitor"],
+      "choices": [
+        "Device Manager",
+        "Performance Monitor",
+        "Disk Management",
+        "Resource Monitor"
+      ],
       "answer": 0,
       "explanation": "Device Manager (devmgmt.msc) lets you update, roll back, or disable drivers for each device."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A newly installed second hard drive doesn't appear in File Explorer. Which tool should be used to initialize and format it?",
-      "choices": ["Disk Management", "Device Manager", "Registry Editor", "System Information"],
+      "choices": [
+        "Disk Management",
+        "Device Manager",
+        "Registry Editor",
+        "System Information"
+      ],
       "answer": 0,
       "explanation": "Disk Management (diskmgmt.msc) initializes new drives, creates and formats partitions, and assigns drive letters."
     },
@@ -29,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A computer takes several minutes to become usable after signing in. Where can the technician quickly disable unnecessary programs that launch at sign-in?",
-      "choices": ["The Startup tab in Task Manager", "Disk Cleanup", "Certificate Manager", "Event Viewer"],
+      "choices": [
+        "The Startup tab in Task Manager",
+        "Disk Cleanup",
+        "Certificate Manager",
+        "Event Viewer"
+      ],
       "answer": 0,
       "explanation": "Task Manager's Startup tab lists apps that launch at sign-in and lets you disable them."
     },
@@ -37,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A technician needs a backup script to run automatically every night at 2 a.m. Which tool should be used?",
-      "choices": ["Task Scheduler", "Task Manager", "System Configuration", "Performance Monitor"],
+      "choices": [
+        "Task Scheduler",
+        "Task Manager",
+        "System Configuration",
+        "Performance Monitor"
+      ],
       "answer": 0,
       "explanation": "Task Scheduler (taskschd.msc) runs programs or scripts automatically at set times or when certain events happen."
     },
@@ -45,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A technician wants the PC to boot into Safe Mode on the next restart. Which tool can set this?",
-      "choices": ["System Configuration (msconfig)", "Disk Cleanup (cleanmgr)", "Resource Monitor (resmon)", "Certificate Manager (certmgr.msc)"],
+      "choices": [
+        "System Configuration (msconfig)",
+        "Disk Cleanup (cleanmgr)",
+        "Resource Monitor (resmon)",
+        "Certificate Manager (certmgr.msc)"
+      ],
       "answer": 0,
       "explanation": "System Configuration's Boot tab has a Safe boot option. It changes how Windows starts on the next restart."
     },
@@ -66,9 +96,66 @@
       "id": "q8",
       "type": "single",
       "prompt": "Task Manager shows high disk use, but the technician needs to see exactly which files each process is reading and writing. Which tool gives this extra detail?",
-      "choices": ["Resource Monitor (resmon.exe)", "Disk Cleanup (cleanmgr.exe)", "Certificate Manager (certmgr.msc)", "Task Scheduler (taskschd.msc)"],
+      "choices": [
+        "Resource Monitor (resmon.exe)",
+        "Disk Cleanup (cleanmgr.exe)",
+        "Certificate Manager (certmgr.msc)",
+        "Task Scheduler (taskschd.msc)"
+      ],
       "answer": 0,
       "explanation": "Resource Monitor shows more detail than Task Manager, including which processes are using which files, network connections, and memory."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A server slows down at random times, but it's always fine when a technician checks it. Which tool can record its performance over a full day?",
+      "choices": [
+        "Performance Monitor",
+        "Task Manager",
+        "System Information",
+        "Disk Cleanup"
+      ],
+      "answer": 0,
+      "explanation": "Performance Monitor logs counters, such as CPU and disk use, over time. Task Manager only shows what's happening right now."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A technician used msconfig to start a PC in Safe Mode. The problem is fixed, but the PC keeps starting in Safe Mode. What should they do?",
+      "choices": [
+        "Clear the Safe boot box in msconfig",
+        "Reinstall Windows",
+        "Roll back the graphics driver",
+        "Delete the Event Viewer logs"
+      ],
+      "answer": 0,
+      "explanation": "The Safe boot option on msconfig's Boot tab stays on until someone turns it off. Clear it and restart."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A support agent needs to know a PC's BIOS version and full hardware details without changing anything. Which tool should be opened?",
+      "choices": [
+        "msinfo32.exe",
+        "msconfig.exe",
+        "diskmgmt.msc",
+        "taskschd.msc"
+      ],
+      "answer": 0,
+      "explanation": "System Information (msinfo32) only reports details such as the BIOS version and installed hardware. msconfig is for changing startup options."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A user wants to make their C: partition bigger, but 'Extend Volume' is greyed out in Disk Management. There is unallocated space on the same disk, with another partition in between. Why can't it be used?",
+      "choices": [
+        "The unallocated space must be directly next to the C: partition, on its right",
+        "The C: partition must be formatted FAT32 first",
+        "Only Performance Monitor can extend partitions",
+        "The disk must be defragmented every day first"
+      ],
+      "answer": 0,
+      "explanation": "Disk Management can only extend a basic volume into unallocated space immediately to its right. The partition in between is blocking it."
     }
   ]
 }

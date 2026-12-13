@@ -31,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A workstation with 256 GB of RAM installed shows only 128 GB usable. Which edition is it most likely running?",
-      "choices": ["Windows 11 Home", "Windows 11 Pro", "Windows 11 Enterprise", "Windows 10 Pro for Workstations"],
+      "choices": [
+        "Windows 11 Home",
+        "Windows 11 Pro",
+        "Windows 11 Enterprise",
+        "Windows 10 Pro for Workstations"
+      ],
       "answer": 0,
       "explanation": "Windows 11 Home supports up to 128 GB of RAM. Pro supports 2 TB, and Enterprise and Pro for Workstations support 6 TB."
     },
@@ -52,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "An older PC can't upgrade to Windows 11, and PC Health Check says the security chip requirement isn't met. What is missing?",
-      "choices": ["TPM 2.0", "An NVMe drive", "A dedicated graphics card", "Bluetooth"],
+      "choices": [
+        "TPM 2.0",
+        "An NVMe drive",
+        "A dedicated graphics card",
+        "Bluetooth"
+      ],
       "answer": 0,
       "explanation": "Windows 11 requires TPM 2.0 and UEFI with Secure Boot. Many older PCs lack TPM 2.0 or have it turned off in the firmware."
     },
@@ -60,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A user wants to encrypt their whole drive with BitLocker and manage settings with gpedit.msc. Which is the minimum Windows 11 edition they need?",
-      "choices": ["Pro", "Home", "Home N", "Any edition works"],
+      "choices": [
+        "Pro",
+        "Home",
+        "Home N",
+        "Any edition works"
+      ],
       "answer": 0,
       "explanation": "BitLocker and the Group Policy Editor aren't included in Home. Pro is the minimum edition with both."
     },
@@ -68,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "A user wants to move from Windows 10 to Windows 11 and keep all their files, settings, and apps. Which upgrade path should they use?",
-      "choices": ["In-place upgrade", "Clean install", "Image deployment", "Recovery partition reset"],
+      "choices": [
+        "In-place upgrade",
+        "Clean install",
+        "Image deployment",
+        "Recovery partition reset"
+      ],
       "answer": 0,
       "explanation": "An in-place upgrade installs the new version over the old one, keeping files, settings, and apps. A clean install erases everything."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user at home has Windows 11 Home and wants to control their office PC, which runs Windows 11 Pro, using Remote Desktop. Will this work?",
+      "choices": [
+        "Yes, because only the PC being controlled needs Pro",
+        "No, because both PCs need Pro",
+        "No, because Home has no Remote Desktop client",
+        "Yes, but only if both PCs run Home"
+      ],
+      "answer": 0,
+      "explanation": "The host (the PC being controlled) needs Pro or higher. Any edition can be the client. For security, connect through the company's VPN."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A PC with a recent processor fails the Windows 11 check because no TPM 2.0 is found. What should the technician check before recommending a new PC?",
+      "choices": [
+        "Whether the TPM (Intel PTT or AMD fTPM) is turned off in BIOS/UEFI",
+        "Whether the PC has an N version of Windows",
+        "Whether the PC is joined to a workgroup",
+        "Whether the drive has been defragmented"
+      ],
+      "answer": 0,
+      "explanation": "Many processors have a TPM built in, but it may be disabled in the firmware settings. Turning it on can fix the problem for free."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "An office has grown to 60 employees who often work at different PCs. The owner wants one account per person and the same security rules on every PC. What should be set up?",
+      "choices": [
+        "A domain",
+        "A workgroup",
+        "A metered connection",
+        "An N version of Windows"
+      ],
+      "answer": 0,
+      "explanation": "A domain stores accounts centrally and sends settings to all PCs with Group Policy. In a workgroup, every PC has its own separate accounts."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A user has Windows 11 Home and buys a Windows 11 Pro key. What happens to their files and apps when they enter the key in Activation settings?",
+      "choices": [
+        "They stay in place",
+        "The apps are removed, but the files stay",
+        "Everything is erased",
+        "They move to a new partition"
+      ],
+      "answer": 0,
+      "explanation": "Home to Pro is an in-place edition upgrade. The PC restarts with the Pro features turned on, and files, apps, and settings remain."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "After a firmware update, a Windows 11 Home PC asks for a recovery key. The user never set up any encryption. What explains this?",
+      "choices": [
+        "Device Encryption turned on automatically when they signed in with a Microsoft account",
+        "Windows 11 Home always includes full BitLocker management",
+        "The Media Feature Pack is missing",
+        "The PC exceeded its 128 GB RAM limit"
+      ],
+      "answer": 0,
+      "explanation": "Many Home PCs use Device Encryption, which can turn on by itself. The recovery key is normally saved in the user's Microsoft account."
     }
   ]
 }
