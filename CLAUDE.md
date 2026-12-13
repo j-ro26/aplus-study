@@ -246,7 +246,8 @@ aplus-study/
 
 ## Roadmap
 **Status (Dec 2026):** Phases 0–4 done and merged (Phase 4: accounts with guest mode). Phase 5 in progress on
-`phase-5-practice-exams`: timed practice exams, missed-question review, and mobile layout done; next: dark mode, deploy. Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
+`phase-5-practice-exams`: timed practice exams, missed-question review, and mobile layout done; next: deploy.
+The app stays dark-only: the owner chose not to add a light mode (Dec 2026). Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
 **Content depth pass (complete, Dec 2026):** the owner asked for deeper lessons. Each lesson gets "How it works"
 explanations, "On the job" examples, an "Exam tips and traps" section, and a quiz of 10–12 questions (new question ids
 continue from the old ones). Done: **all 64 lessons in Core 1 and Core 2** (Dec 2026, one branch per domain, `content-depth-<exam>-d<n>`).
