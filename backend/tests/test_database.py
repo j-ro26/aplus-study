@@ -51,6 +51,9 @@ def test_a_database_from_before_alembic_keeps_its_data(tmp_path: Path) -> None:
         ("postgresql://u:p@host/db", "postgresql+psycopg://u:p@host/db"),
         ("postgres://u:p@host/db", "postgresql+psycopg://u:p@host/db"),
         ("sqlite:///x.db", "sqlite:///x.db"),
+        # Quotes and spaces pasted along with the address are removed
+        ('"postgresql://u:p@host/db"', "postgresql+psycopg://u:p@host/db"),
+        ("  'postgresql://u:p@host/db' ", "postgresql+psycopg://u:p@host/db"),
     ],
 )
 def test_database_url_uses_the_psycopg_driver(
@@ -69,3 +72,18 @@ def test_postgres_requires_a_jwt_secret(monkeypatch: pytest.MonkeyPatch) -> None
     # Put the normal settings back for the other tests
     monkeypatch.undo()
     importlib.reload(app.config)
+
+
+def test_render_requires_a_database_url(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("RENDER", "true")
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    with pytest.raises(RuntimeError, match="DATABASE_URL"):
+        app.config._database_url()
+
+
+def test_without_render_a_missing_database_url_means_sqlite(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("RENDER", raising=False)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    assert app.config._database_url().startswith("sqlite:///")

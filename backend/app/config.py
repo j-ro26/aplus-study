@@ -13,7 +13,16 @@ CONTENT_DIR = Path(os.environ.get("CONTENT_DIR", BACKEND_DIR.parent / "content")
 def _database_url() -> str:
     """Where the database is. Development: an SQLite file (backend/aplus.db).
     Online: set DATABASE_URL to the PostgreSQL address the database host gives you (e.g. Neon)."""
-    url = os.environ.get("DATABASE_URL", f"sqlite:///{BACKEND_DIR / 'aplus.db'}")
+    # Pasted values sometimes keep the quotes or spaces around them (e.g. copied from a .env file)
+    url = os.environ.get("DATABASE_URL", "").strip().strip("\"'").strip()
+    if not url:
+        if os.environ.get("RENDER"):  # Render sets RENDER=true on its servers
+            # Without this, the server would quietly use an SQLite file, which Render's free plan
+            # wipes on every restart — losing everyone's progress. Better to fail loudly.
+            raise RuntimeError(
+                "Set the DATABASE_URL environment variable on Render (see CLAUDE.md)"
+            )
+        url = f"sqlite:///{BACKEND_DIR / 'aplus.db'}"
     # Hosts give addresses like "postgresql://user:pass@host/db". The part before "://" tells
     # SQLAlchemy which driver to use; we use psycopg (version 3), so make that explicit.
     for prefix in ("postgres://", "postgresql://"):

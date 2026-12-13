@@ -87,6 +87,12 @@ alembic upgrade head             # apply migrations by hand (the server also doe
   migrations at startup), and its files are wiped on restart (hence `JWT_SECRET` from the environment).
 - Settings typed into Render's dashboard, never committed: `DATABASE_URL`, `ALLOWED_ORIGINS` (frontend address),
   `VITE_API_URL` (backend address, read at build time — rebuild the frontend after changing it).
+  Paste values WITHOUT quotes (the server now strips them, but other settings don't). On Render (`RENDER` is set),
+  the server refuses to start without `DATABASE_URL` rather than falling back to a wiped-on-restart SQLite file.
+- Neon project `aplus-study` (`raspy-mouse-03764302`, branch `production`) is linked locally via `neon init`:
+  `.neon` and `.env.local` (both git-ignored) hold the link and connection strings. Render uses the
+  `DATABASE_URL_UNPOOLED` (direct) address. Never print or commit these values.
+- Pushing to `main` on GitHub redeploys both Render services automatically.
 - The repository is **public**: never commit secrets, databases, or personal details.
 
 ## Folder structure
@@ -260,8 +266,8 @@ aplus-study/
 - Never commit `node_modules/`, `.venv/`, `dist/`, database files, or `.env` files (see `.gitignore`).
 
 ## Roadmap
-**Status (Dec 2026):** Phases 0–4 done and merged (Phase 4: accounts with guest mode). Phase 5 in progress on
-`phase-5-practice-exams`: timed practice exams, missed-question review, and mobile layout done; next: deploy.
+**Status (Dec 2026):** Phases 0–5 done and merged. **The site is live** at https://aplus-study.onrender.com
+(API: https://aplus-study-api.onrender.com), code at https://github.com/j-ro26/aplus-study (public).
 The app stays dark-only: the owner chose not to add a light mode (Dec 2026). Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
 **Content depth pass (complete, Dec 2026):** the owner asked for deeper lessons. Each lesson gets "How it works"
 explanations, "On the job" examples, an "Exam tips and traps" section, and a quiz of 10–12 questions (new question ids
