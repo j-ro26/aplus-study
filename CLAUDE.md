@@ -26,11 +26,12 @@ The owner writes some of the code themselves so they actually learn it. **They h
 - `src/practice/` is excluded from `npm test`, the TypeScript build, and lint. Every step has its own tests in a
   `describe('Step N: ...')` block, runnable with `npm run practice -- -t "Step N:"` (the colon stops "Step 1" matching "Step 10").
 - Claude writes the "glue" code that combines the steps, labeled `Written by Claude`, with comments.
-- Progress: Steps 1–2 done; Steps 3–10 open.
+- Progress: Steps 1–2 done; Steps 3–14 open (Steps 11–14, the exam clock, are in `practice/timer.ts`).
 - Before committing, verify every step is solvable: temporarily fill in answers, run all tests, then restore the stubs.
   Never commit the answers.
 - Concepts covered so far: functions, parameters, types, return, ===, math, if, null, `|` types, arrays,
-  for loops, let/const, string methods, &&, slice, Number/NaN, indexOf, trim, chaining (Steps 1–10).
+  for loops, let/const, string methods, &&, slice, Number/NaN, indexOf, trim, chaining (Steps 1–10);
+  Math.floor, % (remainder), String()/padStart, template literals (Steps 11–14).
 - **Do not fill in `TODO(you)` code** unless the owner explicitly asks for the solution. If they're stuck, give a bigger hint first.
 - When the owner finishes, review their code like a friendly senior engineer: what's good, what could be better, and why.
 - Good candidates: scoring logic, progress calculations, simple API routes, validation. Bad candidates: build config, boilerplate.
@@ -127,6 +128,10 @@ aplus-study/
 - All calls to the backend go through `src/lib/api.ts` — components never call `fetch` directly.
 - Lesson content is read only through `src/lib/content.ts` (Vite bundles `content/**/*.md` via `import.meta.glob`).
 - Lesson URLs are `/:exam/:domain/:lesson`, matching the folder and file names in `content/`.
+- Practice exams: `/:exam/practice` (choose a length) and `/:exam/practice/quick|full` (30 or 90 questions, one
+  minute each). Quiz id `<exam>-practice-<length>`. `components/ExamRunner.tsx` runs them: timer, flags, no feedback
+  until the end, auto-submit at 0, asks before leaving. `lib/practiceExam.ts` picks questions per domain by exam
+  weight with `splitByWeight` — the backend's `split_by_weight` must give the same counts (shared test cases).
 - Quiz URLs add `/quiz`; a domain review is at `/:exam/:domain/review`; quiz history is `/history` and
   `/history/:attemptId` (with a "Save as PDF / Print" button that uses the browser's print window).
 - Every quiz runs through `components/QuizRunner.tsx`. `lib/quizQuestions.ts` decides which questions are asked.
@@ -164,7 +169,9 @@ aplus-study/
   Progress is calculated from `QuizAttempt` rows, not stored separately. Attempts save `question_ids` and `answers`
   (JSON columns) so a quiz can be reviewed later.
 - `services/quizzes.py` checks the question set the browser sends (`select_questions`): every required question,
-  exactly `pick` from the pool, no repeats or questions from other quizzes.
+  exactly `pick` from each `Pool`, no repeats or questions from other quizzes. A domain review has one pool (its
+  lessons); a practice exam has one pool per domain (lessons + review questions), sized by `split_by_weight`.
+  Lengths live in `PRACTICE_EXAM_LENGTHS` (`app/config.py`) and `PRACTICE_LENGTHS` (`lib/practiceExamIds.ts`).
 - The backend reads quiz answers from `content/` (`app/services/quizzes.py`) — never trust a score sent by the browser.
 - Tables are created at startup (`create_db_and_tables`). No migrations yet: if a model changes, either delete
   `backend/aplus.db` during development or add the column with a one-off `ALTER TABLE` to keep the owner's progress
@@ -229,7 +236,8 @@ aplus-study/
 - Never commit `node_modules/`, `.venv/`, `dist/`, database files, or `.env` files (see `.gitignore`).
 
 ## Roadmap
-**Status (Dec 2026):** Phases 0–4 done and merged (Phase 4: accounts with guest mode). Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
+**Status (Dec 2026):** Phases 0–4 done and merged (Phase 4: accounts with guest mode). Phase 5 in progress on
+`phase-5-practice-exams`: timed practice exams done; next: review missed questions, mobile layout, dark mode, deploy. Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
 **Content depth pass (complete, Dec 2026):** the owner asked for deeper lessons. Each lesson gets "How it works"
 explanations, "On the job" examples, an "Exam tips and traps" section, and a quiz of 10–12 questions (new question ids
 continue from the old ones). Done: **all 64 lessons in Core 1 and Core 2** (Dec 2026, one branch per domain, `content-depth-<exam>-d<n>`).

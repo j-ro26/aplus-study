@@ -18,6 +18,10 @@ ALLOWED_ORIGINS = os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173").spl
 # Share of answers needed to pass a lesson's quiz
 PASS_MARK = 0.8
 
+# Practice exams: length name → number of questions (one minute per question).
+# The real A+ exams have up to 90 questions in 90 minutes.
+PRACTICE_EXAM_LENGTHS = {"quick": 30, "full": 90}
+
 
 # --- Accounts -----------------------------------------------------------------------------
 

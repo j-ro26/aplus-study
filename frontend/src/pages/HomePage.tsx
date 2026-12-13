@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import ProgressBar from '../components/ProgressBar'
 import { getExams, getLessonsInDomain, lessonUrl } from '../lib/content'
 import { countCompleted, findNextLesson } from '../lib/curriculumProgress'
+import { practiceExamUrl } from '../lib/practiceExamIds'
 import { useProgress } from '../lib/useProgress'
 
 export default function HomePage() {
@@ -77,6 +78,14 @@ export default function HomePage() {
                 )
               })}
             </ul>
+
+            <Link
+              to={practiceExamUrl(exam.id)}
+              className="mt-3 flex items-center justify-between gap-4 rounded-lg border border-emerald-800 bg-emerald-950/30 px-4 py-3 hover:border-emerald-500"
+            >
+              <span className="font-semibold">{exam.title} practice exam</span>
+              <span className="shrink-0 text-sm text-slate-400">Timed, all domains →</span>
+            </Link>
           </section>
         )
       })}
