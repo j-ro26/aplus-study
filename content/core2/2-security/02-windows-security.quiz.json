@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A shared folder gives the Sales group Full control share permission, but NTFS permission of Read. What can a salesperson do when opening it over the network?",
-      "choices": ["Only read files", "Full control", "Change files but not delete them", "Nothing at all"],
+      "choices": [
+        "Only read files",
+        "Full control",
+        "Change files but not delete them",
+        "Nothing at all"
+      ],
       "answer": 0,
       "explanation": "Over the network, both permission types apply and the more restrictive one wins. Here that's NTFS Read."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A user needs to encrypt a USB flash drive so the data is protected if it's lost. Which Windows feature fits?",
-      "choices": ["BitLocker To Go", "EFS", "UAC", "Windows Hello"],
+      "choices": [
+        "BitLocker To Go",
+        "EFS",
+        "UAC",
+        "Windows Hello"
+      ],
       "answer": 0,
       "explanation": "BitLocker To Go encrypts removable drives such as USB flash drives. EFS encrypts individual files instead."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A standard user tries to install software, and Windows asks for an administrator's password. Which feature is causing this prompt?",
-      "choices": ["User Account Control (UAC)", "BitLocker", "Microsoft Defender Antivirus", "Folder redirection"],
+      "choices": [
+        "User Account Control (UAC)",
+        "BitLocker",
+        "Microsoft Defender Antivirus",
+        "Folder redirection"
+      ],
       "answer": 0,
       "explanation": "UAC prompts before changes that need admin rights. Standard users must provide admin credentials to continue."
     },
@@ -42,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A company wants users' Documents folders saved on a file server instead of each laptop, so they are backed up and follow users to any computer. Which Active Directory feature does this?",
-      "choices": ["Folder redirection", "BitLocker", "EFS", "Inheritance"],
+      "choices": [
+        "Folder redirection",
+        "BitLocker",
+        "EFS",
+        "Inheritance"
+      ],
       "answer": 0,
       "explanation": "Folder redirection stores folders like Documents on a server while users still see them in the usual place."
     },
@@ -84,6 +104,58 @@
       ],
       "answer": 0,
       "explanation": "Assigning permissions to a security group is easier to manage and less error-prone than setting them per person."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A user can edit files in a shared folder when sitting at the PC that stores them, but can only read them from another computer. What should be checked?",
+      "choices": [
+        "The share permissions",
+        "The file's Hidden attribute",
+        "The Defender definitions",
+        "The EFS certificate"
+      ],
+      "answer": 0,
+      "explanation": "Share permissions apply only over the network. Since local access works, the NTFS permissions are fine, and the share is limiting remote users to Read."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A technician plans to replace the motherboard in a laptop that uses BitLocker. What should be done first?",
+      "choices": [
+        "Confirm the recovery key is available and suspend BitLocker",
+        "Turn off User Account Control",
+        "Update the Defender definitions",
+        "Copy the files to a different folder on the same drive"
+      ],
+      "answer": 0,
+      "explanation": "A new motherboard changes what BitLocker checks at startup, so it would ask for the recovery key. Suspending it first avoids the problem."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A user moves a file from a private folder to a shared folder on the same NTFS drive. Coworkers who can open other files there can't open this one. Why?",
+      "choices": [
+        "The moved file kept its original permissions",
+        "Moved files are always encrypted",
+        "The file became read-only",
+        "Moving a file disables sharing for the folder"
+      ],
+      "answer": 0,
+      "explanation": "Moving within the same drive keeps a file's permissions. Turning on inheritance gives it the shared folder's permissions."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "The Finance department needs stricter desktop settings than everyone else on the domain. How should an administrator apply them?",
+      "choices": [
+        "Put Finance in its own organizational unit and link a Group Policy to it",
+        "Sign in to each Finance PC as Guest",
+        "Give the Finance group share permissions",
+        "Turn off inheritance on each PC's drive"
+      ],
+      "answer": 0,
+      "explanation": "OUs decide which policies apply to users and computers. Security groups are mainly for giving access to files and printers."
     }
   ]
 }

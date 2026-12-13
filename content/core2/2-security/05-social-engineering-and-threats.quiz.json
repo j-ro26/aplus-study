@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A company's CFO receives a personalized email, appearing to come from the board chair, asking her to approve a confidential payment. What type of attack is this?",
-      "choices": ["Whaling", "Smishing", "Vishing", "Dumpster diving"],
+      "choices": [
+        "Whaling",
+        "Smishing",
+        "Vishing",
+        "Dumpster diving"
+      ],
       "answer": 0,
       "explanation": "Whaling is targeted phishing aimed at senior executives. Smishing uses text messages and vishing uses phone calls."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A user gets a text message saying their package is delayed, with a link to 'reschedule delivery' that asks for card details. What is this?",
-      "choices": ["Smishing", "Vishing", "Whaling", "Tailgating"],
+      "choices": [
+        "Smishing",
+        "Vishing",
+        "Whaling",
+        "Tailgating"
+      ],
       "answer": 0,
       "explanation": "Smishing is phishing by SMS text message."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "At a coffee shop, a laptop connects to a network named exactly like the shop's Wi-Fi, but it's actually run by an attacker capturing traffic. What is this attack?",
-      "choices": ["Evil twin", "Zero-day", "SQL injection", "Brute-force"],
+      "choices": [
+        "Evil twin",
+        "Zero-day",
+        "SQL injection",
+        "Brute-force"
+      ],
       "answer": 0,
       "explanation": "An evil twin is a fake access point that copies a real network's name to trick devices into connecting."
     },
@@ -29,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "An attacker enters special database commands into a website's login form and gets a list of all user records. What type of attack is this?",
-      "choices": ["SQL injection", "Cross-site scripting", "On-path attack", "Shoulder surfing"],
+      "choices": [
+        "SQL injection",
+        "Cross-site scripting",
+        "On-path attack",
+        "Shoulder surfing"
+      ],
       "answer": 0,
       "explanation": "SQL injection puts database (SQL) commands into input fields so the website's database runs them."
     },
@@ -37,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "Attackers break into a popular software vendor and add malware to its official update, which thousands of customers then install. What kind of attack is this?",
-      "choices": ["Supply chain attack", "Dictionary attack", "Evil twin", "Tailgating"],
+      "choices": [
+        "Supply chain attack",
+        "Dictionary attack",
+        "Evil twin",
+        "Tailgating"
+      ],
       "answer": 0,
       "explanation": "A supply chain attack compromises a trusted vendor or update so the malware reaches its customers."
     },
@@ -45,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A website is flooded with traffic from thousands of infected computers around the world, and real customers can't reach it. What is this?",
-      "choices": ["A distributed denial-of-service (DDoS) attack", "A zero-day attack", "Impersonation", "Spear phishing"],
+      "choices": [
+        "A distributed denial-of-service (DDoS) attack",
+        "A zero-day attack",
+        "Impersonation",
+        "Spear phishing"
+      ],
       "answer": 0,
       "explanation": "A DDoS attack overwhelms a service using many computers at once, often a botnet."
     },
@@ -53,7 +83,12 @@
       "id": "q7",
       "type": "single",
       "prompt": "Attackers are exploiting a newly discovered flaw in a web browser, and the vendor hasn't released a patch yet. What is this called?",
-      "choices": ["A zero-day attack", "An insider threat", "Dumpster diving", "A dictionary attack"],
+      "choices": [
+        "A zero-day attack",
+        "An insider threat",
+        "Dumpster diving",
+        "A dictionary attack"
+      ],
       "answer": 0,
       "explanation": "A zero-day attack exploits a vulnerability before the vendor has a fix available."
     },
@@ -69,6 +104,58 @@
       ],
       "answer": 0,
       "explanation": "This is dumpster diving. Shredding sensitive papers stops attackers from reading them in the trash."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "An attacker posts a comment containing hidden script on a website. When other visitors open the page, the script runs in their browsers. Which attack is this?",
+      "choices": [
+        "Cross-site scripting (XSS)",
+        "SQL injection",
+        "Brute-force attack",
+        "Denial of service"
+      ],
+      "answer": 0,
+      "explanation": "XSS targets other visitors' browsers through a website. SQL injection targets the website's database instead."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A caller says they're a manager, sounds angry, and demands an immediate password reset for an account. What should the help desk technician do?",
+      "choices": [
+        "Follow the normal identity check before resetting anything",
+        "Reset it, because managers have priority",
+        "Ask the caller for the current password",
+        "Give them a coworker's account for now"
+      ],
+      "answer": 0,
+      "explanation": "Urgency and authority are common tricks in impersonation. The same identity check applies to everyone."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Failed sign-ins show an attacker trying 'password1', 'welcome123', 'summer2025', and other common passwords from a list. Which attack is this?",
+      "choices": [
+        "Dictionary attack",
+        "On-path attack",
+        "Evil twin",
+        "Zero-day attack"
+      ],
+      "answer": 0,
+      "explanation": "A dictionary attack uses a list of likely passwords. A brute-force attack would try every possible combination."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A lab instrument only works with a PC running an operating system that no longer gets security updates. It can't be replaced this year. What is the best way to reduce the risk?",
+      "choices": [
+        "Isolate the PC from the internet and the rest of the network",
+        "Wait for the vendor's next patch",
+        "Turn off its firewall so it runs faster",
+        "Give every user administrator rights on it"
+      ],
+      "answer": 0,
+      "explanation": "An end-of-life system gets no more fixes, so limit who and what can reach it until it can be replaced."
     }
   ]
 }
