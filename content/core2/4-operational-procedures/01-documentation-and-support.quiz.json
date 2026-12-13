@@ -18,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "An employee is leaving the company on Friday. Which document makes sure their accounts are disabled and their laptop is returned?",
-      "choices": ["The user off-boarding checklist", "The onboarding checklist", "An SLA", "An incident report"],
+      "choices": [
+        "The user off-boarding checklist",
+        "The onboarding checklist",
+        "An SLA",
+        "An incident report"
+      ],
       "answer": 0,
       "explanation": "The off-boarding checklist lists everything to do when someone leaves, including disabling accounts and collecting equipment."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A contract says the IT vendor must respond to critical outages within 30 minutes. What type of document is this?",
-      "choices": ["A service-level agreement (SLA)", "A standard operating procedure", "An asset tag", "A knowledge base article"],
+      "choices": [
+        "A service-level agreement (SLA)",
+        "A standard operating procedure",
+        "An asset tag",
+        "A knowledge base article"
+      ],
       "answer": 0,
       "explanation": "An SLA defines promised service levels, such as response times. This one is external, with a third-party vendor."
     },
@@ -81,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "Knowledge base articles let users solve common problems themselves and help technicians answer faster."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Email is down for the whole company, and one user's mouse isn't working. How should the severity of the two tickets compare?",
+      "choices": [
+        "The email outage is more severe, because many people can't work",
+        "Both get the same severity, because both are hardware",
+        "The mouse is more severe, because it was reported first",
+        "Severity depends only on the job titles of the users"
+      ],
+      "answer": 0,
+      "explanation": "Severity mainly depends on how many people are affected and whether they can still work."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "Before paying for a laptop repair, what should a technician check in the asset records?",
+      "choices": [
+        "Whether the laptop is still under warranty",
+        "The user's home address",
+        "The laptop's wallpaper settings",
+        "The number of browser tabs open"
+      ],
+      "answer": 0,
+      "explanation": "Asset management tracks warranty end dates, so covered repairs aren't paid for twice."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "An SLA promises that critical tickets get a response within 15 minutes and a fix within 4 hours. What is the difference between the two times?",
+      "choices": [
+        "Response is when work starts; resolution is when the problem is fixed",
+        "They mean the same thing",
+        "Response applies only to external vendors",
+        "Resolution is when the ticket is created"
+      ],
+      "answer": 0,
+      "explanation": "Response and resolution times are separate promises in an SLA."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A technician writes knowledge base articles for both IT staff and ordinary users. What should articles for users avoid?",
+      "choices": [
+        "Steps that need administrator rights",
+        "Screenshots",
+        "Plain language",
+        "A clear title"
+      ],
+      "answer": 0,
+      "explanation": "User articles should be easy to follow and safe for people with standard accounts. Admin steps belong in internal articles."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "IT plans to restart a server and needs to know which applications and users depend on it. Which tool provides this?",
+      "choices": [
+        "A configuration management database (CMDB)",
+        "An asset tag",
+        "A user off-boarding checklist",
+        "A splash screen"
+      ],
+      "answer": 0,
+      "explanation": "A CMDB records how assets are configured and connected, so the impact of a change or outage can be seen."
     }
   ]
 }
