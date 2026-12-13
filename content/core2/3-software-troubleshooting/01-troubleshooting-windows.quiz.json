@@ -44,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "An office PC's clock is wrong every morning after it's been unplugged overnight, even though it was correct the evening before. What is the most likely cause?",
-      "choices": ["A failing CMOS battery", "A memory leak", "A corrupt user profile", "A stopped print spooler"],
+      "choices": [
+        "A failing CMOS battery",
+        "A memory leak",
+        "A corrupt user profile",
+        "A stopped print spooler"
+      ],
       "answer": 0,
       "explanation": "The CMOS battery keeps the clock running while the PC has no power. When it dies, the time resets."
     },
@@ -52,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A workstation keeps shutting off by itself after 20–30 minutes of heavy use, and the case feels very hot. What is the most likely cause?",
-      "choices": ["Overheating from dusty fans or vents", "Time drift", "A slow user profile", "An expired license"],
+      "choices": [
+        "Overheating from dusty fans or vents",
+        "Time drift",
+        "A slow user profile",
+        "An expired license"
+      ],
       "answer": 0,
       "explanation": "Frequent shutdowns under load, with a hot case, point to overheating. Clean the fans and vents and check that they spin."
     },
@@ -86,9 +96,66 @@
       "id": "q8",
       "type": "single",
       "prompt": "Over several hours, one application uses more and more memory until Windows shows low memory warnings. What is this behavior called?",
-      "choices": ["A memory leak", "Time drift", "A boot sector virus", "A stop code"],
+      "choices": [
+        "A memory leak",
+        "Time drift",
+        "A boot sector virus",
+        "A stop code"
+      ],
       "answer": 0,
       "explanation": "A memory leak makes an app keep using more memory without releasing it. Update or restart the app."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A PC shuts off by itself several times a day, even when idle. Event Viewer shows Kernel-Power Event ID 41 with no stop code. What should the technician suspect?",
+      "choices": [
+        "A power problem, such as a failing power supply",
+        "A corrupt user profile",
+        "A wrong time zone",
+        "Too many startup apps"
+      ],
+      "answer": 0,
+      "explanation": "Event ID 41 without a stop code means the power simply disappeared instead of Windows crashing. Check the power supply and connections."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "sfc /scannow reports that it found corrupt files but couldn't fix some of them. What should the technician do next?",
+      "choices": [
+        "Run DISM /Online /Cleanup-Image /RestoreHealth, restart, and run sfc again",
+        "Reinstall every application",
+        "Delete the user's profile",
+        "Replace the CMOS battery"
+      ],
+      "answer": 0,
+      "explanation": "DISM repairs the store that SFC copies good files from. SFC can then finish the repair."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A PC's clock is always exactly one hour wrong, although it syncs with a time server successfully. What is the most likely cause?",
+      "choices": [
+        "The wrong time zone is selected",
+        "A failing CMOS battery",
+        "A failing hard drive",
+        "Malware in the hosts file"
+      ],
+      "answer": 0,
+      "explanation": "A sync sets the correct time, and the time zone decides how it's displayed. Whole-hour errors point to the time zone."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A user says their PC has been slow for weeks, and they always 'shut it down' at night. Task Manager shows an up time of 23 days. What should the technician do first?",
+      "choices": [
+        "Restart the PC, since Fast Startup means a shutdown isn't a full restart",
+        "Replace the RAM",
+        "Reinstall Windows",
+        "Disable the Print Spooler service"
+      ],
+      "answer": 0,
+      "explanation": "With Fast Startup, Shut down doesn't fully reset Windows. A real restart clears memory and often fixes slowness."
     }
   ]
 }

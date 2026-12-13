@@ -31,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A user's documents now have an unfamiliar extension and won't open, and there's a text file on the desktop with payment instructions. What should the technician suspect?",
-      "choices": ["Ransomware", "A slow user profile", "Time drift", "A browser cache problem"],
+      "choices": [
+        "Ransomware",
+        "A slow user profile",
+        "Time drift",
+        "A browser cache problem"
+      ],
       "answer": 0,
       "explanation": "Renamed files that can't be opened, plus a ransom note, are classic signs of ransomware."
     },
@@ -39,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "Every website shows a certificate warning on one laptop, but not on other computers. The laptop's clock shows a date from three years ago. What should be fixed first?",
-      "choices": ["The system date and time", "The browser extensions", "The screen resolution", "The printer driver"],
+      "choices": [
+        "The system date and time",
+        "The browser extensions",
+        "The screen resolution",
+        "The printer driver"
+      ],
       "answer": 0,
       "explanation": "Certificates are valid only for certain dates, so a wrong clock makes valid certificates look invalid. Correct the time first."
     },
@@ -68,6 +78,84 @@
       ],
       "answer": 0,
       "explanation": "Allowing a site to send notifications lets it push messages to the desktop. Removing the permission stops them."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A user's searches are redirected in Chrome, Edge, and Firefox on the same PC. Other devices on the network are fine. Where should the technician look?",
+      "choices": [
+        "The PC's hosts file, DNS and proxy settings, and recently installed programs",
+        "Only Chrome's extensions",
+        "The router's DNS settings",
+        "The monitor's display settings"
+      ],
+      "answer": 0,
+      "explanation": "Since every browser on this PC is affected, the cause is on the PC itself but outside any single browser."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A pop-up says the PC is 'locked by Microsoft' and gives a phone number. The user called it, and someone connected to the PC remotely. What should the technician do first?",
+      "choices": [
+        "Disconnect the PC from the network",
+        "Call the number back to cancel the session",
+        "Restart the PC and continue working",
+        "Pay to get the PC unlocked"
+      ],
+      "answer": 0,
+      "explanation": "The scammer may still be connected. Disconnect, remove remote-access programs, and follow the malware removal procedure."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A user says some files are missing from their Documents folder. There are no ransom notes or strange file extensions. What should be checked first?",
+      "choices": [
+        "The Recycle Bin and cloud sync, such as OneDrive",
+        "The router's firmware",
+        "The BIOS boot order",
+        "The certificate store"
+      ],
+      "answer": 0,
+      "explanation": "Missing files often have simple explanations. Ransomware usually renames many files at once and leaves a note."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "Every time a technician turns the Windows Update service back on, it is disabled again a few minutes later, and the antivirus keeps turning off. What is most likely?",
+      "choices": [
+        "Malware is disabling them",
+        "The PC needs a new monitor",
+        "The time zone is wrong",
+        "The update cache is too full"
+      ],
+      "answer": 0,
+      "explanation": "Malware turns off updates and protection so that it can stay. Start the malware removal procedure."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Encrypted websites on a home PC show no warnings, but the security team says an attacker can read the traffic. A recently added, unfamiliar root certificate is trusted on the PC. What happened?",
+      "choices": [
+        "Malware installed a rogue root certificate",
+        "The PC's clock is wrong",
+        "The website certificates expired",
+        "The browser cache is full"
+      ],
+      "answer": 0,
+      "explanation": "A rogue root certificate makes the PC trust the attacker's certificates, so the browser may show no warning."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A user's documents now end in '.locked', and a note demands payment. What should the technician do first?",
+      "choices": [
+        "Disconnect the PC from the network",
+        "Open each file to check whether it's damaged",
+        "Restart the PC several times",
+        "Pay the ransom to save time"
+      ],
+      "answer": 0,
+      "explanation": "Disconnecting stops the ransomware from reaching shared drives and other computers. Restore from backups after the PC is cleaned."
     }
   ]
 }

@@ -31,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A user installed what looked like a popular banking app, with the same name and logo, but it stole their sign-in details. What is this called?",
-      "choices": ["Application spoofing", "Developer mode", "Rotation lock", "A remote wipe"],
+      "choices": [
+        "Application spoofing",
+        "Developer mode",
+        "Rotation lock",
+        "A remote wipe"
+      ],
       "answer": 0,
       "explanation": "Application spoofing is a fake app made to look like a real one, to trick users into trusting it."
     },
@@ -73,6 +78,84 @@
       ],
       "answer": 0,
       "explanation": "Ads outside apps point to adware. Scan with trusted anti-malware; if it persists, back up and factory reset."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "An app on an Android phone can't be uninstalled; the Uninstall button is grayed out. The app showed up after the user installed a 'free game.' What should be checked?",
+      "choices": [
+        "Whether the app has device administrator access, and remove it",
+        "Whether rotation lock is on",
+        "Whether NFC is enabled",
+        "Whether the phone has enough storage"
+      ],
+      "answer": 0,
+      "explanation": "Malware often takes device admin access so it can't be removed easily. Remove that permission, then uninstall the app."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A wallpaper app has permission to use the microphone, read SMS messages, and access contacts. What does this suggest?",
+      "choices": [
+        "The app may be malicious, because the permissions don't fit its purpose",
+        "The app needs these to show wallpapers",
+        "The phone has a hardware fault",
+        "The app store is out of date"
+      ],
+      "answer": 0,
+      "explanation": "Permissions should match what an app does. SMS access could let it read login codes."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A user wants to install a banking app. Which is the safest way to make sure it's the real one?",
+      "choices": [
+        "Follow the link from the bank's official website to the official store",
+        "Choose the app with the most similar icon",
+        "Download the APK from a forum",
+        "Install the newest app that has the bank's name"
+      ],
+      "answer": 0,
+      "explanation": "Spoofed apps copy names and icons. The bank's own website links to its genuine app."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A phone uses far more mobile data than usual. What should the technician check first to find the cause?",
+      "choices": [
+        "The data usage per app in Settings",
+        "The screen rotation setting",
+        "The phone's wallpaper",
+        "The NFC settings"
+      ],
+      "answer": 0,
+      "explanation": "Both Android and iPhone show which apps use the most data. An unknown app at the top of the list is a strong clue."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "An Android phone has Install unknown apps allowed for the browser, which the user turned on once for a game. What should be done?",
+      "choices": [
+        "Turn the setting off for the browser",
+        "Leave it on so that updates work",
+        "Turn it on for all apps",
+        "Enable USB debugging as well"
+      ],
+      "answer": 0,
+      "explanation": "The permission lets the browser keep installing apps from websites. Turn it off once it's no longer needed."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A company phone shows signs of malware, and it has access to company email and files. What should the employee do first?",
+      "choices": [
+        "Report it to IT or the security team",
+        "Factory reset it without telling anyone",
+        "Keep using it until the next update",
+        "Root it to install a stronger antivirus"
+      ],
+      "answer": 0,
+      "explanation": "The company may need to cut the phone's access to company data and check whether other phones are affected."
     }
   ]
 }
