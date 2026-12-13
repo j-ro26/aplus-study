@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A company wants to rent virtual servers and install and manage its own operating systems on them. Which cloud service model is this?",
-      "choices": ["IaaS", "PaaS", "SaaS", "Community cloud"],
+      "choices": [
+        "IaaS",
+        "PaaS",
+        "SaaS",
+        "Community cloud"
+      ],
       "answer": 0,
       "explanation": "With IaaS, the provider supplies virtual servers, storage, and networks, and the customer manages the operating system and everything above it."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A small business wants email and office apps that its staff just log in to, with nothing to install or maintain on servers. Which model fits?",
-      "choices": ["SaaS", "IaaS", "PaaS", "Private cloud"],
+      "choices": [
+        "SaaS",
+        "IaaS",
+        "PaaS",
+        "Private cloud"
+      ],
       "answer": 0,
       "explanation": "SaaS delivers complete, ready-to-use software such as Microsoft 365 or Gmail. The provider runs everything; users just sign in."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "Developers want to deploy their web app without managing servers or operating systems, while still writing their own code. Which model should they use?",
-      "choices": ["PaaS", "IaaS", "SaaS", "A Type 1 hypervisor"],
+      "choices": [
+        "PaaS",
+        "IaaS",
+        "SaaS",
+        "A Type 1 hypervisor"
+      ],
       "answer": 0,
       "explanation": "PaaS provides a managed platform (OS, runtime, databases). Developers bring only their application code and data."
     },
@@ -29,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "An online store's servers automatically add capacity during a big sale and remove it afterward. Which cloud characteristic is this?",
-      "choices": ["Elasticity", "Multitenancy", "Ingress", "Dedicated resources"],
+      "choices": [
+        "Elasticity",
+        "Multitenancy",
+        "Ingress",
+        "Dedicated resources"
+      ],
       "answer": 0,
       "explanation": "Elasticity means resources grow and shrink automatically with demand, so the store only pays for what it needs."
     },
@@ -37,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "Several hospitals that must follow the same health privacy regulations decide to share one cloud built for their needs. Which deployment model is this?",
-      "choices": ["Community cloud", "Public cloud", "Private cloud", "Hybrid cloud"],
+      "choices": [
+        "Community cloud",
+        "Public cloud",
+        "Private cloud",
+        "Hybrid cloud"
+      ],
       "answer": 0,
       "explanation": "A community cloud is shared by several organizations with common needs, such as the same regulations."
     },
@@ -45,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A company is surprised by a large cloud bill after downloading several terabytes of backups from the cloud to its office. Which cost caused this?",
-      "choices": ["Egress charges", "Ingress charges", "Multitenancy fees", "Elasticity fees"],
+      "choices": [
+        "Egress charges",
+        "Ingress charges",
+        "Multitenancy fees",
+        "Elasticity fees"
+      ],
       "answer": 0,
       "explanation": "Egress is data coming out of the cloud, and providers commonly charge for it. Ingress (data going in) is often free or cheap."
     },
@@ -53,7 +83,12 @@
       "id": "q7",
       "type": "single",
       "prompt": "A company keeps customer financial records in its own private cloud but runs its public website on a public cloud provider. Which deployment model is this?",
-      "choices": ["Hybrid cloud", "Community cloud", "Public cloud only", "Private cloud only"],
+      "choices": [
+        "Hybrid cloud",
+        "Community cloud",
+        "Public cloud only",
+        "Private cloud only"
+      ],
       "answer": 0,
       "explanation": "A hybrid cloud combines private and public clouds connected together."
     },
@@ -61,9 +96,66 @@
       "id": "q8",
       "type": "single",
       "prompt": "In a public cloud, many different companies run on the same physical servers, but none can see another's data. What is this characteristic called?",
-      "choices": ["Multitenancy", "Elasticity", "File synchronization", "Metered utilization"],
+      "choices": [
+        "Multitenancy",
+        "Elasticity",
+        "File synchronization",
+        "Metered utilization"
+      ],
       "answer": 0,
       "explanation": "Multitenancy means many customers (tenants) share the same infrastructure while their data is kept separate and private."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "An employee of a company using SaaS email gives their password to a fake login page, and an attacker signs in to the account. Whose responsibility was protecting that account?",
+      "choices": [
+        "The company's, because customers are responsible for their own accounts and data, even with SaaS",
+        "The provider's, because SaaS providers are responsible for everything",
+        "Nobody's, because SaaS accounts can't be protected",
+        "The internet service provider's, because the email traveled over its network"
+      ],
+      "answer": 0,
+      "explanation": "In the shared responsibility model, the customer always looks after its data, accounts, and devices. Multifactor authentication and user training help prevent this."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A user accidentally deletes a folder from OneDrive on their laptop, and it disappears from their phone and office PC too. What does this show?",
+      "choices": [
+        "File synchronization copies changes, including deletions, so it isn't a replacement for a backup",
+        "The devices are infected with malware",
+        "The cloud provider missed its uptime promise",
+        "The company is using a community cloud"
+      ],
+      "answer": 0,
+      "explanation": "Sync keeps every device the same, so a deletion spreads as well. Check the service's recycle bin or version history, and keep separate backups of important files."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A company's application needs steady performance and must not share physical servers with any other customer. What should it ask its cloud provider for?",
+      "choices": [
+        "Dedicated resources",
+        "Shared resources",
+        "Multitenancy",
+        "File synchronization"
+      ],
+      "answer": 0,
+      "explanation": "Dedicated resources are reserved for one customer. They cost more, but avoid sharing hardware with other customers."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A team finishes testing a cloud server but forgets to turn it off. Nobody uses it for three months. What is the most likely result?",
+      "choices": [
+        "The company keeps being billed for the server while it runs",
+        "The provider deletes the server after one day",
+        "The server becomes a private cloud",
+        "Nothing is charged, because nobody signed in to it"
+      ],
+      "answer": 0,
+      "explanation": "With metered utilization you pay for resources while they're running, whether or not anyone uses them. Turn off or delete unused resources, and set spending alerts."
     }
   ]
 }

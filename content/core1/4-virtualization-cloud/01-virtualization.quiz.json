@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A data center wants to run dozens of virtual machines with the best performance, with no general-purpose operating system underneath. Which hypervisor type should it use?",
-      "choices": ["Type 1", "Type 2", "A container engine", "VDI"],
+      "choices": [
+        "Type 1",
+        "Type 2",
+        "A container engine",
+        "VDI"
+      ],
       "answer": 0,
       "explanation": "A Type 1 (bare-metal) hypervisor runs directly on the hardware, which is more efficient. Type 2 hypervisors run on top of a regular OS."
     },
@@ -39,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A tester is about to install a risky software update in a VM and wants to undo it quickly if it fails. What should they do first?",
-      "choices": ["Take a snapshot", "Install antivirus", "Switch to bridged networking", "Add more RAM"],
+      "choices": [
+        "Take a snapshot",
+        "Install antivirus",
+        "Switch to bridged networking",
+        "Add more RAM"
+      ],
       "answer": 0,
       "explanation": "A snapshot saves the VM's current state, so the tester can roll back to it instantly if the update causes problems."
     },
@@ -73,7 +83,12 @@
       "id": "q7",
       "type": "single",
       "prompt": "A hospital wants staff to reach their own desktop from any thin client, with all desktops running on central servers. What is this called?",
-      "choices": ["VDI", "A container", "A Type 2 hypervisor", "A sandbox"],
+      "choices": [
+        "VDI",
+        "A container",
+        "A Type 2 hypervisor",
+        "A sandbox"
+      ],
       "answer": 0,
       "explanation": "Virtual desktop infrastructure (VDI) runs desktops as VMs on central servers, and users connect to them from any device."
     },
@@ -81,9 +96,66 @@
       "id": "q8",
       "type": "single",
       "prompt": "A VM must appear on the office network as its own computer, with its own IP address from the office DHCP server. Which network mode should be used?",
-      "choices": ["Bridged", "NAT", "Host-only", "No network"],
+      "choices": [
+        "Bridged",
+        "NAT",
+        "Host-only",
+        "No network"
+      ],
       "answer": 0,
       "explanation": "Bridged mode connects the VM to the real network like a separate computer. NAT shares the host's IP address, and host-only keeps the VM off the network."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "An administrator keeps one snapshot of an important VM and says no other backup is needed. What is wrong with this plan?",
+      "choices": [
+        "A snapshot depends on the VM's original disk files, so losing those files means losing the VM",
+        "Snapshots only work on Type 2 hypervisors",
+        "Snapshots can't be used to undo changes",
+        "A snapshot turns the VM into a container"
+      ],
+      "answer": 0,
+      "explanation": "Snapshots are for quick rollbacks. They rely on the original virtual disk, so a separate backup is still needed in case the disk or host is lost."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "An administrator turns on Microsoft Hyper-V on a Windows server. Which type of hypervisor is Hyper-V, and why?",
+      "choices": [
+        "Type 1, because its hypervisor runs directly on the hardware, underneath Windows",
+        "Type 2, because it is installed as an ordinary app on top of Windows",
+        "Type 2, because it can only run one VM at a time",
+        "Neither, because Hyper-V only runs containers"
+      ],
+      "answer": 0,
+      "explanation": "Although you turn it on from Windows, the Hyper-V hypervisor runs directly on the hardware, with Windows on top of it. That makes it Type 1."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Several VMs on one host stop working at the same moment. The host's drive is completely full, although each VM's virtual disk seemed small when it was created. What is the most likely cause?",
+      "choices": [
+        "The VMs use dynamic disks, which grew as data was added until the host ran out of space",
+        "The VMs are using NAT networking",
+        "The VMs were built on a Type 1 hypervisor",
+        "Virtualization support is disabled in BIOS/UEFI"
+      ],
+      "answer": 0,
+      "explanation": "Dynamic virtual disks start small and grow as the VM saves data. Several growing at once can fill the host's drive and stop every VM stored on it."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "All of a company's VDI users report at the same time that their desktops are slow. Where should the technician look first?",
+      "choices": [
+        "The shared servers, storage, or network that the virtual desktops depend on",
+        "The keyboard on each thin client",
+        "The battery in each user's laptop",
+        "The screen resolution on each monitor"
+      ],
+      "answer": 0,
+      "explanation": "VDI desktops run on central servers. When everyone is affected at once, the cause is most likely something they all share."
     }
   ]
 }
