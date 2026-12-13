@@ -76,7 +76,18 @@ fastapi dev app/main.py          # dev server at http://localhost:8000 (API docs
 pytest                           # run tests
 ruff check .                     # check code style
 ruff format .                    # auto-format code (run before committing)
+alembic revision --autogenerate -m "describe the change"   # new migration after changing models.py (review it!)
+alembic upgrade head             # apply migrations by hand (the server also does this when it starts)
 ```
+
+## Deployment (Phase 5)
+- Free plan: **Render** runs the backend (web service) and frontend (static site) from `render.yaml`;
+  **Neon** hosts PostgreSQL (Render's free database is deleted after 30 days, so it isn't used).
+- Render's free server sleeps after 15 minutes idle (about a minute to wake), has no pre-deploy step (hence
+  migrations at startup), and its files are wiped on restart (hence `JWT_SECRET` from the environment).
+- Settings typed into Render's dashboard, never committed: `DATABASE_URL`, `ALLOWED_ORIGINS` (frontend address),
+  `VITE_API_URL` (backend address, read at build time — rebuild the frontend after changing it).
+- The repository is **public**: never commit secrets, databases, or personal details.
 
 ## Folder structure
 ```
@@ -182,9 +193,13 @@ aplus-study/
   skipped. The `missed-review` quiz (`max_questions` = `MISSED_REVIEW_SIZE`, 20) may ask any 1–20 known questions.
   `find_question` looks refs up in that quiz's pool, which holds every question.
 - The backend reads quiz answers from `content/` (`app/services/quizzes.py`) — never trust a score sent by the browser.
-- Tables are created at startup (`create_db_and_tables`). No migrations yet: if a model changes, either delete
-  `backend/aplus.db` during development or add the column with a one-off `ALTER TABLE` to keep the owner's progress
-  (done Dec 2026 for `question_ids`/`answers`). Add Alembic before real users have data.
+- Tables are managed by **Alembic** migrations (`backend/migrations/versions/`). `run_migrations()` in
+  `app/database.py` runs at startup: it upgrades to the newest migration, and "stamps" a pre-Alembic database
+  (tables but no `alembic_version`) as `0001` first, keeping its data. **When a model changes, add a migration**
+  (see Commands) and check it with `tests/test_database.py`, which compares migrated tables to the models.
+  Tests themselves use `create_all` on an in-memory database (`tests/conftest.py`).
+- `DATABASE_URL`: SQLite file in development; a PostgreSQL address online (rewritten to the `postgresql+psycopg`
+  driver in `config.py`). With PostgreSQL, `JWT_SECRET` must be set or the server refuses to start.
 - SQLite drops time zones; `AttemptSummary.created_at` re-marks times as UTC so browsers show local time correctly.
 
 **Content**

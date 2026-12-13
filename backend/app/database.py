@@ -1,18 +1,37 @@
 from collections.abc import Iterator
 
-from sqlmodel import Session, SQLModel, create_engine
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import Engine, inspect
+from sqlmodel import Session, create_engine
 
-from app.config import DATABASE_URL
+from app.config import BACKEND_DIR, DATABASE_URL, IS_SQLITE
 
 # The engine manages the connection to the database.
-# check_same_thread=False is needed for SQLite because FastAPI may use the
-# connection from different threads.
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+# - SQLite needs check_same_thread=False: FastAPI may use the connection from different threads.
+# - pool_pre_ping checks a saved connection still works before using it. Online databases (like
+#   Neon's free plan) close idle connections, and this quietly reconnects instead of failing.
+engine = create_engine(
+    DATABASE_URL,
+    connect_args={"check_same_thread": False} if IS_SQLITE else {},
+    pool_pre_ping=True,
+)
 
 
-def create_db_and_tables() -> None:
-    """Create any tables defined in models.py that don't exist yet."""
-    SQLModel.metadata.create_all(engine)
+def run_migrations(db: Engine = engine) -> None:
+    """Bring the database's tables up to date by running any new Alembic migrations.
+
+    Runs when the server starts (see main.py). Migrations live in backend/migrations/versions/.
+    A database made before we used Alembic (by the old create_all) already has the tables of the
+    first migration, so it's just marked ("stamped") as up to that point, keeping its data.
+    """
+    config = Config(str(BACKEND_DIR / "alembic.ini"))
+    with db.begin() as connection:
+        config.attributes["connection"] = connection  # migrations/env.py uses this connection
+        tables = inspect(connection).get_table_names()
+        if "quizattempt" in tables and "alembic_version" not in tables:
+            command.stamp(config, "0001")
+        command.upgrade(config, "head")
 
 
 def get_session() -> Iterator[Session]:

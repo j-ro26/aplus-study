@@ -5,14 +5,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import ALLOWED_ORIGINS
-from app.database import create_db_and_tables
+from app.database import run_migrations
 from app.routers import auth, progress
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Code that runs once when the server starts (before `yield`) and stops (after)."""
-    create_db_and_tables()
+    run_migrations()  # create or update the database tables
     yield
 
 
