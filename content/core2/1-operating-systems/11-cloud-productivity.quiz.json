@@ -18,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A company wants employees to sign in to its cloud apps with the same username and password they use for the office network. What does this require?",
-      "choices": ["Identity synchronization", "A metered connection", "Files on demand", "A proxy server"],
+      "choices": [
+        "Identity synchronization",
+        "A metered connection",
+        "Files on demand",
+        "A proxy server"
+      ],
       "answer": 0,
       "explanation": "Identity synchronization copies on-premises Active Directory accounts to the cloud directory, so users use the same sign-in."
     },
@@ -65,9 +70,92 @@
       "id": "q6",
       "type": "single",
       "prompt": "A user wants their Desktop and Documents folders backed up to the cloud automatically. Which sync setting does this?",
-      "choices": ["Known folder backup", "USB selective suspend", "Metered connection", "Network discovery"],
+      "choices": [
+        "Known folder backup",
+        "USB selective suspend",
+        "Metered connection",
+        "Network discovery"
+      ],
       "answer": 0,
       "explanation": "Known folder backup syncs the Desktop, Documents, and Pictures folders to cloud storage like OneDrive."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "After moving to a new email provider, a company can send messages but doesn't receive any. Which DNS record should be checked first?",
+      "choices": [
+        "MX",
+        "SPF",
+        "DKIM",
+        "DMARC"
+      ],
+      "answer": 0,
+      "explanation": "The MX record tells other mail servers where to deliver the company's mail. If it points to the old provider, new mail goes there."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user on a train without internet can see a OneDrive file, but it won't open. The file has a blue cloud icon. What should they do before their next trip?",
+      "choices": [
+        "Right-click the file and choose 'Always keep on this device'",
+        "Rename the file",
+        "Remove their Microsoft 365 license",
+        "Share the file with 'Anyone with the link'"
+      ],
+      "answer": 0,
+      "explanation": "A blue cloud means the file is online only. Keeping it on the device downloads a copy that works offline."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A manager wants to share a confidential price list with one outside partner. Which sharing option is the safest that still works?",
+      "choices": [
+        "Specific people",
+        "Anyone with the link",
+        "People in your organization",
+        "A public web page"
+      ],
+      "answer": 0,
+      "explanation": "Only the named person can open it, after confirming who they are. 'People in your organization' would block the partner, and 'Anyone with the link' could be forwarded."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "An employee was just fired. Which step should IT take first on their cloud account?",
+      "choices": [
+        "Block sign-in",
+        "Delete the mailbox",
+        "Remove the license",
+        "Turn off Files On-Demand"
+      ],
+      "answer": 0,
+      "explanation": "Blocking sign-in protects the company right away and doesn't lose any data. Save the mailbox and files next, and then remove the license."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A technician creates a user in the on-premises Active Directory, but five minutes later the user isn't in the cloud portal. Identity synchronization is set up. What is the most likely reason?",
+      "choices": [
+        "The next sync hasn't run yet",
+        "The user's laptop is turned off",
+        "The MX record is wrong",
+        "The user needs a larger mailbox"
+      ],
+      "answer": 0,
+      "explanation": "Synchronization runs on a schedule, about every 30 minutes by default for Entra Connect Sync. Creating a second account by hand would cause conflicts."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "Email has suddenly stopped working for every employee in a company that uses a cloud suite. Nothing was changed. What should IT check first?",
+      "choices": [
+        "The provider's service status page",
+        "Each user's sync folders",
+        "Each PC's graphics driver",
+        "The users' license levels, one by one"
+      ],
+      "answer": 0,
+      "explanation": "When everyone is affected at once and nothing changed, the provider may have an outage. The status page gives a quick answer."
     }
   ]
 }

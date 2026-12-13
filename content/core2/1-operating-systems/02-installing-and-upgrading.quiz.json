@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A technician is installing Windows on a new 4 TB drive and needs all of the space usable in one partition. Which partition style should be used?",
-      "choices": ["GPT", "MBR", "FAT32", "Extended"],
+      "choices": [
+        "GPT",
+        "MBR",
+        "FAT32",
+        "Extended"
+      ],
       "answer": 0,
       "explanation": "MBR can only address 2 TB. GPT supports far larger disks and is required for UEFI booting."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A company ships new laptops straight from the vendor to remote employees. They configure themselves with company apps and settings the first time they connect. What is this called?",
-      "choices": ["Zero-touch deployment", "Clean install", "Repair installation", "Multiboot"],
+      "choices": [
+        "Zero-touch deployment",
+        "Clean install",
+        "Repair installation",
+        "Multiboot"
+      ],
       "answer": 0,
       "explanation": "Zero-touch deployment, such as Windows Autopilot, sets up a device automatically for the user without IT handling it."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A user's Windows system files are damaged, but they want to keep their files and installed apps. Which installation type fits?",
-      "choices": ["Repair installation", "Clean install", "Recovery partition factory reset", "Image deployment"],
+      "choices": [
+        "Repair installation",
+        "Clean install",
+        "Recovery partition factory reset",
+        "Image deployment"
+      ],
       "answer": 0,
       "explanation": "A repair installation reinstalls the OS files while keeping the user's files and apps. A clean install or factory reset would erase them."
     },
@@ -42,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "An IT team needs to set up 300 identical computers with the same OS, apps, and settings as quickly as possible. What should they use?",
-      "choices": ["Image deployment", "Clean install on each one by hand", "In-place upgrade", "Multiboot"],
+      "choices": [
+        "Image deployment",
+        "Clean install on each one by hand",
+        "In-place upgrade",
+        "Multiboot"
+      ],
       "answer": 0,
       "explanation": "Image deployment copies one prepared image, with the OS, apps, and settings already configured, onto many computers quickly and consistently."
     },
@@ -50,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A computer has no USB ports available, but its network card supports booting from the network. Which technology can start the OS installer over the network?",
-      "choices": ["PXE", "GPT", "exFAT", "BitLocker"],
+      "choices": [
+        "PXE",
+        "GPT",
+        "exFAT",
+        "BitLocker"
+      ],
       "answer": 0,
       "explanation": "PXE (Preboot Execution Environment) lets the network card load an installer from a deployment server, with no media needed."
     },
@@ -66,6 +91,71 @@
       ],
       "answer": 0,
       "explanation": "Both create a fresh file system, but a full format also checks the whole drive for bad sectors, so it takes much longer."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "After a USB installation of Windows restarts partway through, the PC shows the first setup screen again. What is the most likely cause?",
+      "choices": [
+        "The PC started from the USB drive again instead of the internal drive",
+        "The internal drive uses GPT",
+        "The product key is for the wrong edition",
+        "The USB drive is too large"
+      ],
+      "answer": 0,
+      "explanation": "The USB drive is still first in the boot order, so setup begins again. Remove it, or let the PC start from the internal drive."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "Windows setup says Windows can't be installed because the selected disk has an MBR partition table. The drive contains nothing important. What should the technician do?",
+      "choices": [
+        "Delete the partitions so setup can create new ones as GPT",
+        "Run a full format to check for bad sectors",
+        "Turn off the TPM in the firmware",
+        "Change the drive's letter"
+      ],
+      "answer": 0,
+      "explanation": "A PC that starts in UEFI mode needs a GPT system disk. With no data to keep, deleting the partitions and letting setup start over is the simplest fix."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A technician chooses 'Reset this PC' with the 'Keep my files' option. What should they tell the user first?",
+      "choices": [
+        "Installed apps will be removed and must be installed again",
+        "All documents and photos will be deleted",
+        "The PC will go back to Windows 10",
+        "Nothing will change except the wallpaper"
+      ],
+      "answer": 0,
+      "explanation": "'Keep my files' protects personal files, but it removes installed apps and settings. A repair installation or in-place upgrade is the option that keeps apps."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Three days after upgrading to Windows 11, a user finds that an important program doesn't work. What is the quickest way to return to their old version?",
+      "choices": [
+        "Use 'Go back' in the Recovery settings",
+        "Buy a new product key",
+        "Perform a quick format",
+        "Delete the Windows.old folder"
+      ],
+      "answer": 0,
+      "explanation": "Windows usually allows you to go back for 10 days after an upgrade. It needs the Windows.old folder, so deleting that folder would remove this option."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "Before capturing a Windows image to deploy on 100 PCs, a technician runs Sysprep to generalize it. Why?",
+      "choices": [
+        "To remove details that must be unique to each PC",
+        "To convert the drive from GPT to MBR",
+        "To encrypt the image with BitLocker",
+        "To check the drive for bad sectors"
+      ],
+      "answer": 0,
+      "explanation": "Generalizing removes unique information, such as the PC's security ID, so the copies don't all share one identity. Microsoft requires it before copying Windows to other PCs."
     }
   ]
 }

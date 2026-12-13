@@ -44,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A licensed engineering program won't start unless a small USB device is plugged in. What is this device?",
-      "choices": ["An external hardware token (dongle)", "A USB hub", "A network adapter", "An ISO file"],
+      "choices": [
+        "An external hardware token (dongle)",
+        "A USB hub",
+        "A network adapter",
+        "An ISO file"
+      ],
       "answer": 0,
       "explanation": "Some software requires a physical hardware token, often a USB dongle, to prove it's licensed."
     },
@@ -52,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "Before rolling out a new cloud backup app to every employee, the IT team asks whether it will slow the internet connection for the whole office. Which impact area is this?",
-      "choices": ["Network", "Device", "Operation", "Licensing"],
+      "choices": [
+        "Network",
+        "Device",
+        "Operation",
+        "Licensing"
+      ],
       "answer": 0,
       "explanation": "Concerns about bandwidth and firewall changes are network impacts. Device impacts are about the computer itself."
     },
@@ -60,9 +70,92 @@
       "id": "q6",
       "type": "single",
       "prompt": "A company wants every new laptop to already have its standard office apps installed when it's set up. Which distribution method fits best?",
-      "choices": ["Image deployment", "Physical media on each laptop", "Downloading from a search result", "Mounting an ISO on each laptop"],
+      "choices": [
+        "Image deployment",
+        "Physical media on each laptop",
+        "Downloading from a search result",
+        "Mounting an ISO on each laptop"
+      ],
       "answer": 0,
       "explanation": "Including the apps in a prepared system image means every computer deployed from it already has them."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A user's old scanner installs its 32-bit app on a new 64-bit Windows PC, but the scanner itself isn't recognized. What is the most likely reason?",
+      "choices": [
+        "There's no 64-bit driver for the scanner",
+        "32-bit apps can't run on 64-bit Windows",
+        "The PC has too much RAM",
+        "The scanner needs more VRAM"
+      ],
+      "answer": 0,
+      "explanation": "64-bit Windows runs most 32-bit apps, but drivers must be 64-bit. Check whether the manufacturer offers one."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A vendor's website lists a SHA-256 hash for its installer. The hash of the downloaded file is different. What should the technician do?",
+      "choices": [
+        "Don't run it; delete it and download it again from the vendor",
+        "Run it as administrator",
+        "Rename the file and run it",
+        "Install it on a test group first"
+      ],
+      "answer": 0,
+      "explanation": "A different hash means the file isn't identical to the vendor's. It may be damaged or tampered with."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "100 PCs that employees already use need a new application. Why is deploying a new system image a poor choice?",
+      "choices": [
+        "It would erase the users' existing files and apps",
+        "Images can't contain applications",
+        "Images only work on 32-bit PCs",
+        "It would change the PCs' graphics cards"
+      ],
+      "answer": 0,
+      "explanation": "An image replaces the whole system, which is ideal for new PCs. For PCs in use, push out just the application."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "After a new app is rolled out, the PCs and network work normally, but employees don't know how to complete their daily tasks in it. Which impact area was overlooked?",
+      "choices": [
+        "Operation",
+        "Device",
+        "Network",
+        "Storage"
+      ],
+      "answer": 0,
+      "explanation": "Operation covers how people do their work, including training and support. The technology is fine, but the users weren't prepared."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A department wants laptops with ARM processors. Their work depends on a special USB device whose maker offers only an x64 Windows driver. What should the technician advise?",
+      "choices": [
+        "The device probably won't work, because drivers can't be emulated",
+        "It will work, because Windows on ARM emulates all drivers",
+        "It will work after adding more RAM",
+        "The laptops need a dedicated graphics card first"
+      ],
+      "answer": 0,
+      "explanation": "Windows on ARM can emulate many x64 apps, but drivers must be made for ARM. Check for an ARM driver before buying."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A technician is installing a program on a PC with no internet connection and no disc drive. The vendor supplied the installer files on a USB drive. Which distribution method is this?",
+      "choices": [
+        "Physical media",
+        "Downloadable package",
+        "Image deployment",
+        "Zero-touch deployment"
+      ],
+      "answer": 0,
+      "explanation": "Installing from a disc or USB drive is physical media. It's useful for computers that can't download the software."
     }
   ]
 }

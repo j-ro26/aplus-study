@@ -18,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A user wants their laptop to save all work and use no battery while packed in a bag for several days. Which power option fits best?",
-      "choices": ["Hibernate", "Sleep", "Standby", "A Balanced power plan"],
+      "choices": [
+        "Hibernate",
+        "Sleep",
+        "Standby",
+        "A Balanced power plan"
+      ],
       "answer": 0,
       "explanation": "Hibernate saves the contents of RAM to the drive and powers off completely, so it uses no power. Sleep and standby keep RAM powered."
     },
@@ -26,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A USB barcode scanner keeps disconnecting after sitting idle for a few minutes. Which power setting should the technician try turning off?",
-      "choices": ["USB selective suspend", "Hibernate", "Fast startup", "Indexing Options"],
+      "choices": [
+        "USB selective suspend",
+        "Hibernate",
+        "Fast startup",
+        "Indexing Options"
+      ],
       "answer": 0,
       "explanation": "USB selective suspend lets Windows power down idle USB devices. Turning it off keeps the scanner powered."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "A user needs to turn on the Hyper-V Windows feature. Which Control Panel applet has the 'Turn Windows features on or off' option?",
-      "choices": ["Programs and Features", "Sound", "Mail", "Indexing Options"],
+      "choices": [
+        "Programs and Features",
+        "Sound",
+        "Mail",
+        "Indexing Options"
+      ],
       "answer": 0,
       "explanation": "Programs and Features is where you uninstall or repair programs and turn optional Windows features on or off."
     },
@@ -42,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "Windows search no longer finds files that the user knows are in their Documents folder. Which Control Panel applet can rebuild the search index?",
-      "choices": ["Indexing Options", "Internet Options", "Devices and Printers", "User Accounts"],
+      "choices": [
+        "Indexing Options",
+        "Internet Options",
+        "Devices and Printers",
+        "User Accounts"
+      ],
       "answer": 0,
       "explanation": "Indexing Options controls which locations Windows indexes for fast search, and it can rebuild a broken index."
     },
@@ -63,9 +83,79 @@
       "id": "q7",
       "type": "single",
       "prompt": "A company requires browsers to use a proxy server. In Control Panel, which applet contains the proxy (LAN) settings?",
-      "choices": ["Internet Options", "Sound", "Programs and Features", "Indexing Options"],
+      "choices": [
+        "Internet Options",
+        "Sound",
+        "Programs and Features",
+        "Indexing Options"
+      ],
       "answer": 0,
       "explanation": "Internet Options has a Connections tab with LAN (proxy) settings. Proxy settings can also be set in Settings > Network and Internet."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A user shuts down their PC every night, but a strange problem returns each morning. After choosing Restart, it's gone. Which feature explains the difference?",
+      "choices": [
+        "Fast startup",
+        "USB selective suspend",
+        "Windows Hello",
+        "A metered connection"
+      ],
+      "answer": 0,
+      "explanation": "With fast startup on, Shut down saves part of Windows and loads it back the next time. Restart always does a full, fresh start."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "Classic Outlook won't open on one PC, but the user's email works in a web browser. Which Control Panel applet lets the technician create a new Outlook profile?",
+      "choices": [
+        "Mail",
+        "Indexing Options",
+        "Internet Options",
+        "Programs and Features"
+      ],
+      "answer": 0,
+      "explanation": "The mailbox is fine, so the profile on this PC may be damaged. The Mail applet creates and manages Outlook profiles."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "A user's letters type correctly, but symbols such as @ and quotation marks come out wrong. What should be checked first?",
+      "choices": [
+        "The keyboard layout in the language settings",
+        "The USB selective suspend setting",
+        "The default printer",
+        "The power plan"
+      ],
+      "answer": 0,
+      "explanation": "Different layouts place symbols on different keys. Pressing Windows key + Space can switch the layout by accident."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A user connects their laptop to a large monitor and wants to keep working with the lid closed. Which setting should be changed?",
+      "choices": [
+        "Choose what closing the lid does, set to 'Do nothing' when plugged in",
+        "Turn on fast startup",
+        "Hide extensions for known file types",
+        "Turn off User Account Control"
+      ],
+      "answer": 0,
+      "explanation": "By default, many laptops sleep when the lid closes. Changing only the plugged-in setting keeps the laptop from running in a bag."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A user says every calendar appointment is exactly one hour off after a trip. What should the technician check first?",
+      "choices": [
+        "The time zone setting",
+        "The search index",
+        "The proxy setting",
+        "The display scale"
+      ],
+      "answer": 0,
+      "explanation": "A difference of whole hours points to the wrong time zone, not a wrong clock. Check it in Time and Language."
     }
   ]
 }

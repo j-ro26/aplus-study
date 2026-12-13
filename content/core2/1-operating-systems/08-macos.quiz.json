@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A Mac user wants automatic backups to an external drive with the ability to restore older versions of files. Which built-in feature should they use?",
-      "choices": ["Time Machine", "FileVault", "Spotlight", "Mission Control"],
+      "choices": [
+        "Time Machine",
+        "FileVault",
+        "Spotlight",
+        "Mission Control"
+      ],
       "answer": 0,
       "explanation": "Time Machine is macOS's built-in backup. It backs up automatically and can restore earlier versions of files."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A company requires all laptop drives to be encrypted in case a laptop is stolen. Which macOS feature provides full-disk encryption?",
-      "choices": ["FileVault", "Keychain", "Time Machine", "Finder"],
+      "choices": [
+        "FileVault",
+        "Keychain",
+        "Time Machine",
+        "Finder"
+      ],
       "answer": 0,
       "explanation": "FileVault encrypts the whole drive, much like BitLocker on Windows. Keychain stores passwords, not the disk."
     },
@@ -34,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "An app on a Mac has frozen and won't respond. Which keyboard shortcut opens the Force Quit window?",
-      "choices": ["Command + Option + Esc", "Command + Space", "Ctrl + Shift + Esc", "Command + Tab"],
+      "choices": [
+        "Command + Option + Esc",
+        "Command + Space",
+        "Ctrl + Shift + Esc",
+        "Command + Tab"
+      ],
       "answer": 0,
       "explanation": "Command + Option + Esc opens Force Quit Applications. Command + Space opens Spotlight, and Ctrl + Shift + Esc is Task Manager on Windows."
     },
@@ -42,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A Mac's external drive is showing errors. Which tool can check and repair it using First Aid?",
-      "choices": ["Disk Utility", "Keychain Access", "Mission Control", "The Dock"],
+      "choices": [
+        "Disk Utility",
+        "Keychain Access",
+        "Mission Control",
+        "The Dock"
+      ],
       "answer": 0,
       "explanation": "Disk Utility formats, partitions, and repairs disks. Its First Aid feature checks for and fixes errors."
     },
@@ -50,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A user starts writing an email on their iPhone and wants to finish it on their Mac. Which macOS feature makes this possible?",
-      "choices": ["Continuity", "FileVault", "Time Machine", "Disk Utility"],
+      "choices": [
+        "Continuity",
+        "FileVault",
+        "Time Machine",
+        "Disk Utility"
+      ],
       "answer": 0,
       "explanation": "Continuity, including Handoff, lets Apple devices work together, such as continuing a task from an iPhone on a Mac."
     },
@@ -58,7 +83,12 @@
       "id": "q7",
       "type": "single",
       "prompt": "Where does macOS store app settings and caches for just one user?",
-      "choices": ["/Users/username/Library", "/System", "/Applications", "/Library"],
+      "choices": [
+        "/Users/username/Library",
+        "/System",
+        "/Applications",
+        "/Library"
+      ],
       "answer": 0,
       "explanation": "Each user's Library folder, inside their home folder, holds that user's app settings and caches. /Library is shared by all users."
     },
@@ -74,6 +104,58 @@
       ],
       "answer": 0,
       "explanation": "Rapid Security Response lets Apple send important security fixes quickly, without waiting for the next full macOS update."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A user's new Mac app disappears after every restart. They always open it from the window that appears after double-clicking the .dmg file. What should they do?",
+      "choices": [
+        "Drag the app into the Applications folder",
+        "Turn on FileVault",
+        "Run First Aid on the startup disk",
+        "Open Mission Control"
+      ],
+      "answer": 0,
+      "explanation": "They've been running the app from the disk image, which isn't there after a restart. Copying it to Applications installs it properly."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "During online meetings, a Mac user's screen share appears blank to everyone else. Where should the technician look first?",
+      "choices": [
+        "Privacy & Security, for the Screen Recording permission",
+        "Time Machine, for the last backup",
+        "Disk Utility, for disk errors",
+        "Spotlight, for the app's location"
+      ],
+      "answer": 0,
+      "explanation": "macOS apps need permission to record or share the screen. Allow the meeting app there, then restart the app."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A Mac user deleted a folder from iCloud Drive a few months ago and now needs it. Why might Time Machine help when iCloud can't?",
+      "choices": [
+        "Time Machine keeps older versions, but iCloud normally keeps deleted files for only 30 days",
+        "Time Machine stores files in the Dock",
+        "iCloud Drive only stores photos",
+        "Time Machine encrypts the startup disk"
+      ],
+      "answer": 0,
+      "explanation": "iCloud Drive syncs files, so deletions are copied too, and recovery is limited. A Time Machine backup may still contain the folder."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A company turns on FileVault for an employee's Mac. The employee forgets the password, and nobody saved the recovery key or linked an account. What happens to the data?",
+      "choices": [
+        "It can't be recovered from the encrypted disk",
+        "Apple can unlock it on request",
+        "First Aid will decrypt the disk",
+        "It can be read by moving the disk to a Windows PC"
+      ],
+      "answer": 0,
+      "explanation": "FileVault's encryption can't be bypassed without the password or a recovery method. That's why companies store recovery keys centrally."
     }
   ]
 }

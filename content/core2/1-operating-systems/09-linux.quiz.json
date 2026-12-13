@@ -5,7 +5,12 @@
       "id": "q1",
       "type": "single",
       "prompt": "A Linux user needs to install a program on Ubuntu but isn't signed in as root. Which command is best?",
-      "choices": ["sudo apt install program", "dnf install program", "chmod install program", "su apt program"],
+      "choices": [
+        "sudo apt install program",
+        "dnf install program",
+        "chmod install program",
+        "su apt program"
+      ],
       "answer": 0,
       "explanation": "Ubuntu uses apt, and sudo runs that one command with root rights. dnf is for Fedora and Red Hat."
     },
@@ -13,7 +18,12 @@
       "id": "q2",
       "type": "single",
       "prompt": "A technician needs to find every line containing the word 'failed' in a log file. Which command should be used?",
-      "choices": ["grep", "find", "pwd", "chown"],
+      "choices": [
+        "grep",
+        "find",
+        "pwd",
+        "chown"
+      ],
       "answer": 0,
       "explanation": "grep searches inside files for matching text. find searches for files themselves, by name or other details."
     },
@@ -21,7 +31,12 @@
       "id": "q3",
       "type": "single",
       "prompt": "A Linux server is running out of space. Which command shows how much free space each mounted file system has?",
-      "choices": ["df", "du", "ps", "top"],
+      "choices": [
+        "df",
+        "du",
+        "ps",
+        "top"
+      ],
       "answer": 0,
       "explanation": "df (disk free) shows free and used space per file system. du shows how much space specific files and folders use."
     },
@@ -29,7 +44,12 @@
       "id": "q4",
       "type": "single",
       "prompt": "Which file stores the hashed passwords for local Linux user accounts?",
-      "choices": ["/etc/shadow", "/etc/passwd", "/etc/hosts", "/etc/fstab"],
+      "choices": [
+        "/etc/shadow",
+        "/etc/passwd",
+        "/etc/hosts",
+        "/etc/fstab"
+      ],
       "answer": 0,
       "explanation": "/etc/shadow holds password hashes and is readable only by root. /etc/passwd holds account information without the passwords."
     },
@@ -37,7 +57,12 @@
       "id": "q5",
       "type": "single",
       "prompt": "A script needs to be executable by its owner and readable by everyone, but only the owner should be able to change it. Which command sets this?",
-      "choices": ["chmod 755 script.sh", "chmod 777 script.sh", "chown 755 script.sh", "chmod 600 script.sh"],
+      "choices": [
+        "chmod 755 script.sh",
+        "chmod 777 script.sh",
+        "chown 755 script.sh",
+        "chmod 600 script.sh"
+      ],
       "answer": 0,
       "explanation": "755 gives the owner rwx (4+2+1) and the group and others r-x (4+1). 777 would let everyone change it, and 600 gives others no access."
     },
@@ -45,7 +70,12 @@
       "id": "q6",
       "type": "single",
       "prompt": "A technician wants a second drive to be mounted automatically every time a Linux computer starts. Which file should be edited?",
-      "choices": ["/etc/fstab", "/etc/resolv.conf", "/etc/shadow", "/etc/hosts"],
+      "choices": [
+        "/etc/fstab",
+        "/etc/resolv.conf",
+        "/etc/shadow",
+        "/etc/hosts"
+      ],
       "answer": 0,
       "explanation": "/etc/fstab lists file systems to mount at startup. /etc/resolv.conf sets the DNS servers."
     },
@@ -53,7 +83,12 @@
       "id": "q7",
       "type": "single",
       "prompt": "Which Linux command shows a live, updating view of running processes and their CPU and memory use?",
-      "choices": ["top", "ps", "cat", "man"],
+      "choices": [
+        "top",
+        "ps",
+        "cat",
+        "man"
+      ],
       "answer": 0,
       "explanation": "top shows a live view, like Task Manager. ps prints a one-time list of processes."
     },
@@ -69,6 +104,58 @@
       ],
       "answer": 0,
       "explanation": "Working as a normal user and using sudo only when needed means a mistake or malware is less likely to have full control of the system."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A Linux file shows the permissions -rw-r--r--. What can users other than the owner do with it?",
+      "choices": [
+        "Read it only",
+        "Read and change it",
+        "Run it as a program",
+        "Nothing at all"
+      ],
+      "answer": 0,
+      "explanation": "After the first dash, the groups are owner (rw-), group (r--), and others (r--). Only the owner can write, and nobody can execute it."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "df -h shows that a Linux server's main drive is full. Which command helps find which folders are using the space?",
+      "choices": [
+        "du",
+        "pwd",
+        "chown",
+        "dig"
+      ],
+      "answer": 0,
+      "explanation": "df shows how full each file system is. du then shows how much space individual folders use."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A technician wants to use fsck to repair a data drive on a Linux server. What must be done first?",
+      "choices": [
+        "Unmount the file system",
+        "Change its owner with chown",
+        "Add it to /etc/hosts",
+        "Run apt upgrade"
+      ],
+      "answer": 0,
+      "explanation": "Repairing a mounted file system can corrupt it, because Linux and fsck would both be changing it. Unmount it first."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "On one Linux PC, a server's name leads to an old IP address, but DNS gives the right answer everywhere else. Which file should be checked on that PC?",
+      "choices": [
+        "/etc/hosts",
+        "/etc/shadow",
+        "/etc/fstab",
+        "/etc/passwd"
+      ],
+      "answer": 0,
+      "explanation": "/etc/hosts holds name-to-IP entries that are normally checked before DNS. An old entry there affects only that computer."
     }
   ]
 }
