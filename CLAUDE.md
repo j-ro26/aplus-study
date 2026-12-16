@@ -249,11 +249,14 @@ aplus-study/
 - **Lesson ids are permanent.** Saved progress is keyed by lesson id, so never change or reuse an id, even when a
   lesson is renamed, renumbered, or moved. New lessons take the next unused number (e.g. `core1-2-09`), so ids
   don't always match file order — that's fine.
-- Follow the official **220-1201 / 220-1202 (V15)** objectives. Core 1 source: *CompTIA A+ 220-1201 V15 Exam
-  Objectives Document Version 4.0* (domain weights 13/23/25/11/28%). Notes: 2.2 still lists "802.11 standards" (keep
-  the 802.11 table); SNMP is not on the 2.1 port list; Core 1 has no troubleshooting-methodology objective.
-  Core 2 source: *220-1202 Exam Objectives Version 1.1* (marked "Draft"; weights 28/28/23/21%), cross-checked against
-  Professor Messer's 220-1202 video list. Replace with the final document if found.
+- Follow the official **220-1201 / 220-1202 (V15)** objectives, **Exam Objectives Document Version 4.0** for both
+  exams (final; Core 2 was first written from a draft v1.1). The PDFs are in `docs/objectives/` (git-ignored:
+  CompTIA's copyrighted files stay on the owner's computer). Weights: Core 1 13/23/25/11/28%, Core 2 28/28/23/21%.
+  Notes: Core 1 2.2 still lists "802.11 standards" (keep the 802.11 table); SNMP is not on the 2.1 port list;
+  Core 1 has no troubleshooting-methodology objective (the PDF says it won't be tested).
+- **Coverage check (Dec 2026):** every objective in both v4.0 documents has a lesson, and every bullet's key terms
+  appear in its lesson. Re-check after rewriting lessons: extract with `pdftotext` (Git Bash), compare bullets to
+  lesson text. Use CompTIA's exact terms (e.g. "Blank screen", "Random shutdown") so lessons match exam wording.
 - **Verify before publishing content.** Check every lesson against the official objective bullets (cover each one),
   fact-check specific claims (numbers, standards, commands, limits) against authoritative sources (CompTIA, IEEE,
   Microsoft, manufacturers), label theoretical maximums as such, and review each quiz question so exactly one answer

@@ -27,3 +27,6 @@ backend/.secret_key
 .DS_Store
 Thumbs.db
 .neon
+
+# Official CompTIA objectives PDFs: copyrighted, kept on this computer only
+docs/objectives/

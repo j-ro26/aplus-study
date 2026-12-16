@@ -9,12 +9,12 @@ Exam objective 5.1 is about **reading symptoms**. A question describes what a co
 
 ## What this lesson covers
 
-These are the symptoms this objective is about. By the end of this lesson you should be able to explain what causes each one:
+These are the symptoms CompTIA lists for this objective. By the end of this lesson you should be able to explain what causes each one:
 
 - **POST beeps** and error lights
 - **Proprietary crash screens:** the Windows "blue screen" and macOS/Linux kernel panics (and why the Mac **pinwheel** is not one)
-- **Black screen** and **no power**
-- **Sluggish performance**, **overheating**, and **intermittent shutdowns**
+- **Blank screen** and **no power**
+- **Sluggish performance**, **overheating**, and **random shutdowns**
 - **Application crashes** and **unusual noises**
 - **Burning smell** and **capacitor swelling**
 - **Inaccurate system date and time**
@@ -42,17 +42,17 @@ A computer starts in four stages, and **each stage depends on the one before it*
 | Where it stops | What you see | Where the problem is |
 |---|---|---|
 | **Power** | No lights, no fans, no sound | Power reaching the PC, or the power supply |
-| **POST** | Fans and lights, but a black screen, beeps, or an error light | RAM, graphics, CPU, or motherboard |
+| **POST** | Fans and lights, but a blank screen, beeps, or an error light | RAM, graphics, CPU, or motherboard |
 | **Boot** | A message such as "Bootable device not found" | The drive or the boot order (next lesson) |
 | **Operating system** | The logo appears, then a crash screen or a restart | Drivers, RAM, the drive, or heat |
 
-## No power vs. a black screen
+## No power vs. a blank screen
 
 These two sound alike, but they point to different stages of the chain.
 
 **No power** means *nothing* happens: no fans, no lights. Power isn't reaching the motherboard at all. The cause is somewhere along the path the power travels: the **outlet or power strip**, the **power cable**, the switch on the back of the power supply, the small **cable from the case's power button** to the motherboard, or the **power supply itself**. A power supply can be checked with a **power supply tester** or by swapping in a known-good one.
 
-**A black screen** means the PC *does* turn on (the fans spin and lights glow) but nothing appears on the screen. Power is fine, so either POST failed or the picture isn't reaching the monitor. Common causes:
+**A blank screen** means the PC *does* turn on (the fans spin and lights glow) but nothing appears on the screen. Power is fine, so either POST failed or the picture isn't reaching the monitor. Common causes:
 
 - **The monitor side:** the monitor is off, on the wrong input, or its cable is loose.
 - **The wrong video port:** when a graphics card is installed, the monitor must plug into the **card**. The motherboard's own video ports are often disabled when a card is present, and many CPUs have no built-in graphics at all.
@@ -115,7 +115,7 @@ Many modern CPUs have a limit around **95–100 °C**, but it varies by model; t
 
 The usual causes are **dust** clogging fans and heat sinks, a **failed or unplugged fan**, **blocked vents** (a PC on carpet or in a closed cabinet), and **dried-out thermal paste** or a loose cooler.
 
-## Intermittent shutdowns: heat or power?
+## Random shutdowns: heat or power?
 
 Both overheating and a weak power supply can make a PC switch off without warning. The difference is **why**:
 
@@ -172,7 +172,7 @@ A wrong clock causes problems that look unrelated. Security certificates are onl
 ## Key takeaways
 - Know each core part's job, and its failure symptoms follow: power supply → no power or shutdowns under load; RAM → POST failures and random crashes; CPU → heat; motherboard → POST failures, swollen capacitors.
 - Startup is a chain (power → POST → boot → operating system). The last stage that worked shows where to look.
-- No power at all = the power path. Power but a black screen = POST or video.
+- No power at all = the power path. Power but a blank screen = POST or video.
 - Beep codes and error lights vary by manufacturer; check the documentation.
 - Most stop errors come from drivers. Random, changing stop codes suggest RAM. The pinwheel is not a crash.
 - Heat causes throttling, then shutdowns after a while. A weak power supply causes instant shutdowns under load with normal temperatures.
