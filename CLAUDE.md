@@ -233,7 +233,7 @@ aplus-study/
   columns) → "How the exam asks about this" (question types, clue words) with "Common mix-ups" (likely
   distractors) → "Key takeaways". Prose over numbered procedures; keep numbered lists only where order is the point
   (startup chain, malware removal steps). At most one or two short "Example" boxes, not repair stories.
-  Rewrites go one domain at a time on `content-learning-style`; keep lesson and question ids; update quiz wording to
+  Rewrites happen on `content-learning-style` (merged into `main` when a batch is done); keep lesson and question ids; update quiz wording to
   match CompTIA's terms where needed.
 - **New content files need both dev servers restarted.** Vite doesn't watch `content/` for new files (it's outside
   `frontend/`), and the backend caches quizzes at startup (`load_quiz_specs`). Edits to existing files show up; new
@@ -287,8 +287,9 @@ aplus-study/
 The app stays dark-only: the owner chose not to add a light mode (Dec 2026). Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
 **Exam-focused rewrite (in progress, branch `content-learning-style`, not yet merged or live):** the owner is taking
 **Core 1 first**, so Core 1 goes first, starting with Domain 5 (Troubleshooting). Done: **Core 1 Domain 5 (6 lessons) and Domain 1 (4 lessons), both approved by the owner**
-(Dec 2026; approved by the owner). Next: Core 1 Domains 2, 3, 4 in course order, then Core 2. One domain at a time, with the
-owner's approval after each.
+(Dec 2026; approved, merged, and live). **Next session: rewrite ALL remaining lessons in one go** (the owner's
+request, Dec 2026): Core 1 Domains 2, 3, 4, then all of Core 2, without stopping for approval between domains.
+Still check every lesson against the official bullets, keep quizzes consistent, and commit per lesson.
 **Content depth pass (complete, Dec 2026):** the owner asked for deeper lessons. Each lesson gets "How it works"
 explanations, "On the job" examples, an "Exam tips and traps" section, and a quiz of 10–12 questions (new question ids
 continue from the old ones). Done: **all 64 lessons in Core 1 and Core 2** (Dec 2026, one branch per domain, `content-depth-<exam>-d<n>`).
