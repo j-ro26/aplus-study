@@ -224,8 +224,17 @@ aplus-study/
   ---
   ```
 - Quiz format: one quiz per lesson, next to it, named after the lesson file (`01-tcp-udp-ports.md` → `01-tcp-udp-ports.quiz.json`).
-  `answer` is the 0-based index of the correct choice. Aim for 10–12 scenario-style questions, each with an explanation. Lessons include "How it works" explanations, "On the job" examples, and an "Exam tips and traps" section.
+  `answer` is the 0-based index of the correct choice. Aim for 10–12 scenario-style questions, each with an explanation.
   `src/lib/content.test.ts` validates every lesson and quiz file — run `npm test` after editing content.
+- **Lesson style (owner-approved Dec 2026, sample: `core1-5-01`):** teach for the exam, not as a repair guide.
+  The owner studies from this app. Structure: intro saying what the objective's questions ask → "What this lesson
+  covers" (the objective's bullets in **CompTIA's exact terms**) → concept sections that explain **why** (what each
+  part/feature does, so its symptoms or uses follow; cause → effect; comparisons in tables without "What to do"
+  columns) → "How the exam asks about this" (question types, clue words) with "Common mix-ups" (likely
+  distractors) → "Key takeaways". Prose over numbered procedures; keep numbered lists only where order is the point
+  (startup chain, malware removal steps). At most one or two short "Example" boxes, not repair stories.
+  Rewrites go one domain at a time on `content-learning-style`; keep lesson and question ids; update quiz wording to
+  match CompTIA's terms where needed.
 - **New content files need both dev servers restarted.** Vite doesn't watch `content/` for new files (it's outside
   `frontend/`), and the backend caches quizzes at startup (`load_quiz_specs`). Edits to existing files show up; new
   files don't until restart. Remind the owner after adding lessons.
