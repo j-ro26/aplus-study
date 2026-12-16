@@ -5,181 +5,153 @@ objective: "5.6"
 order: 6
 ---
 
-Printers are famous for causing help desk tickets. They combine moving parts, heat, chemicals, software, and networking, so a lot can go wrong. The good news is that a bad page is **evidence**: what's wrong with it usually points straight to the part that caused it. Most problems fall into four groups: **print quality**, **paper handling**, **print queue**, and **connectivity**.
+Printer questions are some of the most predictable on the exam, because a bad printout is **evidence**: what's wrong with the page points to the part that caused it. Smears, ghost images, garbled symbols, and sheets feeding two at a time each have a specific cause. Learn how a printer puts an image on paper, and the symptoms explain themselves. The rest of the objective covers paper handling, the **print queue**, and connectivity.
 
-**Quick refresher:**
-- **Laser printers** use **toner** (a fine powder). A laser draws the page on a light-sensitive **imaging drum**, toner sticks to it and moves to the paper, and the **fuser** melts it on with heat and pressure. In many printers, the toner cartridge includes the drum.
-- **Inkjet printers** spray liquid **ink** through tiny **nozzles** in the print head.
+## What this lesson covers
 
-> **Safety:** a laser printer's **fuser gets very hot** — let it cool before reaching inside. Turn off and unplug a printer before opening it for repairs.
+These are the symptoms CompTIA lists for this objective. By the end of this lesson you should be able to explain what causes each one:
 
-## First question: printer or computer?
+- **Lines down the printed pages**, **faded prints**, **speckling on printed pages**, and **double/echo images on the print**
+- **Garbled print** and **incorrect page orientation**
+- **Paper jams**, **paper not feeding**, **multipage misfeed**, and **grinding noise**
+- **Tray not recognized** and **finishing issues** (staple jams, hole punch)
+- **Multiple prints pending in queue** and **frozen print queue**
+- **Connectivity issues**
 
-Print a **test or configuration page from the printer's own control panel**. This doesn't involve the computer at all:
+## How a laser printer puts an image on paper
 
-| Printer's own page | Page from the computer | The problem is |
+A laser printer uses **toner**, a fine plastic powder, and a light-sensitive **imaging drum**. Each page goes through the same seven steps (covered in detail in the Hardware lesson on printer maintenance):
+
+1. **Processing:** the printer builds an image of the whole page in its memory.
+2. **Charging:** the drum's surface is given an even electrical charge.
+3. **Exposing:** a laser removes the charge wherever the image should be, "drawing" the page on the drum.
+4. **Developing:** toner sticks to the areas the laser drew on.
+5. **Transferring:** the toner is pulled off the drum onto the paper.
+6. **Fusing:** the **fuser** melts the toner into the paper with **heat and pressure**. (That's why pages come out warm, and why the fuser is dangerously hot.)
+7. **Cleaning:** leftover toner is wiped off the drum, ready for the next turn.
+
+Each step's failure leaves its own mark, which is why so many print quality questions are really asking "which step went wrong?" In many printers the drum is built into the toner cartridge, so replacing the cartridge also replaces the drum.
+
+**Inkjet printers** work differently: they spray liquid **ink** through thousands of tiny **nozzles** in a **print head**, so their quality problems are mostly about nozzles drying out and clogging.
+
+## The first clue: printer or computer?
+
+A printer can print a **test or configuration page from its own control panel**, with no computer involved. That separates the two halves of the problem:
+
+| Printer's own page | Page from the computer | The problem is in |
 |---|---|---|
-| **Bad** | Bad | The **printer**: toner, drum, rollers, fuser |
+| **Bad** | Bad | The **printer**: toner, drum, fuser, rollers |
 | **Good** | Bad, or nothing prints | The **computer side**: driver, queue, settings, network |
 
-Then ask: does it fail for **one user or everyone**, and for **one document or all** of them?
+Scope helps too: one user or everyone, one document or all of them.
 
-> **On the job:** A user says the printer is broken because their report prints as nonsense. The printer's own test page is perfect, and coworkers print normally. So the hardware is fine. Reinstalling the driver on that one PC fixes it.
+## Print quality symptoms
 
-## Print quality problems
+**Lines down the printed pages:** a line that runs the length of the page comes from something that touches every part of the page as it goes past.
 
-### Lines down the printed pages
+- **Dark lines on a laser printer:** a scratched or dirty **drum** (or a dirty charging part) holds toner in the same spot all the way down.
+- **White lines on a laser printer:** something is **blocking the laser** (dust or toner on its glass), or the drum is damaged, so that strip never gets drawn.
+- **Gaps or streaks on an inkjet:** **clogged nozzles**. The printer's **print head cleaning** routine clears them.
+- **Lines only on copies**, not printouts: dirt on the scanner's narrow feeder glass.
 
-| Printer and line | Likely cause | Fix |
-|---|---|---|
-| **Laser, dark lines** | Scratched or dirty **drum**, or a dirty charging wire or roller | Follow the maker's cleaning steps; replace the drum or cartridge |
-| **Laser, white lines** | Something **blocking the laser light** (dust or toner on the glass), a worn cartridge, or a scratched drum | Clean the laser glass as the manual shows; replace the cartridge |
-| **Inkjet, gaps or streaks** | **Clogged nozzles** | Run **print head cleaning**, then print a nozzle check |
-| **Copies only**, not prints | Dirt on the scanner's narrow **feeder glass** | Clean the glass strip |
+A related clue: marks that **repeat at an equal distance** down the page come from a **round part** with a damaged spot, which leaves a mark once per turn. Each roller has a different size, so measuring the gap and checking the service manual identifies which one.
 
-Paper with **staples or paper clips** left in it can scratch a drum, so check pages before they're reused or copied.
+**Faded prints:** not enough toner or ink is reaching the page. Usually the **toner or ink is low**, or an **economy / toner-save / draft mode** or a light **density** setting is deliberately using less. On other printer types, the equivalent is a dirty heating element (thermal) or a worn ribbon (impact).
 
-### Marks that repeat down the page
+**Speckling on printed pages:** random dots come from **loose toner** inside the printer, from a leaking cartridge or a worn drum. Spilled toner must be cleaned with a **toner vacuum**, never a regular vacuum, which can blow the fine powder into the air.
 
-If the same spot appears again and again at an **equal distance**, a **round part** is damaged. It leaves a mark once per turn, and each roller has its own size. **Measure the gap** and compare it with the chart in the service manual to find which roller, drum, or fuser part to replace.
+**Double/echo images on the print** (ghosting): a faint copy of the image appears again further down the page. Toner left on the drum wasn't fully removed during **cleaning**, so it printed again on the next turn. The usual cause is a **drum or toner cartridge near the end of its life**, then a worn **fuser**, or paper too thick for the paper type setting.
 
-### Faded prints
+**Smeared toner that rubs off** (closely related): the **fusing** step failed to melt the toner into the paper. A paper type setting that doesn't match the paper (thick paper needs more heat) or a worn **fuser** is the cause.
 
-1. Is **toner or ink** low? Gently rock a laser cartridge side to side to get a few more pages until a new one arrives.
-2. Is **economy, toner-save, or draft mode** on?
-3. Is the **print density** set too light?
-4. Inkjet: clean the print heads. Thermal: clean the heating element. Impact: replace the ribbon.
+**Garbled print:** pages of random symbols and code mean the printer received instructions it **doesn't understand**. That's a communication problem, not a hardware one: the **wrong or corrupted driver**, or a damaged print job. If only one document prints garbled, the document is the problem; if everything does, reinstalling the correct driver for the **exact printer model** fixes it.
 
-### Speckling on printed pages
+**Incorrect page orientation:** pages print sideways or cut off because of **portrait/landscape** settings in the application or printer preferences, or a **paper size** setting that doesn't match the paper in the tray.
 
-Random dots mean **loose toner** inside, from a leaking cartridge or a worn drum. Clean it with a **toner vacuum** (a normal vacuum can blow the fine powder into the air), replace the leaking cartridge, and print a few blank pages.
+## Paper handling symptoms
 
-### Double or echo images (ghosting)
+Paper moves through the printer on rollers, and two parts in each tray decide how many sheets go in:
 
-A faint second copy appears lower on the page. Toner from the first image wasn't fully removed or fused, so it printed again on the next turn. Check:
-- The **drum** or toner cartridge near the **end of its life** — the usual answer.
-- A worn **fuser**.
-- **Paper type**: paper that's too thick, or a paper setting that doesn't match what's loaded.
+- The **pickup roller** grabs the top sheet from the tray.
+- The **separation pad** (or roller) holds back the sheets underneath, so only one goes through.
 
-### Toner that smears or rubs off
+Rollers are rubber, and over time they become **smooth and lose their grip**. That explains two symptoms:
 
-The **fuser** isn't melting the toner properly. Check that the **paper type setting** matches the paper (thick paper needs more heat), then replace the fuser.
+- **Paper not feeding** (the tray has paper, but nothing goes in): the **pickup roller** can't grip. It also happens when the tray isn't pushed fully in or its guides are too tight.
+- **Multipage misfeed** (several sheets at once): the **separation pad** is worn, or the paper is sticking together because it's **damp** or wasn't **fanned**.
 
-### Garbled print
+An easy way to remember it: **no sheets → pickup roller; too many sheets → separation pad.**
 
-Pages of random symbols or code mean the printer received instructions it doesn't understand: the **wrong or corrupted driver**, or a damaged job.
-1. Cancel the job and restart the printer.
-2. Try a **different document**. If only one file is garbled, the file is the problem.
-3. Remove the driver, then install the correct one for the **exact model** and operating system.
+**Paper jams:** **where** a jam happens points to why.
 
-### Incorrect page orientation
-
-The page prints sideways or gets cut off. Check **portrait or landscape** in the **application** first, then in the **printer preferences**. Also check that the **paper size** in the document matches the tray.
-
-## Paper handling problems
-
-### Paper jams
-
-**Where** it jams tells you why:
-
-| Location | Suspect |
+| Where it jams | Likely cause |
 |---|---|
-| At the **tray** | Worn pickup rollers, overfilled tray, damp or curled paper |
-| In the **middle** | Torn scraps, worn rollers |
-| At the **fuser or exit** | Worn fuser, or the wrong paper or label type |
-| In the **duplexer** | Paper too thick for two-sided printing |
+| Right at the **tray** | Worn pickup rollers, an overfilled tray, damp or curled paper |
+| In the **middle** | Torn scraps left from an earlier jam, worn rollers |
+| At the **fuser or exit** | A worn fuser, or the wrong type of paper or labels |
+| In the **duplexer** (two-sided printing) | Paper too thick for it |
 
-**Clear it properly:** turn the printer off, open the doors the manual shows, and pull the paper **slowly, in the direction it normally travels**. Check for **torn scraps**, because one small piece causes jam after jam.
+Jams that **keep coming back** right after being cleared usually mean a **torn scrap** is still inside. Paper is pulled out slowly, in the direction it normally travels, with the printer off (and the fuser allowed to cool).
 
-**Prevent it:** store paper sealed and dry, use the right weight, don't fill past the line, and set the tray guides snugly against the paper.
+**Grinding noise:** grinding means something mechanical is struggling: worn **gears** or rollers, a worn **fuser**, a badly seated cartridge, or an **object** inside. On a **brand-new** printer, the classic cause is **packing tape or shipping locks** that weren't removed.
 
-### Paper not feeding
+Many laser printers need a **maintenance kit** (a new fuser and rollers) after a set number of pages. An old printer that jams often and grabs extra sheets is usually overdue for one. Its page counter is reset afterward.
 
-The printer says the tray is empty, but it isn't, or it tries and fails. Clean or replace the **pickup rollers** — they become smooth and lose their grip. Also check that the tray is pushed in, the guides aren't too tight, and the right tray is selected.
+## Tray not recognized and finishing issues
 
-### Multipage misfeed
+**Tray not recognized:** there are two different places a tray has to be "known":
 
-Several sheets go through at once. Each tray has a **separation pad** (or roller) that holds back the second sheet. Fix the paper first: **fan** it, and replace **damp** sheets. Then replace a worn **separation pad**.
+- **The printer itself** must detect it. If it doesn't, the tray isn't fully inserted or its connector is faulty.
+- **The driver on each computer** must know the tray is installed. If the printer detects it but **users can't choose it**, it hasn't been enabled in the driver's **device settings** (often called installable options).
 
-**Easy way to remember it:** **no** sheets → **pickup roller**. **Too many** sheets → **separation pad**.
+A tray that asks for a **different paper size** has the wrong size or type set.
 
-### Tray not recognized
+**Finishing issues:** larger office printers have a **finisher** that staples and punches pages.
 
-- The printer **itself** doesn't see it → slide it fully in, check its connector, and restart.
-- The printer sees it, but **users can't choose it** → turn on the tray in the **driver's device settings** (installable options).
-- It asks for a **different paper size** → correct the tray's size and type settings.
+- **Staple jams:** bent staples block the stapler unit, usually from the wrong staple type or stapling more pages than its rated limit.
+- **Hole punch:** the tiny paper circles collect in a **waste bin**. When it's **full**, many machines stop punching. If the manual says so, the bin is emptied with the printer **on**, so the machine notices.
+- **Finishing options missing** from the print window: like a new tray, the finisher hasn't been enabled in the driver's device settings.
 
-### Grinding noise
+## Multiple prints pending in queue and frozen print queue
 
-Stop printing. The usual causes are worn **gears** or rollers, a worn **fuser**, a badly seated **cartridge**, or a small **object** inside. On a **brand-new** printer, look for **packing tape or shipping locks** that weren't removed.
+The **print queue** is the line of jobs waiting to print. In Windows, the **Print Spooler** service manages it: it saves each job to disk and sends them to the printer **in order**. That design explains the symptoms: if the job at the front is damaged or stuck, **everything behind it waits**, so one bad file can stop a whole office from printing.
 
-> **On the job:** An eight-year-old office printer jams daily and often grabs two sheets. It has passed the page count for its **maintenance kit**. Fitting the kit (fuser and rollers) solves both problems. Afterward, reset the page counter.
+Before blaming the queue, it's worth checking the printer is on, online, **not paused**, and free of paper or toner errors. Then the fixes go from gentle to forceful:
 
-### Finishing issues
+1. **Cancel the stuck job** (usually the first one in the queue).
+2. If it won't clear, **restart the Print Spooler** service.
+3. If it's still stuck, **stop** the Print Spooler, **delete the files** in `C:\Windows\System32\spool\PRINTERS`, and **start** it again. This needs administrator rights and **deletes every waiting job**, so users must print again.
 
-Larger office printers have a **finisher** that staples and punches pages.
-- **Staple jams:** open the stapler unit, remove the bent staples from the cartridge, and put it back until it clicks. Use the correct staple type, and don't staple more pages than the rated limit.
-- **Hole punch:** the tiny paper circles collect in a **waste bin**. When it's **full**, many machines stop punching. Empty it with the printer switched **on**, if the manual says to, so the machine notices. Push it fully back in.
-- **Option missing in the print window:** the finisher isn't turned on in the driver's device settings.
-
-## Print queue problems
-
-The **print queue** is the waiting line of jobs. In Windows, the **Print Spooler** service manages it: it saves each job to disk and sends it to the printer in order. If the job at the front is damaged, **everything behind it waits**. That's why one bad file can stop a whole office from printing.
-
-**For multiple prints pending or a frozen queue:**
-1. Check the printer: is it on, online, **not paused**, and free of paper or toner errors?
-2. Open the queue and **cancel the stuck job** (usually the first one).
-3. If it won't go away, **restart the Print Spooler** in the Services app.
-4. Still stuck? **Stop** the Print Spooler, delete the files inside `C:\Windows\System32\spool\PRINTERS`, then **start** it again. You need administrator rights, and this **deletes all waiting jobs**, so tell users to print again.
-
-If this happens on a **print server**, it affects **everyone** who uses it, so warn people first.
-
-> **On the job:** Forty people can't print, and the print server's queue shows 63 jobs. The first is a huge, damaged PDF stuck on "Deleting." Stop the spooler, clear its folder, and start it again. Then ask the owner of the PDF to save it again before reprinting.
+On a **print server**, this affects **everyone** who uses it, so users should be warned first.
 
 ## Connectivity issues
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| **Offline for everyone** | Power, cable, Wi-Fi, or a **changed IP address** | Print the **configuration page** and compare its IP address with the one the computers use |
-| **Offline for one PC** | That PC's port, driver, or connection, or **Use Printer Offline** is ticked | Remove the printer and add it again |
-| Stopped after the **router was replaced** | The printer still has the old Wi-Fi name and password | Reconnect it to the new network |
-| Wi-Fi printer keeps dropping | Weak signal | Move it closer, or use Ethernet |
-| **USB printer** not found | Cable, port, or driver | Try another cable and port |
+A network printer is just another device with an **IP address**, and most connectivity problems come back to that address:
 
-**Why does the address change?** With normal DHCP, the printer can receive a **different IP address** after being switched off, but the computers keep sending jobs to the old one. A **static IP or DHCP reservation** solves it for good. If you type a static address into the printer, pick one outside the DHCP scope.
+- **Offline for everyone:** power, cable, or Wi-Fi, or the printer has a **new IP address**. With ordinary DHCP, a printer can get a different address after a restart, while every computer keeps sending jobs to the old one. The permanent fix is a **static IP** or a **DHCP reservation**. Comparing the IP on the printer's **configuration page** with the one the computers use confirms it.
+- **Offline for one PC:** that PC's printer port, driver, or connection, or **Use Printer Offline** is turned on.
+- **Stopped after the router was replaced:** a Wi-Fi printer still has the old network name and password saved.
+- **USB printer not found:** the cable, port, or driver.
 
-**Quick test:** `ping` the printer's IP address from the PC. A reply means the network path works, so look at the driver, port, or queue. No reply suggests a network problem.
+A `ping` to the printer's IP address separates the possibilities: a reply means the network works, so the problem is the driver, port, or queue; no reply means a network problem.
 
-## Symptom to part
+## How the exam asks about this
 
-| You see | Think |
-|---|---|
-| Smears or rubs off | **Fuser** |
-| Repeating marks, ghosting | **Drum** (or fuser) |
-| Speckles | **Loose toner** |
-| Faded | **Low toner** or economy mode |
-| Gaps on an inkjet | **Clogged nozzles** |
-| Random symbols | **Driver** |
-| No paper feeds | **Pickup roller** |
-| Several sheets feed | **Separation pad** |
-| Nothing prints, many jobs waiting | **Print Spooler** |
+- **"What is the most likely cause?"** Match the page to the part: *smears or rubs off* (fuser), *ghost image* (drum or cartridge), *speckles* (loose toner), *faded* (low toner or economy mode), *inkjet gaps* (clogged nozzles), *random symbols* (driver), *no paper feeds* (pickup roller), *several sheets* (separation pad), *new printer grinding* (packing material).
+- **"What should the technician do first?"** Print the printer's **own test page** to decide between printer and computer. For a stuck queue, **cancel the job and restart the Print Spooler** before reinstalling anything.
 
-## Exam tips and traps
-
-- **Printer's own test page is fine** → the hardware works. Look at the driver, queue, or network.
-- **Garbled** → driver. **Smears** → fuser. Don't mix these up.
-- **Ghosting** → drum or cartridge first, then the fuser.
-- **Lines on an inkjet** → clean the print heads. **Lines on a laser** → drum or cartridge.
-- **Queue won't clear** → restart the Print Spooler. Reinstalling the driver isn't the first step.
-- **New tray or finisher not offered to users** → enable it in the driver's device settings.
-- **Printer offline after a power cut** → its IP address probably changed. Use a reservation.
-- **Toner spill** → toner vacuum, never a regular one.
-- **Jams keep returning after you clear them** → torn scraps, or worn rollers.
+**Common mix-ups:**
+- **Garbled** = driver; **smeared** = fuser.
+- **Pickup roller** (no sheets) vs. **separation pad** (too many sheets).
+- A new tray or finisher the printer detects but users can't choose → **driver device settings**, not hardware.
+- Spilled toner → **toner vacuum**, never a regular one.
+- Printer offline after a power cut → its **IP address changed**; a reservation prevents it.
 
 ## Key takeaways
-- Print a page from the printer's own panel first: it separates printer faults from computer faults.
-- Laser lines → drum, cartridge, or blocked laser glass. Inkjet gaps → clean the print heads. Equal spacing → a damaged roller or drum.
-- Faded → low toner/ink or economy mode. Speckles → loose toner. Ghosting → drum, then fuser. Smears → fuser.
-- Garbled text → wrong driver. No paper feeds → pickup rollers. Several sheets at once → separation pad, fan the paper.
-- Stuck queue → cancel the job, restart the Print Spooler, then clear its folder.
-- Printer offline after working fine → its IP likely changed; use a static IP or DHCP reservation.
+- Laser printing: processing → charging → exposing → developing → transferring → fusing → cleaning. Each failed step leaves its own mark.
+- The printer's own test page separates printer faults from computer faults.
+- Lines: drum or blocked laser (laser), clogged nozzles (inkjet). Repeating marks: a damaged roller. Faded: low toner or economy mode. Speckles: loose toner. Ghosting: drum or cartridge. Smears: fuser.
+- Garbled print: wrong driver. Orientation: application and paper size settings.
+- No sheets: pickup roller. Too many sheets: separation pad or damp paper. Repeated jams: a torn scrap or worn rollers.
+- Queue stuck: one bad job blocks everything; cancel it, restart the Print Spooler, then clear its folder.
+- Offline printer: usually a changed IP address; use a static IP or DHCP reservation.
