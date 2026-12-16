@@ -32,6 +32,7 @@ export function resetFakeApi(): void {
   attempts = []
   serverDown = false
   users = new Map()
+  pings = 0
 }
 
 // Lets tests start with an existing account
@@ -46,6 +47,15 @@ export function setServerDown(down: boolean): void {
 // What tests check: which quiz, the score, and pass/fail of each saved attempt
 export function getFakeAttempts(): { quizId: string; percent: number; passed: boolean }[] {
   return attempts.map(({ quizId, percent, passed }) => ({ quizId, percent, passed }))
+}
+
+// How many times the page sent an "are you there?" request (see useKeepServerAwake.ts)
+let pings = 0
+export function getPingCount(): number {
+  return pings
+}
+export async function pingServer(): Promise<void> {
+  pings++
 }
 
 function checkServer(): void {

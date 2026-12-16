@@ -8,6 +8,7 @@ import type { AskedQuestion } from '../types/content'
 import type { AttemptResult } from '../types/progress'
 import { primaryButton, secondaryButton } from './buttonStyles'
 import QuestionCard from './QuestionCard'
+import WaitingMessage from './WaitingMessage'
 
 type Props = {
   quizId: string // e.g. "core1-practice-full"
@@ -147,7 +148,7 @@ export default function ExamRunner({ quizId, header, pickQuestions, minutes, ren
             </div>
           </div>
         )}
-        {submitting && <p className="mt-6 text-slate-400">Grading your exam…</p>}
+        {submitting && <WaitingMessage text="Grading your exam…" />}
         {submitError && (
           <div role="alert" className="mt-6 rounded-lg border border-rose-800 bg-rose-950/40 p-5">
             <p className="font-semibold text-rose-300">Couldn't save your result.</p>
