@@ -286,7 +286,7 @@ aplus-study/
 (API: https://aplus-study-api.onrender.com), code at https://github.com/j-ro26/aplus-study (public).
 The app stays dark-only: the owner chose not to add a light mode (Dec 2026). Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
 **Exam-focused rewrite (in progress, branch `content-learning-style`, not yet merged or live):** the owner is taking
-**Core 1 first**, so Core 1 goes first, starting with Domain 5 (Troubleshooting). Done: **Core 1 Domain 5, all 6 lessons**
+**Core 1 first**, so Core 1 goes first, starting with Domain 5 (Troubleshooting). Done: **Core 1 Domain 5 (6 lessons, approved) and Domain 1 (4 lessons, awaiting review)**
 (Dec 2026; approved by the owner). Next: Core 1 Domains 1–4 in course order, then Core 2. One domain at a time, with the
 owner's approval after each.
 **Content depth pass (complete, Dec 2026):** the owner asked for deeper lessons. Each lesson gets "How it works"
