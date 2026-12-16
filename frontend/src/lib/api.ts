@@ -13,6 +13,10 @@ import { getToken } from './learner'
 // Where the backend runs. Set VITE_API_URL in a .env file to point somewhere else.
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
 
+// How long to wait for an answer before giving up. The free server online goes to sleep when
+// nobody uses it and can take about a minute to wake up, so this is generous.
+const TIMEOUT_MS = 90_000
+
 // `status` is the HTTP status code (e.g. 401 = not signed in), or 0 if the server couldn't be reached.
 export class ApiError extends Error {
   status: number
@@ -33,15 +37,30 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     response = await fetch(`${API_URL}${path}`, {
       ...init,
       headers: { 'Content-Type': 'application/json', ...auth, ...init?.headers },
+      // Cancels the request if there's no answer in time, so the page never waits forever
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     })
-  } catch {
-    // fetch only throws when the server can't be reached at all
+  } catch (err) {
+    // fetch throws when the server can't be reached at all, or when the time limit runs out
+    if (err instanceof DOMException && err.name === 'TimeoutError') {
+      throw new ApiError('The server took too long to answer. Please try again.', 0)
+    }
     throw new ApiError("Can't reach the server. Is the backend running?", 0)
   }
   if (!response.ok) {
     throw new ApiError(await errorMessage(response), response.status)
   }
   return (await response.json()) as T
+}
+
+// A tiny "are you there?" request. The answer doesn't matter: it just keeps the free server online
+// from falling asleep while someone is using the site (see useKeepServerAwake.ts).
+export async function pingServer(): Promise<void> {
+  try {
+    await fetch(`${API_URL}/health`, { signal: AbortSignal.timeout(TIMEOUT_MS) })
+  } catch {
+    // Ignore problems here: a real request will show an error if the server is really down
+  }
 }
 
 // FastAPI sends errors as {"detail": "..."}. Show that message when it's plain text;

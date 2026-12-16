@@ -3,10 +3,13 @@ import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react
 import { AuthProvider } from '../lib/auth'
 import { ProgressProvider } from '../lib/progress'
 import { useAuth } from '../lib/useAuth'
+import { useKeepServerAwake } from '../lib/useKeepServerAwake'
 import { useProgress } from '../lib/useProgress'
 
 // The frame around every page. <Outlet /> is where the current page appears.
 export default function Layout() {
+  useKeepServerAwake() // stops the free server online falling asleep mid-quiz
+
   return (
     // AuthProvider goes outside ProgressProvider: progress needs to know who's signed in
     <AuthProvider>
