@@ -93,6 +93,10 @@ alembic upgrade head             # apply migrations by hand (the server also doe
   `.neon` and `.env.local` (both git-ignored) hold the link and connection strings. Render uses the
   `DATABASE_URL_UNPOOLED` (direct) address. Never print or commit these values.
 - Pushing to `main` on GitHub redeploys both Render services automatically.
+- Sleep handling (Dec 2026, after a quiz hung on "Grading…"): `useKeepServerAwake` (in `Layout`) pings `/health`
+  every 10 minutes while the tab is visible and when it becomes visible again; `api.ts` gives every request a
+  90-second limit; `WaitingMessage` explains a wait over 5 seconds. A quiz sends nothing until it ends, so
+  without the pings a long quiz let the server fall asleep.
 - The repository is **public**: never commit secrets, databases, or personal details.
 
 ## Folder structure
