@@ -5,7 +5,14 @@ objective: "1.3"
 order: 4
 ---
 
-When employees read work email on phones and tablets, the company's data leaves the building in their pockets. A lost phone with no passcode could expose customer records. At the same time, employees expect their email, calendar, and files to appear on every device they use. **Mobile device management** keeps that data secure, and **synchronization** keeps it consistent. This lesson covers both, plus how to keep syncing from eating a user's data plan.
+When employees read work email on phones and tablets, the company's data leaves the building in their pockets. A lost phone with no passcode could expose customer records. At the same time, employees expect their email, calendar, and files to appear on every device they use. **Mobile device management** keeps that data secure, and **synchronization** keeps it consistent. Exam questions on this half of objective 1.3 usually ask what MDM **can and can't do** on a company phone versus a personal one (BYOD), and why data stops syncing or a data plan runs out.
+
+## What this lesson covers
+
+These are the items CompTIA lists for this part of the objective:
+
+- **Mobile device management (MDM):** **device configurations** (**corporate** and **bring your own device (BYOD)**), **policy enforcement**, and **corporate applications**
+- **Mobile device synchronization:** **recognizing data caps**, **calendar**, **contacts**, and **business applications** (**mail** and **cloud storage**)
 
 ## Mobile device management (MDM)
 
@@ -34,7 +41,7 @@ That last step is the key idea: a phone can't just download company email — it
 
 Some companies use a middle option, **COPE** (corporate-owned, personally enabled): the company owns the device but allows personal use.
 
-> **On the job:** An employee who uses their own phone for work quits. IT runs a **selective (enterprise) wipe** from the MDM console: the work email, files, and apps disappear from the phone, but the person's own photos and apps are untouched. A full wipe of a personal phone would destroy the employee's personal data — never do that on a BYOD device.
+> **Example:** An employee who uses their own phone for work quits. IT runs a **selective (enterprise) wipe**: the work email, files, and apps disappear, but the person's own photos and apps are untouched. A full wipe would destroy the employee's personal data, so it's never the right answer on a BYOD device.
 
 ### Policy enforcement
 
@@ -78,34 +85,31 @@ Because the server holds the master copy, sync also works as a kind of backup: a
 
 ### Troubleshooting sync
 
-| Symptom | Check |
-|---|---|
-| Calendar or contacts stopped updating | Is **sync turned on** for that account (calendar/contacts toggles)? Did the user **change their password** recently — the phone needs the new one. |
-| New mail doesn't arrive on the phone but does on the laptop | Is the account set to **push** or to fetch on a schedule? Is the phone in **low-power or low-data mode**, which pauses background sync? |
-| Mail on the phone disappears from the laptop | The account may be set up with **POP3**, which downloads and can remove mail from the server. Switch to IMAP or Exchange. |
-| Files won't sync | Is the device online, signed in to the cloud app, and is the cloud storage **full**? |
+Because sync depends on the device **reaching the server with valid credentials**, most sync problems come from something breaking that link:
 
-> **On the job:** A manager changed their work password on their laptop on Monday. By Tuesday, their phone's calendar is two days out of date and they missed a meeting. The phone is still trying the old password. Update the password in the phone's account settings, and the calendar catches up within minutes.
+| Symptom | Most likely cause |
+|---|---|
+| Calendar or contacts stopped updating | **Sync is switched off** for that data type, or the user **changed their password** and the phone still has the old one |
+| New mail arrives on the laptop but not the phone | The account **fetches on a schedule** instead of using push, or **low-power / low-data mode** is pausing background sync |
+| Mail read on the phone disappears from the laptop | The account uses **POP3**, which downloads mail and can remove it from the server (IMAP or Exchange keep it on the server) |
+| Files won't sync | The device is offline, signed out of the cloud app, or the cloud storage is **full** |
 
 ## Recognizing data caps
 
 Many cellular plans have a **data cap**: a monthly limit. After it's reached, the carrier may **slow the connection (throttle)**, **charge extra**, or cut off data. Even "unlimited" plans often slow down after a certain amount.
 
-Syncing can use a surprising amount of data — especially **photo and video backups**, large **cloud storage** files, and **app updates**. To keep sync under control:
-- Set photo backup, cloud storage sync, and app updates to **Wi-Fi only**.
-- Use the phone's **data usage** settings to see which apps use the most data, and turn off cellular data for heavy apps.
-- Turn on **Low Data Mode** (iPhone) or **Data Saver** (Android) to reduce background data use.
-- Set a **data warning or limit** in settings to get an alert before reaching the cap.
+Syncing can use a surprising amount of data, especially **photo and video backups**, large **cloud storage** files, and **app updates**, because they all run in the background without the user noticing. Phones offer several controls: setting backups, cloud sync, and app updates to **Wi-Fi only**; the **data usage** screen, which shows which apps use the most and lets cellular data be turned off for them; **Low Data Mode** (iPhone) or **Data Saver** (Android) to reduce background data; and a **data warning or limit** that alerts the user before the cap.
 
-## Exam tips and traps
+## How the exam asks about this
 
-- **BYOD + employee leaves** → **selective wipe** of work data only — not a full device wipe.
-- **"Enforce passcodes and encryption on every phone that reads company email"** → MDM policy.
-- **Lost or stolen company phone** → MDM **remote lock or remote wipe**.
-- **Corporate-owned = full control. BYOD = control of the work container only.**
-- **Jailbroken/rooted** devices are usually **blocked** by MDM because their built-in security is bypassed.
-- **Calendar or email stopped syncing after a password change** → update the password on the phone.
-- **Data plan used up by syncing** → set backups and sync to **Wi-Fi only**.
+- **"What should the technician do?"** Match the situation: *BYOD employee leaves* (selective wipe of work data), *lost or stolen company phone* (remote lock or remote wipe), *enforce passcodes and encryption on every phone with company email* (MDM policy).
+- **"What is the most likely cause?"** Watch for clue words: *blocked by your organization* or *doesn't meet requirements* (MDM policy), *stopped syncing after a password change* (old password on the phone), *mail disappears from other devices* (POP3), *data plan used up* (background sync and backups over cellular).
+
+**Common mix-ups:**
+- **Corporate-owned** = IT controls everything and can wipe the whole device. **BYOD** = IT controls only the work container and can only do a **selective wipe**.
+- **Jailbroken/rooted** devices are usually **blocked**, because their built-in security has been bypassed.
+- **IMAP and Exchange** keep mail in sync on the server; **POP3** downloads it to one device.
+- A **data cap** may slow (throttle) data rather than cut it off completely, even on "unlimited" plans.
 
 ## Key takeaways
 - MDM enrolls devices, pushes settings and apps, enforces policies, and blocks non-compliant devices from company data.

@@ -224,8 +224,17 @@ aplus-study/
   ---
   ```
 - Quiz format: one quiz per lesson, next to it, named after the lesson file (`01-tcp-udp-ports.md` → `01-tcp-udp-ports.quiz.json`).
-  `answer` is the 0-based index of the correct choice. Aim for 10–12 scenario-style questions, each with an explanation. Lessons include "How it works" explanations, "On the job" examples, and an "Exam tips and traps" section.
+  `answer` is the 0-based index of the correct choice. Aim for 10–12 scenario-style questions, each with an explanation.
   `src/lib/content.test.ts` validates every lesson and quiz file — run `npm test` after editing content.
+- **Lesson style (owner-approved Dec 2026, sample: `core1-5-01`):** teach for the exam, not as a repair guide.
+  The owner studies from this app. Structure: intro saying what the objective's questions ask → "What this lesson
+  covers" (the objective's bullets in **CompTIA's exact terms**) → concept sections that explain **why** (what each
+  part/feature does, so its symptoms or uses follow; cause → effect; comparisons in tables without "What to do"
+  columns) → "How the exam asks about this" (question types, clue words) with "Common mix-ups" (likely
+  distractors) → "Key takeaways". Prose over numbered procedures; keep numbered lists only where order is the point
+  (startup chain, malware removal steps). At most one or two short "Example" boxes, not repair stories.
+  Rewrites happen on `content-learning-style` (merged into `main` when a batch is done); keep lesson and question ids; update quiz wording to
+  match CompTIA's terms where needed.
 - **New content files need both dev servers restarted.** Vite doesn't watch `content/` for new files (it's outside
   `frontend/`), and the backend caches quizzes at startup (`load_quiz_specs`). Edits to existing files show up; new
   files don't until restart. Remind the owner after adding lessons.
@@ -253,11 +262,14 @@ aplus-study/
 - **Lesson ids are permanent.** Saved progress is keyed by lesson id, so never change or reuse an id, even when a
   lesson is renamed, renumbered, or moved. New lessons take the next unused number (e.g. `core1-2-09`), so ids
   don't always match file order — that's fine.
-- Follow the official **220-1201 / 220-1202 (V15)** objectives. Core 1 source: *CompTIA A+ 220-1201 V15 Exam
-  Objectives Document Version 4.0* (domain weights 13/23/25/11/28%). Notes: 2.2 still lists "802.11 standards" (keep
-  the 802.11 table); SNMP is not on the 2.1 port list; Core 1 has no troubleshooting-methodology objective.
-  Core 2 source: *220-1202 Exam Objectives Version 1.1* (marked "Draft"; weights 28/28/23/21%), cross-checked against
-  Professor Messer's 220-1202 video list. Replace with the final document if found.
+- Follow the official **220-1201 / 220-1202 (V15)** objectives, **Exam Objectives Document Version 4.0** for both
+  exams (final; Core 2 was first written from a draft v1.1). The PDFs are in `docs/objectives/` (git-ignored:
+  CompTIA's copyrighted files stay on the owner's computer). Weights: Core 1 13/23/25/11/28%, Core 2 28/28/23/21%.
+  Notes: Core 1 2.2 still lists "802.11 standards" (keep the 802.11 table); SNMP is not on the 2.1 port list;
+  Core 1 has no troubleshooting-methodology objective (the PDF says it won't be tested).
+- **Coverage check (Dec 2026):** every objective in both v4.0 documents has a lesson, and every bullet's key terms
+  appear in its lesson. Re-check after rewriting lessons: extract with `pdftotext` (Git Bash), compare bullets to
+  lesson text. Use CompTIA's exact terms (e.g. "Blank screen", "Random shutdown") so lessons match exam wording.
 - **Verify before publishing content.** Check every lesson against the official objective bullets (cover each one),
   fact-check specific claims (numbers, standards, commands, limits) against authoritative sources (CompTIA, IEEE,
   Microsoft, manufacturers), label theoretical maximums as such, and review each quiz question so exactly one answer
@@ -273,6 +285,11 @@ aplus-study/
 **Status (Dec 2026):** Phases 0–5 done and merged. **The site is live** at https://aplus-study.onrender.com
 (API: https://aplus-study-api.onrender.com), code at https://github.com/j-ro26/aplus-study (public).
 The app stays dark-only: the owner chose not to add a light mode (Dec 2026). Content: **all of Core 1 and Core 2 complete** — Core 1: 5 domains, 28 lessons; Core 2: 4 domains, 36 lessons (11/11/4/10). Every domain has a 20-question review. Quiz history with print/PDF done.
+**Exam-focused rewrite (in progress, branch `content-learning-style`, not yet merged or live):** the owner is taking
+**Core 1 first**, so Core 1 goes first, starting with Domain 5 (Troubleshooting). Done: **Core 1 Domain 5 (6 lessons) and Domain 1 (4 lessons), both approved by the owner**
+(Dec 2026; approved, merged, and live). **Next session: rewrite ALL remaining lessons in one go** (the owner's
+request, Dec 2026): Core 1 Domains 2, 3, 4, then all of Core 2, without stopping for approval between domains.
+Still check every lesson against the official bullets, keep quizzes consistent, and commit per lesson.
 **Content depth pass (complete, Dec 2026):** the owner asked for deeper lessons. Each lesson gets "How it works"
 explanations, "On the job" examples, an "Exam tips and traps" section, and a quiz of 10–12 questions (new question ids
 continue from the old ones). Done: **all 64 lessons in Core 1 and Core 2** (Dec 2026, one branch per domain, `content-depth-<exam>-d<n>`).

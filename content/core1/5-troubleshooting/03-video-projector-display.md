@@ -5,154 +5,124 @@ objective: "5.3"
 order: 3
 ---
 
-Display problems are among the most visible issues users report — literally. They also cause a lot of panic, because a black screen looks like a dead computer even when the computer is fine. Many have simple fixes, so always check the basics (power, input, cables) before assuming hardware has failed.
+Display questions describe what a user **sees** (or hears) and ask what's causing it. The trick is that many display problems look serious, such as a black screen, a strange tint, or a projector that keeps switching off, when the cause is simple: a setting, a cable, a dirty filter. So the exam rewards answers that check **settings and cables before replacing hardware**, and that match each symptom to the part of the system that produces it.
 
-## Follow the signal
+## What this lesson covers
 
-A picture travels through a chain, and any link can break:
+These are the symptoms CompTIA lists for this objective. By the end of this lesson you should be able to explain what causes each one:
 
-**Operating system and driver → graphics card → cable → display input → display panel → backlight**
+- **Incorrect input source** and **physical cabling issues**
+- **Fuzzy image**, **distorted image**, and **sizing issues**
+- **Incorrect color display**, **dim image**, and **flashing screen**
+- **Dead pixels** and **display burn-in**
+- **Burnt-out bulb** and **intermittent projector shutdown**
+- **Audio issues**
 
-To find the broken link, **swap one part at a time** for something you know works:
+## The path a picture takes
 
-| Test | If the problem **goes away** | If the problem **stays** |
+A picture passes through a chain of parts, and each symptom comes from a particular link:
+
+**Operating system and graphics driver → graphics card → cable → display's input → display panel → backlight (or projector lamp)**
+
+| Link | What it does | Typical symptoms when it goes wrong |
 |---|---|---|
-| Try a **different cable** | The old cable was bad | Not the cable |
-| Connect a **different monitor** | The first monitor (or its settings) is bad | The computer side is bad |
-| Connect the monitor to a **different computer** | The first computer is bad | The monitor is bad |
-| Open the **monitor's own menu** | — | If the menu looks wrong too, the **monitor** is bad |
+| **Settings and driver** | Decide the resolution, refresh rate, color, and where sound goes | Fuzzy or wrongly sized image, tinted colors, flashing, no sound |
+| **Graphics card** | Produces the image | Artifacts (strange blocks and lines), crashes, often from overheating |
+| **Cable** | Carries the signal | No signal, flickering, a color tint that changes when the cable moves |
+| **Display input** | Chooses which port to show | "No signal" while the cable is fine |
+| **Panel** | Turns the signal into pixels | Dead pixels, burn-in, cracks |
+| **Backlight or lamp** | Provides the light | Dim image, or a very dark picture |
 
-That last test is quick and clever. The monitor draws its own menu, without help from the computer. If the picture flickers or has strange colors but the **menu looks perfect**, the trouble is the cable or the computer.
+Two clues narrow it down quickly:
 
-Another useful clue is **when** it happens. If the picture is fine during startup and in BIOS/UEFI but bad in Windows, suspect the **driver or settings**. If it's bad everywhere, suspect **hardware**.
+- **The monitor's own menu.** The monitor draws its on-screen menu by itself, without the computer. If the picture flickers or has wrong colors but **the menu looks perfect**, the monitor is fine, and the problem is the cable or the computer.
+- **When it happens.** A picture that looks right during startup and in BIOS/UEFI but wrong in Windows points to the **driver or settings**. A problem everywhere, from the first screen, points to **hardware**.
 
-## No picture or the wrong picture
+## Incorrect input source and physical cabling issues
 
-### Incorrect input source
+A display has several inputs (HDMI 1, HDMI 2, DisplayPort) but shows only one at a time. If it's set to a different input from the one the cable is plugged into, it shows **"No signal"**, even though the computer and cable work perfectly. That's why **checking the input source** is a classic first answer. On a laptop, the equivalent is the projection mode (**Windows + P**): if it's set to "PC screen only," nothing goes to the external display.
 
-**Symptom:** the display is on but says **"No signal"** or shows the wrong device.
+**Physical cabling issues** cause no picture, flickering, sparkles, or missing colors. The causes are a loose connector, **bent pins** (on VGA and DVI connectors), a damaged cable, or a cable too slow for the resolution and refresh rate being sent. **Adapters, docks, and splitters** add more links that can fail. On a desktop, plugging the monitor into the **motherboard's video port** instead of the graphics card is another common cabling mistake.
 
-Displays have several inputs (HDMI 1, HDMI 2, DisplayPort) and show only one at a time. Press the **Input** or **Source** button and pick the port the cable is **actually plugged into**. On a laptop, also press **Windows + P** and choose **Duplicate** or **Extend**. The laptop may be set to "PC screen only."
+> **Example:** A meeting room TV shows "No signal" with a laptop connected. The cable is in HDMI 2, but the TV is set to HDMI 1. Changing the input fixes it instantly.
 
-### Physical cabling issues
+## Fuzzy image, distorted image, and sizing issues
 
-Loose, damaged, or wrong cables cause no picture, flickering, missing colors, or sparkles.
-- **Reseat** both ends. Tighten the thumbscrews on VGA and DVI.
-- Look for **bent pins** on VGA and DVI connectors.
-- Try a **known-good** cable. For high resolutions or refresh rates, the cable must support that speed.
-- Remove **adapters, docks, and splitters** and connect directly. If that works, the part you removed is the problem.
-- On a desktop with a graphics card, make sure the cable isn't plugged into the motherboard's port.
+These are mostly about **settings and alignment**, not broken parts.
 
-> **On the job:** A presenter's laptop shows nothing on the meeting room TV. The cable is in **HDMI 2**, but the TV is set to HDMI 1. Changing the input fixes it in five seconds. A small label on the cable saying "HDMI 2" prevents the next ten tickets.
+**Fuzzy image:**
+- On an LCD or OLED monitor, the resolution isn't set to its **native resolution** (the panel's actual number of pixels). The image has to be stretched to fit, which makes it soft. Text size is changed with **scaling**, not by lowering the resolution.
+- On a projector, the lens is **out of focus** or dirty.
+- With **VGA**, the signal is **analog**, so it gets blurry over long or poor-quality cables. Digital connections (HDMI, DisplayPort) don't have this problem.
 
-## Image quality problems
+**Distorted image:**
+- A **trapezoid** shape from a projector (one edge wider than the other) means it's pointed at the screen at an angle. **Keystone correction** reshapes the image to look rectangular again.
+- A **stretched or squashed** picture means the wrong resolution or aspect ratio.
+- **Artifacts** (random blocks, lines, or odd shapes) point to the **graphics driver**, or an **overheating or failing graphics card**. If artifacts appear even before Windows loads, the card itself is the suspect.
 
-### Fuzzy image
+**Sizing issues:**
+- **Edges cut off on a TV** are caused by **overscan**: the TV enlarges the picture slightly, a habit from old broadcast TV. Turning it off in the TV's picture settings fixes it.
+- **Black bars** mean the image's **aspect ratio** (its shape) doesn't match the screen's.
+- Everything **too large or too small** comes from the **resolution** or **scaling** settings.
 
-- **Monitor:** the resolution isn't set to the **native resolution** (the panel's actual number of pixels). The image is stretched and looks soft. Set it in **Settings → System → Display**, and use **Scale** to make text bigger.
-- **Projector:** it's **out of focus**. Turn the focus ring, and wipe the lens with a proper lens cloth.
-- **VGA:** an analog signal gets blurry over long or poor cables. Use HDMI or DisplayPort if you can.
+## Incorrect color display, dim image, and flashing screen
 
-### Distorted image
+**Incorrect color display** has a few causes, and the pattern tells you which:
 
-- **Trapezoid shape on a projector** (one edge wider than the other): the projector is pointing at an angle. Straighten it, or use **keystone correction**, which reshapes the image to look rectangular.
-- **Stretched or squashed:** wrong resolution or aspect ratio.
-- **Random blocks, lines, or strange shapes** (called **artifacts**): a graphics driver problem, or an **overheating or failing graphics card**. If artifacts also appear before Windows loads, suspect the card itself.
-
-### Sizing issues
-
-- **Edges cut off on a TV:** **overscan** — the TV enlarges the picture slightly. Turn it off in the TV's picture settings (often named "Just Scan," "Screen Fit," or similar).
-- **Black bars:** the picture's **aspect ratio** (shape) doesn't match the screen's. That's normal for older movies. On a desktop, set the native resolution.
-- **Everything huge or tiny:** check **resolution**, then **scaling**.
-
-### Incorrect color display
-
-| What you see | Likely cause |
+| What the user sees | Most likely cause |
 |---|---|
-| Whole picture has a strong **pink, green, or blue tint**; wiggling the cable changes it | Loose or damaged cable, or a bent VGA pin |
-| Whole picture looks **warm or orange**, mostly in the evening | Windows **Night light**, or the monitor's low-blue-light mode. Not a fault. |
-| Black and white, or inverted colors | An accessibility **color filter** was switched on by accident |
-| Colors slightly different between two monitors | Different panels and settings. **Calibrate** them if accuracy matters. |
+| A strong **pink, green, or blue tint** that changes when the cable is moved | A loose or damaged cable, or a bent VGA pin (one color's signal isn't arriving) |
+| A **warm, orange** look, especially in the evening | **Night light** in Windows, or the monitor's low-blue-light mode. Not a fault. |
+| Grayscale or inverted colors | An accessibility **color filter** switched on by accident |
+| Slight differences between two monitors | Different panels; **calibration** matches them |
 
-> **On the job:** A designer says their monitor "turned orange" after work hours. Night light is scheduled to switch on at sunset. Turn it off for that PC, since they need accurate colors.
+**Dim image:** first, the simple causes: **brightness** turned down, or **power saving** dimming a laptop on battery. If the screen is extremely dark but you can faintly see the desktop when you shine a **flashlight** at it, the panel is working but its **backlight** has failed: an LCD makes no light of its own, so without the backlight the image is there but unlit. On older laptops with **CCFL** (fluorescent tube) backlights, the **inverter** that powers the tube is a common failure. On a projector, a dim image means the **lamp is wearing out**, or it's in **eco mode**.
 
-### Dim image
+**Flashing screen:** a flickering picture can come from a **loose cable**, a **refresh rate** the display doesn't support, or a **graphics driver** problem (fixed by updating or rolling back the driver). In Windows, **Windows + Ctrl + Shift + B** restarts the graphics driver, which can bring back a frozen or black display. On a laptop, flickering that changes **when the lid moves** points to the internal display cable, worn where it passes through the hinge.
 
-1. Turn up the **brightness** using the laptop's keys or the monitor's buttons.
-2. Check **power-saving** settings. Laptops often dim on battery.
-3. Shine a **flashlight** at the screen at an angle. If you can faintly see the desktop, the panel works but its **backlight** has failed. On older laptops with CCFL backlights, the **inverter** may be the part that failed.
-4. On a projector, the **lamp** is wearing out, or it's in **eco mode**.
+## Dead pixels and display burn-in
 
-### Flashing screen
-
-Work from easy to hard: reseat the **cable**, set a **supported refresh rate**, update (or roll back) the **graphics driver**, then test with another monitor. In Windows, **Windows + Ctrl + Shift + B** restarts the graphics driver, which can bring back a frozen or black display. On a laptop, if the flashing changes **when you move the lid**, the internal **display cable** is probably worn at the hinge.
-
-## Pixel problems and burn-in
-
-| Symptom | Meaning | What to do |
+| Symptom | What's happening | Can it be fixed? |
 |---|---|---|
-| **Dead pixels** | Single dots that **stay black** no matter what's on screen | Can't usually be repaired. Check the warranty. |
-| **Stuck pixels** (related) | Dots stuck on **one color** (red, green, or blue) | Sometimes a pixel-fixing tool that flashes colors can free them |
-| **Display burn-in** | A faint, **permanent** ghost of something that stayed on screen a long time | Can't be reversed. Prevent it, or replace the display. |
+| **Dead pixel** | A single dot that **stays black**, whatever is on screen | Usually not |
+| **Stuck pixel** (related) | A dot stuck on **one color** (red, green, or blue) | Sometimes, with a tool that flashes colors rapidly |
+| **Display burn-in** | A faint, **permanent** ghost of something that stayed on screen for a long time | No; prevention only |
 
-**Is one dead pixel covered by the warranty?** Often not. Many manufacturers allow a **small number** of faulty pixels before they'll replace a display, so check that maker's **pixel policy** before promising a user a new monitor.
+**Showing plain full-screen colors** reveals bad pixels: a dead pixel stands out on white, a stuck pixel on black.
 
-**Burn-in** is most common on **OLED** displays (and old plasma and CRT screens), because each OLED pixel makes its own light and dims as it wears. LCDs may show **temporary image retention**, which fades by itself.
+A single dead pixel often **isn't covered by warranty**. Many manufacturers allow a small number of faulty pixels before they'll replace a display, so the right answer is to **check the maker's pixel policy** before promising a replacement.
 
-**Preventing burn-in:** let the display turn off when idle, hide the taskbar automatically, lower the brightness, and don't leave the same image on screen for hours.
+**Burn-in** happens mostly on **OLED** displays (and older plasma and CRT screens). Each OLED pixel makes its own light and **dims as it ages**, so pixels that showed the same bright image for hours wear out faster than their neighbors, leaving a ghost. LCDs can show **temporary image retention**, which fades by itself. Burn-in is prevented by letting the screen **turn off when idle**, lowering brightness, and hiding fixed elements like the taskbar.
 
-**To find bad pixels**, show plain full-screen colors one after another: white, black, red, green, and blue. A dead pixel stands out on white, and a stuck pixel stands out on black.
+## Burnt-out bulb and intermittent projector shutdown
 
-## Projector problems
+Many projectors use a **lamp** with a limited life, commonly a few thousand hours. It gets gradually **dimmer**, a **lamp warning** often appears, and eventually it **burns out**, leaving no picture. Lamps run extremely hot, so a replacement needs the projector **unplugged and fully cooled** first, the **exact lamp model** the manufacturer specifies, and the **lamp hour counter reset** afterwards (otherwise the warning stays on). **Laser and LED projectors** have no lamp to replace; their light source is often rated for around **20,000 hours**.
 
-### Burnt-out bulb
-
-Many projectors use a **lamp** with a limited life, commonly a few thousand hours. It slowly gets **dimmer** and then fails. A **lamp warning light** or message often appears first.
-
-To replace it:
-1. Turn the projector off, **unplug it**, and let it **cool completely**. Lamps run extremely hot.
-2. Fit the **exact model** the manufacturer lists. Don't touch the new bulb's glass with bare fingers; hold it by its housing.
-3. **Reset the lamp hour counter** in the menu. Otherwise the warning will stay on.
-
-**Laser and LED projectors** have no lamp to replace. Their light source is often rated for around **20,000 hours**.
-
-### Intermittent projector shutdown
-
-A projector that works for a while and then switches itself off is usually **overheating** and protecting itself:
-- **Clean or replace the air filter** — the most common cause.
-- Clear the **vents**. Don't push the projector against a wall or lay papers on it.
-- Listen for the **fan**. If it's silent, it has failed.
-
-If the filter and vents are clean, check for a loose power cable, a sleep timer, or a lamp that's near the end of its life.
-
-> **On the job:** A classroom projector shuts off 20 minutes into every lesson, then works again after a break. The pattern "runs, stops, cools, runs again" means heat. The filter is grey with chalk dust. Clean it, and add filter cleaning to the school's regular maintenance list.
+**Intermittent projector shutdown** is a projector that runs for a while, switches itself off, and works again after a rest. That pattern (**runs, stops, cools down, runs again**) means **overheating**: the projector is protecting itself. The usual cause is a **clogged air filter**, followed by **blocked vents** (pushed against a wall, papers on top) or a **failed fan**. Less often, it's a loose power cable, a sleep timer, or a lamp near the end of its life.
 
 ## Audio issues
 
-**HDMI and DisplayPort carry audio** as well as video, so plugging in a display can **change where the sound goes**. If there's a picture but no sound:
-1. Click the speaker icon and choose the right **playback device**: the TV or monitor, or the laptop's speakers.
-2. Check **volume and mute** in three places: the app, Windows, and the display.
-3. Check that the display **has speakers**. Many monitors don't, even when Windows lists them as an audio device.
-4. Check the cable type. **VGA carries video only**, and DVI usually does too, so they need a **separate audio cable**.
+**HDMI and DisplayPort carry sound as well as video**, so connecting a display can change where the sound goes. If there's a picture but no sound, the most likely cause is that Windows is sending audio to the **wrong playback device**. Other causes are **mute or volume** (in the app, in Windows, or on the display), a monitor with **no speakers** (many don't, even when Windows lists them), or a cable that doesn't carry audio: **VGA carries video only**, and DVI usually does too, so they need a separate audio cable.
 
-The opposite problem is just as common: a user docks their laptop, and the sound disappears because Windows switched to a monitor with no speakers.
+The reverse happens too: a user docks a laptop, and the sound disappears because Windows switched to a monitor without speakers.
 
-## Exam tips and traps
+## How the exam asks about this
 
-- **"No signal"** → input source first, then the cable.
-- **Trapezoid image** → keystone. **Blurry projector** → focus. **Blurry LCD** → native resolution.
-- **Dim projector plus a lamp light** → replace the lamp. **Projector shuts itself off** → overheating: clean the filter.
-- **Very dim laptop, visible with a flashlight** → backlight, or the inverter on older CCFL screens.
-- **Color tint that changes when you touch the cable** → cable or bent pin.
-- **Dead pixel** = black. **Stuck pixel** = one color. **Burn-in** = permanent ghost, mostly OLED.
-- **Picture but no sound** → select the right playback device.
-- **Artifacts during games** → overheating graphics card or its driver.
-- Try the **cable and settings** before replacing a monitor or graphics card.
+- **"What should the technician check first?"** The input source, the cable, and settings (resolution, brightness, playback device) come before replacing a monitor, graphics card, or projector.
+- **"What is the most likely cause?"** Watch for clue words: *No signal* (input source), *trapezoid* (keystone), *blurry projector* (focus), *blurry monitor* (native resolution), *edges cut off* (overscan), *orange in the evening* (Night light), *visible with a flashlight* (backlight), *shuts off after a while* (projector overheating: filter), *lamp warning* (bulb), *picture but no sound* (playback device).
+
+**Common mix-ups:**
+- **Dead pixel** = always black. **Stuck pixel** = stuck on one color. **Burn-in** = a permanent ghost image, mostly on OLED.
+- A **dim** projector is the lamp; a projector that **shuts off** is heat.
+- **Keystone** fixes the shape; **focus** fixes the sharpness.
+- **Artifacts** point to the graphics card or driver, not the monitor.
+- **VGA** carries no audio.
 
 ## Key takeaways
-- Follow the signal: driver → graphics card → cable → input → panel → backlight. Swap one part at a time.
-- The monitor's own menu tells you whether the monitor or the computer side is at fault.
-- Fuzzy → native resolution or projector focus. Trapezoid → keystone. Cut-off edges → overscan.
-- Dead pixels stay black and may not be covered by warranty; burn-in is permanent, most common on OLED.
-- Projector dims or dies → lamp (let it cool, reset the counter). Shuts off by itself → overheating.
-- No sound over HDMI/DisplayPort → choose the right playback device.
+- A picture travels: settings and driver → graphics card → cable → input → panel → backlight. Each symptom comes from one link.
+- The monitor's own menu separates monitor problems from computer and cable problems.
+- No signal → input source, then cable. Fuzzy → native resolution or focus. Trapezoid → keystone. Cut-off edges → overscan.
+- Tint that changes with cable movement → cable or pin. Orange in the evening → Night light. Very dark but visible with a flashlight → backlight.
+- Dead pixels stay black and may not be covered by warranty. Burn-in is permanent and mostly affects OLED.
+- Dim projector → lamp. Projector shuts off after a while → overheating, usually a clogged filter.
+- Picture but no sound → choose the right playback device; VGA carries no audio.

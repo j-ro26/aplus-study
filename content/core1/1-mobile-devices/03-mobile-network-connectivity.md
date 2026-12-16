@@ -5,7 +5,15 @@ objective: "1.3"
 order: 3
 ---
 
-Phones and tablets switch between cellular, Wi-Fi, and Bluetooth all day, mostly without the user noticing — until something stops working. "My phone has no internet," "my headset won't connect," and "the map can't find me" are some of the most common help desk calls. This lesson explains how each connection works, where its settings are, and how to fix it when it fails.
+Phones and tablets switch between cellular, Wi-Fi, and Bluetooth all day. Exam questions on this part of objective 1.3 describe a user's situation ("no data on the drive home," "the headset won't pair," "the map can't find me") and ask which setting or step is involved. Knowing **how each connection works** tells you which switch controls it and what can block it. (The second half of the objective, mobile device management and synchronization, is the next lesson.)
+
+## What this lesson covers
+
+These are the items CompTIA lists for this part of the objective:
+
+- **Wireless/cellular data network (enable/disable):** **3G/4G/5G**, **hotspot**, **Wi-Fi**, and **Subscriber Identity Module (SIM)/eSIM**
+- **Bluetooth:** **enable Bluetooth**, **enable pairing**, **find a device for pairing**, **enter the appropriate personal identification number (PIN) code**, and **test connectivity**
+- **Location services:** **global positioning system (GPS) services** and **cellular location services**
 
 ## Cellular data
 
@@ -39,7 +47,7 @@ That's why a phone might show "5G" but feel no faster than 4G: it's probably on 
 - Phones can also **block cellular data for individual apps** (e.g. a video app that should only download on Wi-Fi).
 - **Airplane mode** turns off **all** radios: cellular, Wi-Fi, and Bluetooth. Wi-Fi and Bluetooth can usually be turned back on while airplane mode stays on (handy on flights with Wi-Fi).
 
-> **On the job:** A user's phone loads everything on the office Wi-Fi but nothing on the drive home. Airplane mode is off. Check in order: is **cellular data** turned on? Is the specific app allowed to use cellular data? Is the user over their plan's **data cap** (the carrier may have slowed or cut off data)? Does the status bar show signal bars and 4G/5G?
+So when a phone works on Wi-Fi but has **no data away from Wi-Fi**, the possible blocks are: **cellular data** switched off, the app **not allowed** to use cellular data, a **data cap** reached (the carrier slows or cuts data), or simply **no signal**.
 
 ## Wi-Fi and hotspot
 
@@ -59,10 +67,10 @@ A **SIM** (subscriber identity module) holds the information that identifies the
 
 ### SIM problems
 
-| Symptom | What to try |
+| Symptom | What it means |
 |---|---|
-| **"No SIM" / "Invalid SIM"** | Restart; **reseat the SIM card** (check it's the right way up and the tray is fully closed); try the SIM in another phone to see whether the card or the phone is at fault |
-| **"SIM not provisioned"** | The carrier hasn't **activated** the line — contact the carrier |
+| **"No SIM" / "Invalid SIM"** | The phone can't read the card: often it's **not seated** properly (reseating fixes it). Trying the SIM in another phone shows whether the card or the phone is at fault. |
+| **"SIM not provisioned"** | The card is fine, but the carrier hasn't **activated** the line |
 | **eSIM missing after a reset** | Erasing a phone can remove its eSIM; the carrier must **reissue or transfer** the profile |
 | **"SIM locked" / asks for a PUK** | A SIM can have its own **PIN**. After **three wrong PINs**, the SIM locks and needs a **PUK** (PIN unlock key) from the carrier. Too many wrong PUK attempts **permanently disables** the SIM, and the carrier must replace it. Never guess a PUK. |
 
@@ -72,7 +80,7 @@ A **SIM** (subscriber identity module) holds the information that identifies the
 
 ### Pairing step by step
 
-**Pairing** creates a trusted connection between two Bluetooth devices. After it, they reconnect automatically.
+**Pairing** creates a trusted connection between two Bluetooth devices. After it, they reconnect automatically. CompTIA lists the steps in this order, and the order matters:
 
 1. **Enable Bluetooth** on the phone or computer.
 2. **Enable pairing** on the accessory: put it in **pairing mode** (often by holding a button until a light flashes) so it can be discovered.
@@ -82,11 +90,7 @@ A **SIM** (subscriber identity module) holds the information that identifies the
 
 ### When Bluetooth won't connect
 
-1. Is Bluetooth **on**, and is the accessory **charged** and **in range** (about 10 m, less through walls)?
-2. Is the accessory still **connected to another device** (e.g. the user's laptop)? Disconnect it there.
-3. Is the accessory in **pairing mode** (for a new pairing)?
-4. **Forget (remove) the device** on the phone, then pair again from scratch. This fixes most stubborn problems.
-5. Restart the phone; check for OS and accessory **firmware updates**.
+Each pairing step is also a place it can fail: Bluetooth may be **off**, or the accessory may be **dead**, **out of range** (about 10 m, less through walls), or **not in pairing mode**. A very common cause is that the accessory is **still connected to another device**, such as the user's laptop: most accessories connect to only one device at a time. When a saved pairing has gone wrong, **forgetting the device** and pairing again from scratch fixes most stubborn problems.
 
 ## Location services
 
@@ -107,17 +111,20 @@ Location is **sensitive personal data**. Users control:
 - **Which apps** can use location, and **when** (always, only while using the app, or never).
 - Whether an app gets the **precise** location or only an **approximate** one.
 
-> **On the job:** A delivery driver's map app can't find their location, but other apps can. Location services are on, so check the **map app's location permission** — it was probably set to "Never" or "Approximate."
+> **Example:** A delivery driver's map app can't find their location, but other apps can. Location services are on, so the problem is that **one app's permission**, probably set to "Never" or "Approximate."
 
-## Exam tips and traps
+## How the exam asks about this
 
-- **Airplane mode** turns off **all** radios. Turning off **cellular data** affects only the mobile data connection.
-- **GPS works without cell service** (it uses satellites). Cellular location needs towers. Indoors, GPS is weak.
-- **SIM = physical card. eSIM = built-in chip with a downloaded profile.** "Add a second line without a card" → eSIM.
-- **"No SIM"** → reseat the card. **"Not provisioned"** → call the carrier to activate. **PUK request** → get the PUK from the carrier; don't guess.
-- **Bluetooth pairing order:** enable Bluetooth → pairing mode → find device → PIN → test. Matching numbers on both screens → **confirm**.
-- **3G no longer works in the US.** A question about old 3G-only devices → they need replacing.
-- **"5G" that isn't fast** → probably low-band 5G. mmWave is fastest but has very short range.
+- **"Which setting should be changed?"** Match the scope: *all radios off* (airplane mode), *only mobile data* (cellular data), *one app can't use data or location* (that app's permission).
+- **"What should the technician do next?"** For Bluetooth, follow the pairing order: enable Bluetooth → enable pairing → find the device → enter the PIN → test connectivity. Matching numbers on both screens → confirm.
+- **"What is the most likely cause?"** Watch for clue words: *works on Wi-Fi only* (cellular data off, an app restriction, or a data cap), *GPS works outdoors but not inside* (GPS needs a view of the sky), *asks for a PUK* (three wrong SIM PINs), *an old device stopped connecting* (3G shutdown), *shows 5G but isn't fast* (low-band 5G).
+
+**Common mix-ups:**
+- **Airplane mode** turns off **all** radios; turning off **cellular data** affects only mobile data.
+- **GPS works without cell service** (it uses satellites) but poorly **indoors**. Cellular location needs towers but works indoors.
+- **SIM** = physical card; **eSIM** = built-in chip with a downloaded profile. "Add a second line without a card" → eSIM.
+- A **SIM lock** (wrong PINs → PUK) is different from a **carrier lock** (the phone only works on one carrier's network).
+- **"No SIM"** → reseat the card. **"Not provisioned"** → the carrier must activate it. Never guess a PUK.
 
 ## Key takeaways
 - Phones hand off between cell towers. 3G is shut down in the US; 4G LTE and 5G are current. 5G bands trade range (low-band) for speed (mmWave).
